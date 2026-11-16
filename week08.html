@@ -1,0 +1,1166 @@
+<!--
+  week08.html
+  Version: 1.0
+  Date: 2026-11-15
+  Changes: v1.0 first version. Covers the revised "Membuat Fungsi" deck
+  (53-slide PDF, Flo's edited version of v2.0): why functions (DRY), built-in
+  functions and the black-box view, uses (abstraction, modularity,
+  namespaces), anatomy and syntax of def, tracing a call, positional /
+  keyword / default arguments, return (print vs return, early exit, tuples,
+  None), local vs global scope, functions with loops, worked examples
+  (temperature, BMI, avg) and three exercise sets. Every "Lihat hasil"
+  output on this page was produced by actually running the snippet in
+  Python 3.13 (the wording of some error messages differs from Python 3.11,
+  which Weeks 1-7 were verified against; see the note in the page). The
+  placeholder-code boxes (fixed-note) are not executed.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minggu 8: Membuat Fungsi &middot; Pemrograman Komputer</title>
+<meta name="description" content="Membuat fungsi di Python: mengapa perlu fungsi (DRY, modularity), anatomi def, argumen positional, keyword, dan default, return versus print, scope lokal dan global, fungsi dengan perulangan, serta latihan.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#konten">Langsung ke konten</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="course-code">IEC304202223</span>
+      <a href="index.html">Pemrograman Komputer</a>
+    </div>
+    <nav class="top-nav" aria-label="Navigasi utama">
+      <a href="index.html">Silabus</a>
+      <a href="week01.html">Minggu 1</a>
+      <a href="week02.html">Minggu 2</a>
+      <a href="week03.html">Minggu 3</a>
+      <a href="week04.html">Minggu 4</a>
+      <a href="week05.html">Minggu 5</a>
+      <a href="week06.html">Minggu 6</a>
+      <a href="week07.html">Minggu 7</a>
+      <a href="week08.html" aria-current="page">Minggu 8</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
+  </div>
+</header>
+
+<main id="konten">
+  <div class="page-head">
+    <p class="eyebrow">Minggu 8 &middot; 17 &amp; 18 November 2026</p>
+    <h1>Membuat Fungsi</h1>
+    <p class="subtitle">Menulis kode sekali, memakainya berkali-kali: kapan kita perlu fungsi, bagaimana sintaks <code>def</code>, cara memberi argumen (positional, keyword, default), mengembalikan nilai dengan <code>return</code>, dan ruang lingkup (<em>scope</em>) variabel.</p>
+  </div>
+
+  <div class="cols">
+  <aside class="sidenav">
+  <nav class="toc" aria-label="Daftar isi">
+    <p class="toc-title">Daftar isi</p>
+    <ol>
+      <li><a href="#mengapa">Mengapa perlu fungsi?</a></li>
+      <li><a href="#black-box">Fungsi bawaan dan black box</a></li>
+      <li><a href="#kegunaan">Kegunaan fungsi</a></li>
+      <li><a href="#definisi">Mendefinisikan dan memanggil fungsi</a></li>
+      <li><a href="#argumen">Argumen: positional, keyword, default</a></li>
+      <li><a href="#return">Return</a></li>
+      <li><a href="#scope">Scope: lokal dan global</a></li>
+      <li><a href="#perulangan">Fungsi dan perulangan</a></li>
+      <li><a href="#contoh">Contoh lanjutan</a></li>
+      <li><a href="#latihan">Latihan</a></li>
+      <li><a href="#rangkuman">Rangkuman</a></li>
+    </ol>
+  </nav>
+  </aside>
+  <div class="content">
+
+  <h2 id="mengapa">Mengapa perlu fungsi?</h2>
+  <p>Kasir Toko ABC menghitung tagihan pelanggan (dalam ribu rupiah). Aturan diskonnya: belanja <strong>200 atau lebih</strong> diskon 15%, <strong>100 atau lebih</strong> diskon 8%, selain itu tanpa diskon. Tanpa fungsi, aturan ini harus disalin untuk setiap pelanggan:</p>
+  <div class="snippet">
+    <p class="snippet-label">Kode yang disalin dua kali: tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>total_andi = 230
+if total_andi &gt;= 200:
+    bayar_andi = total_andi * 0.85
+elif total_andi &gt;= 100:
+    bayar_andi = total_andi * 0.92
+else:
+    bayar_andi = total_andi
+print('Andi bayar', bayar_andi)
+
+total_budi = 120
+if total_budi &gt;= 200:
+    bayar_budi = total_budi * 0.85
+elif total_budi &gt;= 100:
+    bayar_budi = total_budi * 0.92
+else:
+    bayar_budi = total_budi
+print('Budi bayar', bayar_budi)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Andi bayar 195.5
+Budi bayar 110.4</code></pre></div>
+    </details>
+  </div>
+  <p>Pikirkan: jika toko mengubah diskon 8% menjadi 10%, berapa tempat yang harus diubah? Bagaimana jika pelanggannya 100 orang, dan satu salinan salah ketik? Solusinya: tulis aturan itu <strong>sekali</strong> di dalam sebuah fungsi, lalu panggil untuk setiap pelanggan.</p>
+  <div class="snippet">
+    <p class="snippet-label">Satu fungsi, tiga pelanggan</p>
+    <pre><code>def hitung_bayar(total):
+    if total &gt;= 200:
+        return total * 0.85
+    elif total &gt;= 100:
+        return total * 0.92
+    return total
+
+print('Andi bayar', hitung_bayar(230))
+print('Budi bayar', hitung_bayar(120))
+print('Citra bayar', hitung_bayar(80))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Andi bayar 195.5
+Budi bayar 110.4
+Citra bayar 80</code></pre></div>
+      <p class="reveal-note">Mengubah <code>0.92</code> menjadi <code>0.90</code> cukup di <strong>satu baris</strong>.</p>
+    </details>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Prinsip DRY</p>
+    <p><em>Don&rsquo;t Repeat Yourself</em>: setiap potongan logika sebaiknya hanya ditulis di satu tempat. Fungsi adalah alat utama untuk itu.</p>
+  </div>
+
+  <h2 id="black-box">Fungsi bawaan dan black box</h2>
+  <p>Dalam matematika, fungsi adalah hubungan antara satu atau lebih input dan sebuah output, ditulis <code>z = f(x, y)</code>: <code>f</code> beroperasi pada input <code>x</code> dan <code>y</code>, hasilnya <code>z</code>. Dalam pemrograman, fungsi lebih umum dan serbaguna: sebuah blok kode untuk mengerjakan satu tugas atau kelompok tugas yang terkait.</p>
+  <p>Kita memakai fungsi tanpa perlu tahu isinya. Cukup tahu <strong>apa yang masuk</strong> (argumen) dan <strong>apa yang keluar</strong> (nilai kembalian):</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Input (argumen)</th><th>Fungsi</th><th>Output (return)</th><th>Jenis</th></tr></thead>
+    <tbody>
+      <tr><td><code>3.14159, 2</code></td><td><code>round()</code></td><td><code>3.14</code></td><td>fungsi bawaan</td></tr>
+      <tr><td><code>['Susu', 'Roti', 'Madu']</code></td><td><code>len()</code></td><td><code>3</code></td><td>fungsi bawaan</td></tr>
+      <tr><td><code>230</code></td><td><code>hitung_bayar()</code></td><td><code>195.5</code></td><td>fungsi buatan kita</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Pada pertemuan-pertemuan sebelumnya kita sudah memakai fungsi yang tersedia pada Python, misalnya pada data harga Toko ABC:</p>
+  <div class="snippet">
+    <p class="snippet-label">Fungsi bawaan: tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>print(type(25.2))
+harga = [18, 25, 35, 50, 75, 15]
+print(len(harga))
+print(sum(harga))
+print(max(harga))
+print(sorted(harga))
+print(round(sum(harga) / len(harga), 2))
+print(type(harga))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>&lt;class 'float'&gt;
+6
+218
+75
+[15, 18, 25, 35, 50, 75]
+36.33
+&lt;class 'list'&gt;</code></pre></div>
+      <p class="reveal-note">Fungsi <code>print()</code>, <code>int()</code>, <code>str()</code>, dan <code>type()</code> yang dipakai sejak awal juga termasuk <em>built-in function</em>.</p>
+    </details>
+  </div>
+  <p>Setiap fungsi bawaan berguna untuk tugas yang spesifik. Kode yang melakukan tugas itu ditulis di suatu tempat, dan kita tidak perlu tahu di mana atau bagaimana kerjanya. Yang kita perlukan hanya <strong>antarmuka</strong>-nya:</p>
+  <ol>
+    <li>Argumen yang dibutuhkan (jika ada).</li>
+    <li>Nilai yang dihasilkan (jika ada).</li>
+  </ol>
+  <p>Setelah itu kita dapat memanggil fungsi dan memasukkan argumen yang sesuai.</p>
+
+  <h2 id="kegunaan">Kegunaan fungsi</h2>
+  <p>Pada bahasa pemrograman lain, fungsi juga disebut <em>subroutine, procedure, method,</em> atau <em>subprogram</em>. Ada tiga alasan utama mengapa kita perlu mendefinisikan fungsi sendiri:</p>
+  <ol>
+    <li><strong>Abstraction &amp; reusability</strong></li>
+    <li><strong>Modularity</strong></li>
+    <li><strong>Namespace separation</strong></li>
+  </ol>
+
+  <h3 id="abstraksi">Abstraction &amp; reusability</h3>
+  <p>Abstraksi fungsionalitas ke dalam sebuah definisi fungsi adalah contoh prinsip <em>Don&rsquo;t Repeat Yourself</em> (DRY) dalam pengembangan perangkat lunak, dan menjadi motivasi yang kuat untuk memakai fungsi. Contohnya sudah kita lihat: <code>hitung_bayar()</code> ditulis sekali dan dipakai berkali-kali.</p>
+
+  <h3 id="modularity">Modularity</h3>
+  <p>Program kasir yang menghitung total, menghitung diskon, lalu mencetak struk bisa ditulis sebagai satu blok panjang:</p>
+  <div class="snippet">
+    <p class="snippet-label">Satu blok panjang: tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>barang = ['Susu', 'Roti', 'Mie']
+harga = [18, 25, 15]
+
+# 1. hitung total
+total = 0
+for h in harga:
+    total = total + h
+
+# 2. hitung diskon
+if total &gt;= 50:
+    bayar = round(total * 0.92, 2)
+else:
+    bayar = total
+
+# 3. cetak struk
+print('Barang :', barang)
+print('Total :', total)
+print('Bayar :', bayar)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Barang : ['Susu', 'Roti', 'Mie']
+Total : 58
+Bayar : 53.36</code></pre></div>
+      <p class="reveal-note">Semakin panjang, semakin sulit dibaca dan diubah bagian demi bagian.</p>
+    </details>
+  </div>
+  <p>Sebagai alternatif, pecah menjadi fungsi yang masing-masing berfokus pada satu tugas:</p>
+  <div class="snippet">
+    <p class="snippet-label">Dipecah menjadi tiga fungsi</p>
+    <pre><code>def hitung_total(harga):
+    total = 0
+    for h in harga:
+        total = total + h
+    return total
+
+
+def hitung_diskon(total):
+    if total &gt;= 50:
+        return round(total * 0.92, 2)
+    return total
+
+
+def cetak_struk(barang, total, bayar):
+    print('Barang :', barang)
+    print('Total :', total)
+    print('Bayar :', bayar)
+
+
+# Program utama
+barang = ['Susu', 'Roti', 'Mie']
+harga = [18, 25, 15]
+total = hitung_total(harga)
+bayar = hitung_diskon(total)
+cetak_struk(barang, total, bayar)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Barang : ['Susu', 'Roti', 'Mie']
+Total : 58
+Bayar : 53.36</code></pre></div>
+      <p class="reveal-note">Hasilnya sama persis. Ini disebut <strong>modularisasi</strong>: program utama hanya memanggil fungsi secara berurutan, dan setiap fungsi bisa dibaca, diuji, serta diubah sendiri-sendiri.</p>
+    </details>
+  </div>
+
+  <h3 id="namespace">Namespace separation</h3>
+  <p>Sebuah <em>namespace</em> adalah bagian program tempat sebuah nama (pengidentifikasi) memiliki arti. Setiap kali fungsi dipanggil, sebuah namespace baru dibuat untuk fungsi itu, terpisah dari namespace lain. Karena itu sebuah variabel boleh memakai nama yang sama dengan variabel di fungsi lain atau di program utama tanpa saling mengganggu:</p>
+  <div class="snippet">
+    <p class="snippet-label">Dua variabel bernama total: tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>total = 'milik program utama'
+
+
+def hitung():
+    total = 10 * 5
+    return total
+
+
+print(hitung())
+print(total)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>50
+milik program utama</code></pre></div>
+      <p class="reveal-note"><code>total</code> di dalam <code>hitung()</code> hidup di namespace-nya sendiri, jadi tidak menimpa <code>total</code> di luar.</p>
+    </details>
+  </div>
+
+  <h2 id="definisi">Mendefinisikan dan memanggil fungsi</h2>
+
+  <h3 id="anatomi">Anatomi sebuah fungsi</h3>
+<pre><code>def hitung_tagihan(harga, jumlah):
+    total = harga * jumlah
+    return total
+
+
+hasil = hitung_tagihan(18, 2)</code></pre>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Bagian</th><th>Arti</th></tr></thead>
+    <tbody>
+      <tr><td><code>def</code></td><td>kata kunci: &ldquo;saya sedang mendefinisikan fungsi&rdquo;</td></tr>
+      <tr><td><code>hitung_tagihan</code></td><td>nama fungsi (<code>snake_case</code>, sebaiknya berupa kata kerja)</td></tr>
+      <tr><td><code>(harga, jumlah)</code></td><td><strong>parameter</strong>: nama untuk nilai yang akan diterima</td></tr>
+      <tr><td><code>:</code> lalu baris menjorok</td><td>badan fungsi (4 spasi); hanya berjalan saat fungsi dipanggil</td></tr>
+      <tr><td><code>return total</code></td><td>nilai yang dikirim kembali ke pemanggil</td></tr>
+      <tr><td><code>(18, 2)</code></td><td><strong>argumen</strong>: nilai nyata yang dikirim saat memanggil</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="sintaks">Sintaks umum</h3>
+  <div class="fixed-note"><strong>Catatan:</strong> ini notasi, bukan kode yang bisa langsung dijalankan: <code>&lt;function_name&gt;</code>, <code>&lt;parameters&gt;</code>, dan <code>&lt;statement(s)&gt;</code> adalah placeholder.</div>
+<pre><code>def &lt;function_name&gt;([&lt;parameters&gt;]):
+    &lt;statement(s)&gt;</code></pre>
+  <details class="ref-block">
+    <summary>Referensi: komponen definisi fungsi</summary>
+    <div class="ref-body">
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Komponen</th><th>Arti</th></tr></thead>
+    <tbody>
+      <tr><td><code>def</code></td><td>Kata kunci yang memberi tahu Python bahwa sebuah fungsi sedang didefinisikan.</td></tr>
+      <tr><td><code>&lt;function_name&gt;</code></td><td>Pengidentifikasi untuk memberi nama fungsi.</td></tr>
+      <tr><td><code>&lt;parameters&gt;</code></td><td>Opsional: daftar parameter yang dapat diteruskan ke dalam fungsi.</td></tr>
+      <tr><td><code>:</code></td><td>Tanda baca yang menunjukkan akhir header fungsi.</td></tr>
+      <tr><td><code>&lt;statement(s)&gt;</code></td><td>Blok pernyataan yang valid, disebut <strong>badan fungsi</strong>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+    </div>
+  </details>
+  <p>Badan fungsi adalah blok pernyataan yang dieksekusi ketika fungsi dipanggil, dan dibatasi oleh <strong>indentasi</strong> (aturan <em>off-side</em>). Sintaks untuk memanggil fungsi:</p>
+<pre><code>&lt;function_name&gt;([&lt;arguments&gt;])</code></pre>
+  <p><code>&lt;arguments&gt;</code> adalah nilai yang diteruskan ke dalam fungsi sesuai dengan <code>&lt;parameters&gt;</code> pada definisinya.</p>
+
+  <h3 id="contoh-f">Contoh definisi dan pemanggilan</h3>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def f():
+    s = '--Inside f()'
+    print(s)
+
+print('Before calling f()')
+f()
+print('After calling f()')</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Before calling f()
+--Inside f()
+After calling f()</code></pre></div>
+      <p class="reveal-note">Baris <code>def</code> hanya <strong>mendefinisikan</strong> fungsi; badannya baru berjalan saat <code>f()</code> dipanggil. Walaupun tidak ada parameter atau argumen, kurung kosong tetap diperlukan.</p>
+    </details>
+  </div>
+
+  <h3 id="menelusuri">Menelusuri eksekusi fungsi</h3>
+  <div class="snippet">
+    <p class="snippet-label">Fungsi dipanggil tiga kali: tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def greet(name):
+    print('Hi ' + name)
+    print('Nice to see you again!')
+    print('Enjoy your day!')
+
+print('Program starts')
+greet('Peter')
+
+bil1, bil2 = 3, 4
+jumlah = bil1 + bil2
+
+greet('Sarah')
+
+t = 5
+
+greet('John')</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Program starts
+Hi Peter
+Nice to see you again!
+Enjoy your day!
+Hi Sarah
+Nice to see you again!
+Enjoy your day!
+Hi John
+Nice to see you again!
+Enjoy your day!</code></pre></div>
+      <p class="reveal-note">Perhatikan bahwa baris di antara pemanggilan (<code>bil1, bil2 = 3, 4</code> dan seterusnya) tidak mencetak apa pun.</p>
+    </details>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>No</th><th>Baris dijalankan</th><th>Yang terjadi</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>def greet(name):</code></td><td>Python hanya mencatat nama <code>greet</code>; badannya <strong>belum</strong> dijalankan.</td></tr>
+      <tr><td>2</td><td><code>greet('Peter')</code></td><td>Loncat ke fungsi dengan <code>name = 'Peter'</code>, lalu tiga baris badan dijalankan, lalu kembali.</td></tr>
+      <tr><td>3</td><td><code>greet('Sarah')</code></td><td>Loncat lagi dengan <code>name = 'Sarah'</code>; badan dijalankan ulang.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="cek1">Cek 1: tebak output</h3>
+  <p>Apa output setiap potongan kode berikut? Tulis tebakan Anda sebelum membuka hasilnya, dan perhatikan apakah fungsinya <strong>dipanggil</strong> serta berapa argumen yang diberikan.</p>
+  <div class="snippet">
+    <p class="snippet-label">(a)</p>
+    <pre><code>def sapa():
+    print('Halo, kasir!')</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>(tidak ada output)</code></pre></div>
+      <p class="reveal-note">Tidak ada output: fungsi hanya didefinisikan, belum dipanggil.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">(b)</p>
+    <pre><code>def sapa():
+    print('Halo, kasir!')
+
+sapa()
+sapa()</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Halo, kasir!
+Halo, kasir!</code></pre></div>
+      <p class="reveal-note">Dua baris: fungsi dipanggil dua kali, jadi badannya dijalankan dua kali.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">(c)</p>
+    <pre><code>def sapa(nama):
+    print('Halo,', nama)
+
+sapa('Andi')
+sapa()</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>Halo, Andi
+TypeError: sapa() missing 1 required positional argument: 'nama'</code></pre></div>
+      <p class="reveal-note">Baris pertama benar; pemanggilan kedua error karena argumen <code>nama</code> kurang.</p>
+    </details>
+  </div>
+
+  <h2 id="argumen">Argumen: positional, keyword, default</h2>
+
+  <h3 id="positional">Positional arguments</h3>
+  <p>Cara paling mudah meneruskan argumen adalah <em>positional arguments</em>. Pada definisi, parameter ditulis dipisah koma; saat dipanggil, argumen diberikan dengan urutan yang sama. Definisi berikut dipakai di seluruh bagian ini:</p>
+<pre><code>def hitung_tagihan(barang, harga, jumlah):
+    total = harga * jumlah
+    print(f'{jumlah} {barang} = {total} ribu rupiah')</code></pre>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>hitung_tagihan('Susu', 18, 2)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>2 Susu = 36 ribu rupiah</code></pre></div>
+    </details>
+  </div>
+
+  <h3 id="parameter-argumen">Parameter dan argumen</h3>
+  <p>Parameter bekerja seperti variabel lokal. Saat fungsi dipanggil, argumen <strong>terikat ke parameter secara berurutan</strong>, seolah-olah penugasan variabel:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Parameter</th><th></th><th>Argumen</th></tr></thead>
+    <tbody>
+      <tr><td><code>barang</code></td><td>&larr;</td><td><code>'Susu'</code></td></tr>
+      <tr><td><code>harga</code></td><td>&larr;</td><td><code>18</code></td></tr>
+      <tr><td><code>jumlah</code></td><td>&larr;</td><td><code>2</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Artinya, sebelum baris pertama badan fungsi berjalan, Python sudah menjalankan:</p>
+<pre><code>barang = 'Susu'
+harga = 18
+jumlah = 2</code></pre>
+
+  <h3 id="urutan-jumlah">Urutan dan jumlah argumen</h3>
+  <p>Pada positional arguments, urutan <strong>dan</strong> jumlah harus sesuai. Urutan terbalik bisa berjalan tanpa error, tetapi hasilnya tidak seperti yang diharapkan:</p>
+  <div class="snippet">
+    <p class="snippet-label">Urutan terbalik: tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>hitung_tagihan(2, 'Susu', 3)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>3 2 = SusuSusuSusu ribu rupiah</code></pre></div>
+      <p class="reveal-note">Tidak ada error, tetapi hasilnya aneh: <code>harga</code> berisi <code>'Susu'</code> sehingga <code>'Susu' * 3</code> menjadi <code>SusuSusuSusu</code>.</p>
+    </details>
+  </div>
+  <p>Jumlah argumen yang kurang atau berlebih langsung menghasilkan error:</p>
+  <div class="snippet">
+    <p class="snippet-label">Terlalu sedikit: tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>hitung_tagihan('Susu', 18)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>TypeError: hitung_tagihan() missing 1 required positional argument: 'jumlah'</code></pre></div>
+    </details>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">Terlalu banyak: tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>hitung_tagihan('Susu', 18, 2, 5)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>TypeError: hitung_tagihan() takes 3 positional arguments but 4 were given</code></pre></div>
+    </details>
+  </div>
+
+  <h3 id="keyword">Keyword arguments</h3>
+  <p>Saat memanggil, kita juga dapat memakai bentuk <code>&lt;keyword&gt;=&lt;value&gt;</code>. Setiap keyword harus sesuai nama parameter, dan <strong>urutannya bebas</strong>:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>hitung_tagihan(barang='Susu', harga=18, jumlah=2)
+hitung_tagihan(jumlah=2, barang='Susu', harga=18)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>2 Susu = 36 ribu rupiah
+2 Susu = 36 ribu rupiah</code></pre></div>
+      <p class="reveal-note">Kedua pemanggilan menghasilkan hal yang sama, walau urutan keyword-nya berbeda.</p>
+    </details>
+  </div>
+  <p>Campuran diperbolehkan selama <strong>positional di depan</strong>:</p>
+  <div class="snippet">
+    <pre><code>hitung_tagihan('Susu', 18, jumlah=2)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>2 Susu = 36 ribu rupiah</code></pre></div>
+    </details>
+  </div>
+
+  <h3 id="keyword-valid">Keyword: valid atau tidak?</h3>
+  <p>Tiga pemanggilan berikut kelihatan wajar, tetapi semuanya error. Apa yang salah pada masing-masing?</p>
+  <div class="snippet">
+    <p class="snippet-label">Nama keyword salah ketik</p>
+    <pre><code>hitung_tagihan(barang='Susu', hrga=18, jumlah=2)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>TypeError: hitung_tagihan() got an unexpected keyword argument 'hrga'. Did you mean 'harga'?</code></pre></div>
+      <p class="reveal-note">Python bahkan memberi saran nama parameter yang mungkin Anda maksud (pada versi Python yang lebih baru).</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">Positional setelah keyword</p>
+    <pre><code>hitung_tagihan(jumlah=2, 'Susu', 18)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>SyntaxError: positional argument follows keyword argument</code></pre></div>
+      <p class="reveal-note">Begitu satu argumen ditulis dengan <code>nama=</code>, tidak boleh ada argumen positional setelahnya.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">Satu parameter diisi dua kali</p>
+    <pre><code>hitung_tagihan('Susu', barang='Susu', harga=18, jumlah=2)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>TypeError: hitung_tagihan() got multiple values for argument 'barang'</code></pre></div>
+      <p class="reveal-note"><code>'Susu'</code> yang pertama sudah mengisi <code>barang</code>, lalu <code>barang='Susu'</code> mengisinya lagi.</p>
+    </details>
+  </div>
+
+  <h3 id="default">Default parameters</h3>
+  <p>Jika parameter ditulis <code>&lt;nama&gt;=&lt;nilai&gt;</code>, maka <code>&lt;nilai&gt;</code> menjadi nilai bawaan (<em>default</em>) bila argumennya tidak diberikan:</p>
+<pre><code>def hitung_tagihan(barang, harga, jumlah=1, diskon=0):
+    total = harga * jumlah * (100 - diskon) / 100
+    print(f'{jumlah} {barang} = {total} ribu rupiah')</code></pre>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>hitung_tagihan('Susu', 18)
+hitung_tagihan('Susu', 18, 2)
+hitung_tagihan('Susu', 18, 2, 10)
+hitung_tagihan('Roti', 25, diskon=20)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>1 Susu = 18.0 ribu rupiah
+2 Susu = 36.0 ribu rupiah
+2 Susu = 32.4 ribu rupiah
+1 Roti = 20.0 ribu rupiah</code></pre></div>
+      <p class="reveal-note">Hasilnya berbentuk desimal (<code>18.0</code>, bukan <code>18</code>) karena rumusnya memakai pembagian <code>/ 100</code>. Pada pemanggilan terakhir, <code>jumlah</code> memakai default 1 dan hanya <code>diskon</code> yang ditulis dengan nama.</p>
+    </details>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Aturan penulisan</p>
+    <p>Parameter dengan default harus ditulis <strong>setelah</strong> parameter tanpa default. Menulis <code>def f(a=1, b):</code> menghasilkan <code>SyntaxError</code>.</p>
+  </div>
+
+  <h3 id="error-argumen">Rangkuman error argumen</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pesan Python</th><th>Penyebab</th></tr></thead>
+    <tbody>
+      <tr><td><code>hitung_tagihan('Susu', 18)</code></td><td>TypeError: hitung_tagihan() missing 1 required positional argument: 'jumlah'</td><td>argumen kurang</td></tr>
+      <tr><td><code>hitung_tagihan('Susu', 18, 2, 5)</code></td><td>TypeError: hitung_tagihan() takes 3 positional arguments but 4 were given</td><td>argumen berlebih</td></tr>
+      <tr><td><code>hitung_tagihan(barang='Susu', hrga=18, jumlah=2)</code></td><td>TypeError: hitung_tagihan() got an unexpected keyword argument 'hrga'. Did you mean 'harga'?</td><td>nama keyword salah</td></tr>
+      <tr><td><code>hitung_tagihan(jumlah=2, 'Susu', 18)</code></td><td>SyntaxError: positional argument follows keyword argument</td><td>positional setelah keyword</td></tr>
+      <tr><td><code>def f(a=1, b):</code></td><td>SyntaxError: parameter without a default follows parameter with a default</td><td>default sebelum non-default</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Catatan versi Python</p>
+    <p>Pesan error di halaman ini dihasilkan dengan Python 3.13 dan dapat sedikit berbeda di versi lain (misalnya saran &ldquo;Did you mean &hellip;?&rdquo; belum ada di versi lama). Jenis errornya tetap sama.</p>
+  </div>
+
+  <h3 id="cek2">Cek 2: lengkapi kode</h3>
+  <p>Lengkapi fungsi berikut. <code>ongkir</code> bersifat opsional dan bernilai 0 jika tidak diberikan; fungsi harus <strong>mengembalikan</strong> kembalian, bukan mencetaknya.</p>
+<pre><code>def hitung_kembalian(uang, tagihan, ongkir=____):
+    ____ uang - tagihan - ongkir
+
+print(hitung_kembalian(100, 77))    # harapan: 23
+print(hitung_kembalian(100, 77, 10))  # harapan: 13</code></pre>
+  <div class="snippet">
+    <p class="snippet-label">Jawaban: tebak isi dua bagian yang kosong, lalu klik</p>
+    <pre><code>def hitung_kembalian(uang, tagihan, ongkir=0):
+    return uang - tagihan - ongkir
+
+print(hitung_kembalian(100, 77))
+print(hitung_kembalian(100, 77, 10))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>23
+13</code></pre></div>
+      <p class="reveal-note">Dua yang kosong: <code>0</code> (nilai bawaan) dan <code>return</code> (mengirim nilai ke pemanggil).</p>
+    </details>
+  </div>
+  <p>Pertanyaan tambahan: apa yang terjadi jika kita menulis <code>def hitung_kembalian(uang, ongkir=0, tagihan):</code>?</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def hitung_kembalian(uang, ongkir=0, tagihan):
+    return uang - tagihan - ongkir</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>SyntaxError: parameter without a default follows parameter with a default</code></pre></div>
+      <p class="reveal-note">Parameter dengan default (<code>ongkir=0</code>) tidak boleh mendahului parameter tanpa default (<code>tagihan</code>).</p>
+    </details>
+  </div>
+
+  <h2 id="return">Return</h2>
+
+  <h3 id="return-statement">Pernyataan return</h3>
+  <p>Pernyataan <code>return</code> dalam Python berfungsi untuk dua tujuan:</p>
+  <ol>
+    <li>Segera mengakhiri fungsi dan meneruskan eksekusi kembali kepada pemanggil.</li>
+    <li>Menyediakan mekanisme agar fungsi dapat meneruskan data kembali kepada pemanggil.</li>
+  </ol>
+
+  <h3 id="print-return">print versus return</h3>
+  <p>Menampilkan hasil tidak sama dengan mengembalikan hasil:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def hitung_print(harga, jumlah):
+    print(harga * jumlah)
+
+
+def hitung_return(harga, jumlah):
+    return harga * jumlah
+
+
+a = hitung_print(18, 2)
+b = hitung_return(18, 2)
+print('a =', a)
+print('b =', b)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>36
+a = None
+b = 36</code></pre></div>
+      <p class="reveal-note">Baris pertama (<code>36</code>) berasal dari <code>print()</code> di dalam <code>hitung_print()</code>. Fungsi itu tidak mengembalikan apa-apa, jadi <code>a</code> berisi <code>None</code>.</p>
+    </details>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th><code>print()</code></th><th><code>return</code></th></tr></thead>
+    <tbody>
+      <tr><td>Apa yang terjadi</td><td>menampilkan nilai ke layar</td><td>mengirim nilai ke pemanggil</td></tr>
+      <tr><td>Nilainya setelah itu</td><td>hilang (fungsi bernilai <code>None</code>)</td><td>bisa disimpan dan dihitung lagi</td></tr>
+      <tr><td>Dipakai untuk</td><td>pesan ke pengguna</td><td>hasil perhitungan</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="return-exit">Return sebagai pintu keluar</h3>
+  <p>Dalam sebuah fungsi, pernyataan <code>return</code> menyebabkan <em>exit</em> dari fungsi dan transfer eksekusi kembali kepada pemanggil. Baris setelah <code>return</code> tidak dijalankan:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def f():
+    print('foo')
+    print('bar')
+    return
+    print('baz')
+
+
+f()</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>foo
+bar</code></pre></div>
+      <p class="reveal-note"><code>'baz'</code> tidak pernah tercetak karena <code>return</code> sudah mengakhiri fungsi.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">Return di tengah fungsi: tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def f(x):
+    if x &lt; 0:
+        return
+    if x &gt; 100:
+        return
+    print(x)
+
+
+f(-3)
+f(105)
+f(64)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>64</code></pre></div>
+      <p class="reveal-note">Hanya <code>f(64)</code> yang lolos kedua pemeriksaan dan sampai ke <code>print(x)</code>.</p>
+    </details>
+  </div>
+  <p>Paradigma ini dapat dipakai untuk memeriksa error di awal fungsi, baru setelah itu masuk ke proses utama:</p>
+  <div class="fixed-note"><strong>Catatan:</strong> ini kerangka (pseudo-code), bukan kode yang bisa dijalankan: <code>error_cond1</code> dan seterusnya adalah placeholder.</div>
+<pre><code>def f():
+    if error_cond1:
+        return
+    if error_cond2:
+        return
+    if error_cond3:
+        return
+
+    &lt;normal processing&gt;</code></pre>
+  <p>Jika tidak ada error yang ditemukan, fungsi dilanjutkan dengan <em>normal processing</em>. Contoh konkretnya:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def rata_rata(angka):
+    if len(angka) == 0:
+        return 0
+    return sum(angka) / len(angka)
+
+
+print(rata_rata([18, 25, 35]))
+print(rata_rata([]))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>26.0
+0</code></pre></div>
+      <p class="reveal-note">Tanpa pemeriksaan di awal, <code>rata_rata([])</code> akan gagal dengan <code>ZeroDivisionError</code>.</p>
+    </details>
+  </div>
+
+  <h3 id="return-dipakai">Hasil return dipakai lagi</h3>
+  <p>Karena <code>hitung_bayar()</code> mengembalikan nilai, hasilnya dapat disimpan, dijumlahkan, atau dimasukkan ke list:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def hitung_bayar(total):
+    if total &gt;= 200:
+        return total * 0.85
+    elif total &gt;= 100:
+        return total * 0.92
+    return total
+
+tagihan = [hitung_bayar(230),
+           hitung_bayar(120),
+           hitung_bayar(80)]
+print(tagihan)
+print(sum(tagihan))
+print(hitung_bayar(230) + 10)    # + ongkir</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>[195.5, 110.4, 80]
+385.9
+205.5</code></pre></div>
+    </details>
+  </div>
+
+  <h3 id="return-tipe">Return: berbagai tipe</h3>
+  <p>Fungsi dapat mengembalikan list, tuple, dictionary, atau objek lain. Beberapa nilai yang dipisah koma menjadi <strong>satu tuple</strong>:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def tiga_termurah(harga):
+    return sorted(harga)[:3]
+
+
+def ringkasan(harga):
+    rata = round(sum(harga) / len(harga), 2)
+    return min(harga), max(harga), rata
+
+
+def buat_katalog(barang, harga):
+    return dict(zip(barang, harga))
+
+
+harga = [18, 25, 35, 50, 75, 15]
+print(tiga_termurah(harga))
+termurah, termahal, rata = ringkasan(harga)
+print(termurah, termahal, rata)
+print(type(ringkasan(harga)))
+print(buat_katalog(['Susu', 'Roti'], [18, 25]))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>[15, 18, 25]
+15 75 36.33
+&lt;class 'tuple'&gt;
+{'Susu': 18, 'Roti': 25}</code></pre></div>
+      <p class="reveal-note"><code>termurah, termahal, rata = ringkasan(harga)</code> membongkar (<em>unpack</em>) tuple hasil menjadi tiga variabel.</p>
+    </details>
+  </div>
+
+  <h3 id="return-none">Dua nilai, dan fungsi tanpa return</h3>
+  <p>Mengembalikan dua nilai (menit dan detik), seperti pada soal playlist:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def konversi_detik(total_detik):
+    return total_detik // 60, total_detik % 60
+
+
+menit, detik = konversi_detik(215)
+print(menit, 'menit', detik, 'detik')</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>3 menit 35 detik</code></pre></div>
+    </details>
+  </div>
+  <p>Fungsi tanpa <code>return</code> mengembalikan <code>None</code>:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def sapa():
+    print('Halo')
+
+
+hasil = sapa()
+print(hasil)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Halo
+None</code></pre></div>
+    </details>
+  </div>
+
+  <h2 id="scope">Scope: lokal dan global</h2>
+  <p>Setiap pemanggilan fungsi memiliki namespace sendiri. Apa output kode berikut?</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>x = 'global'
+
+
+def f():
+    x = 'lokal'
+    print('di dalam f:', x)
+
+
+f()
+print('di luar f:', x)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>di dalam f: lokal
+di luar f: global</code></pre></div>
+      <p class="reveal-note">Dua variabel <code>x</code> itu berbeda. Menugaskan <code>x</code> di dalam fungsi tidak mengubah <code>x</code> di luar.</p>
+    </details>
+  </div>
+
+  <h3 id="lokal-tak-terlihat">Lokal tak terlihat dari luar</h3>
+  <p>Variabel yang dibuat di dalam fungsi (termasuk parameter) hanya hidup selama fungsi berjalan:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def hitung_total(harga, jumlah):
+    total = harga * jumlah
+    return total
+
+
+hitung_total(18, 2)
+print(total)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>NameError: name 'total' is not defined</code></pre></div>
+      <p class="reveal-note"><code>total</code> hanya ada di dalam fungsi. Hasil <code>hitung_total(18, 2)</code> memang dikembalikan, tetapi tidak disimpan ke mana pun.</p>
+    </details>
+  </div>
+  <p>Cara membawa hasil keluar: <code>return</code>, lalu simpan di variabel milik pemanggil.</p>
+  <div class="snippet">
+    <p class="snippet-label">Perbaikan</p>
+    <pre><code>def hitung_total(harga, jumlah):
+    total = harga * jumlah
+    return total
+
+
+hasil = hitung_total(18, 2)
+print(hasil)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>36</code></pre></div>
+    </details>
+  </div>
+
+  <h2 id="perulangan">Fungsi dan perulangan</h2>
+  <p>Fungsi boleh berisi perulangan, menerima list sebagai argumen, dan memanggil fungsi lain:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def hitung_bayar(total):
+    if total &gt;= 200:
+        return total * 0.85
+    elif total &gt;= 100:
+        return total * 0.92
+    return total
+
+
+def total_belanja(daftar_harga):
+    total = 0
+    for harga in daftar_harga:
+        total = total + harga
+    return total
+
+
+def tagihan_akhir(daftar_harga):
+    return hitung_bayar(total_belanja(daftar_harga))
+
+
+print(tagihan_akhir([50, 75, 100]))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>191.25</code></pre></div>
+      <p class="reveal-note">Total belanjanya 225, sehingga masuk aturan diskon 15%: <code>225 * 0.85</code>.</p>
+    </details>
+  </div>
+
+  <h3 id="cek3">Cek 3: cari bug</h3>
+  <p>Setiap potongan kode memiliki satu kesalahan. Apa yang salah, dan bagaimana memperbaikinya?</p>
+  <div class="snippet">
+    <p class="snippet-label">Bug 1</p>
+    <pre><code>def hitung_ongkir(berat):
+    ongkir = berat * 2
+
+
+total = 100 + hitung_ongkir(5)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'</code></pre></div>
+      <p class="reveal-note">Lupa <code>return</code>: fungsi bernilai <code>None</code> lalu dijumlahkan. Tambahkan <code>return ongkir</code>.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">Bug 2</p>
+    <pre><code>def hitung_tagihan(barang, harga, jumlah):
+    return harga * jumlah
+
+
+print(hitung_tagihan(18, 'Susu', 2))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>SusuSusu</code></pre></div>
+      <p class="reveal-note">Urutan argumen terbalik. Tidak error, tetapi hasilnya salah. Seharusnya <code>hitung_tagihan('Susu', 18, 2)</code>.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">Bug 3</p>
+    <pre><code>def hitung_diskon(harga, persen)
+    return harga * persen / 100</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>SyntaxError: expected ':'</code></pre></div>
+      <p class="reveal-note">Header <code>def</code> kurang tanda titik dua <code>:</code> di akhir baris.</p>
+    </details>
+  </div>
+
+  <h2 id="contoh">Contoh lanjutan</h2>
+
+  <h3 id="contoh-fxy">Argumen berupa ekspresi</h3>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def f(x, y):
+    z = 2 * (x + y)
+    return z
+
+
+print('Program starts!')
+a = 3
+res1 = f(a, 2 + a)
+print('Result of function call:', res1)
+a, b = 4, 7
+res2 = f(a, b)
+print('Result of function call:', res2)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Program starts!
+Result of function call: 16
+Result of function call: 22</code></pre></div>
+      <p class="reveal-note">Argumen boleh berupa variabel atau ekspresi: Python menghitung nilainya dulu (<code>2 + a</code> menjadi 5), baru mengikatnya ke parameter.</p>
+    </details>
+  </div>
+
+  <h3 id="contoh-fahrenheit">Fungsi di dalam perulangan, dan memakai ulang latihan lama</h3>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def fahrenheit(t_celsius):
+    return (t_celsius * 9 / 5) + 32
+
+
+for t in (22.6, 25.8, 27.3, 29.8):
+    print(t, ': ', fahrenheit(t))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>22.6 :  72.68
+25.8 :  78.44
+27.3 :  81.14
+29.8 :  85.64</code></pre></div>
+    </details>
+  </div>
+  <p>Buka kembali latihan <code>if</code> pada pertemuan 5 (BMI). Kode yang dulu ditulis berurutan kini dapat dipecah menjadi dua fungsi: satu untuk menghitung BMI dan satu untuk menilai kategorinya.</p>
+  <div class="snippet">
+    <p class="snippet-label">Contoh sesi: tinggi 1.65 m, berat 58 kg</p>
+    <pre><code>def hitung_bmi(weight, height):
+    return weight / height**2
+
+
+def bmi_evaluate(bmi_value):
+    if bmi_value &lt; 15:
+        result = 'Very severely underweight'
+    elif bmi_value &lt; 16:
+        result = 'Severely underweight'
+    elif bmi_value &lt; 18.5:
+        result = 'Underweight'
+    elif bmi_value &lt; 25:
+        result = 'Normal (healthy weight)'
+    elif bmi_value &lt; 30:
+        result = 'Overweight'
+    elif bmi_value &lt; 35:
+        result = 'Obese Class I (Moderately obese)'
+    elif bmi_value &lt; 40:
+        result = 'Obese Class II (Severely obese)'
+    else:
+        result = 'Obese Class III (Very severely obese)'
+    return result
+
+
+height = float(input('What is your height? '))
+weight = float(input('What is your weight? '))
+
+res = hitung_bmi(weight, height)
+print(bmi_evaluate(res))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>What is your height? 1.65
+What is your weight? 58
+Normal (healthy weight)</code></pre></div>
+      <p class="reveal-note">Dua nilai yang diketik pengguna (<code>1.65</code> dan <code>58</code>) ikut ditampilkan di sini seperti pada Colab. Coba ganti dengan tinggi dan berat lain.</p>
+    </details>
+  </div>
+
+  <h3 id="contoh-avg">Argumen yang jumlahnya berubah-ubah</h3>
+  <p>Fungsi rata-rata tiga bilangan mudah ditulis, tetapi apa yang terjadi bila kita memberi empat bilangan?</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def avg(a, b, c):
+    return (a + b + c) / 3
+
+
+print(avg(1, 2, 3))
+print(avg(1, 2, 3, 4))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>2.0
+TypeError: avg() takes 3 positional arguments but 4 were given</code></pre></div>
+      <p class="reveal-note">Fungsi hanya menerima tiga argumen positional.</p>
+    </details>
+  </div>
+  <p>Mencoba mengatasinya dengan banyak parameter ber-default menimbulkan pertanyaan baru. Bagian yang dikosongkan di bawah sengaja dibuat sebagai bahan diskusi:</p>
+  <div class="fixed-note"><strong>Catatan:</strong> kode ini tidak bisa dijalankan; <code>____</code> adalah bagian yang harus Anda tentukan.</div>
+<pre><code>def avg(a, b=0, c=0, d=0, e=0):
+    return (a + b + c + d + e) / ____    # dibagi berapa?</code></pre>
+  <details class="reveal">
+    <summary class="reveal-btn">Lihat pembahasan</summary>
+    <div class="reveal-output"><pre><code>avg(1, 2, 3)        pembaginya seharusnya 3
+avg(1, 2, 3, 4, 5)  pembaginya seharusnya 5
+avg(1)              pembaginya seharusnya 1</code></pre></div>
+  </details>
+  <p>Pembaginya bergantung pada <em>berapa banyak</em> argumen yang diberikan, padahal fungsi tidak tahu itu, dan tetap dibatasi maksimal lima. Untuk kasus ini kita dapat mendefinisikan fungsi yang mengambil <strong>sebuah list tunggal</strong>:</p>
+  <div class="snippet">
+    <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
+    <pre><code>def avg(a):
+    total = 0
+    for v in a:
+        total += v
+    return total / len(a)
+
+
+print(avg([1, 2, 3]))
+print(avg([1, 2, 3, 4, 5]))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>2.0
+3.0</code></pre></div>
+      <p class="reveal-note"><code>len(a)</code> menghitung banyaknya data secara otomatis, berapa pun panjang list-nya.</p>
+    </details>
+  </div>
+
+  <h2 id="latihan">Latihan</h2>
+  <p>Kerjakan latihan berikut di Google Colab. Semua fungsi <strong>mengembalikan</strong> nilai (bukan <code>print</code>), kecuali yang secara khusus meminta mencetak. Notebook latihan dengan sel pemeriksa otomatis tersedia di bagian bawah halaman ini.</p>
+
+  <h3 id="latihan1">Latihan 1: pemanasan</h3>
+  <p>Buat tiga fungsi berikut. <code>persen=10</code> adalah nilai bawaan: diskon 10% jika tidak diberikan.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Fungsi</th><th>Panggilan</th><th>Hasil</th></tr></thead>
+    <tbody>
+      <tr><td><code>luas_persegi_panjang(panjang, lebar)</code></td><td><code>luas_persegi_panjang(5, 3)</code></td><td><code>15</code></td></tr>
+      <tr><td><code>celsius_ke_kelvin(c)</code></td><td><code>celsius_ke_kelvin(25)</code></td><td><code>298.15</code></td></tr>
+      <tr><td><code>harga_setelah_diskon(harga, persen=10)</code></td><td><code>harga_setelah_diskon(200)</code></td><td><code>180.0</code></td></tr>
+      <tr><td></td><td><code>harga_setelah_diskon(200, 25)</code></td><td><code>150.0</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="latihan2">Latihan 2: Toko ABC</h3>
+  <p>Buat empat fungsi berikut.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Fungsi dan tugasnya</th><th>Panggilan</th><th>Hasil</th></tr></thead>
+    <tbody>
+      <tr><td><code>hitung_bayar(total)</code>: diskon bertingkat 15% / 8% / 0%</td><td><code>hitung_bayar(230)</code></td><td><code>195.5</code></td></tr>
+      <tr><td></td><td><code>hitung_bayar(80)</code></td><td><code>80</code></td></tr>
+      <tr><td><code>rata_rata(daftar)</code>: rata-rata isi list</td><td><code>rata_rata([18, 25, 35])</code></td><td><code>26.0</code></td></tr>
+      <tr><td><code>total_detik(lagu)</code>: <code>lagu = (judul, menit, detik)</code></td><td><code>total_detik(('Be Happy', 3, 18))</code></td><td><code>198</code></td></tr>
+      <tr><td><code>tersedia(produk, katalog)</code>: <code>True</code>/<code>False</code></td><td><code>tersedia('Madu', {'Susu': 18, 'Madu': 50})</code></td><td><code>True</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="latihan3">Latihan 3: tantangan</h3>
+  <p><strong>1.</strong> <code>is_pythagoras(a, b, c)</code>: benarkah <code>a</code>, <code>b</code>, <code>c</code> sisi-sisi segitiga siku-siku (urutan bebas)? <em>Petunjuk:</em> urutkan dulu; sisi terpanjang adalah sisi miring.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Panggilan</th><th>Hasil</th></tr></thead>
+    <tbody>
+      <tr><td><code>is_pythagoras(3, 4, 5)</code></td><td><code>True</code></td></tr>
+      <tr><td><code>is_pythagoras(13, 5, 12)</code></td><td><code>True</code></td></tr>
+      <tr><td><code>is_pythagoras(2, 3, 4)</code></td><td><code>False</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>2.</strong> <code>star_formation(n)</code>: <strong>cetak</strong> formasi bintang. <em>Petunjuk:</em> <code>'*' * 3</code> menghasilkan <code>***</code>; gunakan <code>for</code> dan <code>range()</code>. Contoh hasil <code>star_formation(4)</code>:</p>
+<pre><code>*
+**
+***
+****</code></pre>
+  <p><strong>Bonus.</strong> <code>harga_termahal(katalog)</code>: kembalikan tuple <code>(nama, harga)</code> produk termahal dari sebuah dictionary.</p>
+  <div class="callout">
+    <p class="callout-title">Notebook latihan</p>
+    <p>Unduh <a href="latihan/Latihan_Fungsi_Mahasiswa_v1.0_2026-11-15.ipynb" download>Latihan_Fungsi_Mahasiswa_v1.0_2026-11-15.ipynb</a>, lalu di Google Colab pilih <strong>File &rarr; Upload notebook</strong>. Setiap bagian memiliki sel pemeriksa yang menampilkan <code>OK</code> atau <code>SALAH</code>. Notebook ini latihan mandiri: tidak dinilai dan tidak dikumpulkan.</p>
+  </div>
+
+  <h2 id="rangkuman">Rangkuman</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Konsep</th><th>Intinya</th></tr></thead>
+    <tbody>
+      <tr><td><code>def</code></td><td>mendefinisikan fungsi; badan baru berjalan saat fungsi dipanggil</td></tr>
+      <tr><td>Parameter vs. argumen</td><td>parameter ada di definisi; argumen adalah nilai saat memanggil</td></tr>
+      <tr><td>Positional, keyword, default</td><td>urutan penting untuk positional; keyword bebas urutan; default opsional</td></tr>
+      <tr><td><code>return</code> vs. <code>print</code></td><td><code>return</code> mengirim nilai ke pemanggil; tanpa <code>return</code> hasilnya <code>None</code></td></tr>
+      <tr><td>Scope</td><td>variabel di dalam fungsi bersifat lokal; keluarkan hasil dengan <code>return</code></td></tr>
+      <tr><td>DRY dan modularitas</td><td>tulis logika sekali, pecah program menjadi fungsi kecil</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <p class="callout-title">Selanjutnya</p>
+    <p>Lihat <a href="index.html">silabus</a> untuk jadwal dan materi minggu-minggu berikutnya.</p>
+  </div>
+
+  <div class="prevnext">
+    <a href="week07.html"><span class="dir">Sebelumnya</span>&larr; Minggu 7: Teknik Memformat String</a>
+    <span></span>
+  </div>
+  </div>
+  </div>
+</main>
+
+<footer class="page-footer">
+  <div class="footer-inner">
+    <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
+    <span>Halaman v1.0 &middot; 15 November 2026</span>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
