@@ -1,8 +1,45 @@
 /*
   style.css
-  Version: 2.4
-  Date: 2026-10-05
-  Changes: v2.4 fixes a readability bug Flo found in light mode: `code`
+  Version: 2.9
+  Date: 2026-11-30
+  Changes: v2.9 makes the week links compact so twelve destinations (Silabus, Minggu 1-10, Proyek Akhir) fit on one row: a small muted "Minggu" label (.nav-label) followed by numbered links (a.wk, min-width 22px, centred), and nav items vertically centred. No other rule changed.
+  v2.8 tightens the top navigation again (header gap 20px to 12px, link padding 8px to 5px, font 13.5px to 13px) so ten links (Silabus, Minggu 1-8, Proyek Akhir) still fit on one row at desktop widths; adds `.figure` (a white, thin-bordered frame for images such as flowcharts and screenshots, with a small caption) used by proyekakhir-contoh.html; the white background keeps dark-text flowcharts readable in dark mode. No existing rule changed.
+  v2.7 tightens the top navigation (link padding 10px to 8px, gap
+  4px to 0, font 14px to 13.5px) so the nine links (Silabus + Minggu 1-8)
+  plus the theme toggle still fit on one row at desktop widths. With the
+  Minggu 8 link added, the old spacing made the header wrap to two rows
+  (about 134px tall instead of 79px) at every width from 1100px up. No
+  colours or other rules changed. Also adds `.table-wrap` (horizontal scroll
+  inside the box) used by week08.html's tables, because at about 900px the
+  sticky section rail leaves the content column narrow enough that tables
+  with long one-line code cells pushed the whole page sideways.
+  v2.6 comment-only: the section comment for the practice widget now says
+  "NRP-seeded" instead of "NIM-seeded"; no rule changed.
+  v2.5 fixes a layout bug in the practice widget (introduced in
+  v2.3): a long single-line code sample (most visibly the one-line
+  dictionary literal in week03.html's questions) made the question
+  cards wider than the widget that contains them, pushing them past its
+  right border and, on narrow screens (Week 2 and Week 3, 390px wide),
+  making the whole page scroll sideways. Cause: `.practice-questions` is
+  a CSS grid whose single column defaulted to `auto`, which grows to fit
+  its widest unbreakable child instead of shrinking to the container.
+  Fix: the column is now `minmax(0, 1fr)`, the card gets `min-width: 0`,
+  and the code blocks inside cards scroll horizontally on their own
+  (`overflow-x: auto`) instead of stretching the card. Verified at 1100px
+  and 390px on week02/03/04: no card extends past its widget.
+  Two older sideways-scroll bugs of the same family turned up while
+  checking and are fixed here too: (1) `.compare-col` (a grid item) now
+  has `min-width: 0`, so a wide code line inside a pink/green/amber
+  comparison box scrolls inside its own box instead of widening the
+  column; before this, week03.html scrolled sideways even on a 1440px
+  desktop, week07.html too, and both worse on narrower windows; (2) on
+  screens up to 560px, inline `code` inside table cells may now wrap
+  (it was forced nowrap, which pushed week02.html's tables past the
+  screen edge on phones). Measured page overflow (scrollWidth minus
+  clientWidth) on index and week01-07 at 390, 768, 1100 and 1440px: all
+  0 after the fix; before, week02/03/07 (and week01 on phones) overflowed.
+  CSS-only; no HTML or JS changes.
+  v2.4 fixes a readability bug Flo found in light mode: `code`
   elements (and the one place a `.fixed-note` sits inside a `.callout`,
   on week01.html's "pip" box) were invisible or near-invisible, because
   neither overrides its inherited text color, and both normally expect
@@ -232,7 +269,7 @@ header.site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -261,8 +298,8 @@ header.site-header {
 
 nav.top-nav {
   display: flex;
-  gap: 4px;
-  font-size: 14px;
+  gap: 0;
+  font-size: 13px;
   flex-wrap: wrap;
   margin-left: auto;
 }
@@ -270,7 +307,7 @@ nav.top-nav {
 nav.top-nav a {
   color: var(--topbar-muted);
   text-decoration: none;
-  padding: 6px 10px;
+  padding: 6px 5px;
   border-bottom: 2px solid transparent;
 }
 nav.top-nav a[aria-current="page"] {
@@ -279,6 +316,22 @@ nav.top-nav a[aria-current="page"] {
   border-bottom-color: var(--highlight);
 }
 nav.top-nav a:hover { color: #ffffff; }
+nav.top-nav { align-items: center; }
+nav.top-nav .nav-label {
+  color: var(--topbar-muted);
+  opacity: 0.75;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 4px 6px 10px;
+}
+nav.top-nav a.wk {
+  min-width: 22px;
+  text-align: center;
+  padding: 6px 4px;
+  font-variant-numeric: tabular-nums;
+}
+nav.top-nav a.wk + a:not(.wk) { margin-left: 8px; }
 
 .theme-toggle {
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -386,6 +439,14 @@ th {
   letter-spacing: 0.08em;
 }
 td code, th code { white-space: nowrap; }
+.table-wrap { overflow-x: auto; max-width: 100%; margin: 12px 0 20px; }
+.table-wrap table { margin: 0; }
+.figure { margin: 14px 0 22px; }
+.figure img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 10px; }
+.figure figcaption { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+@media (max-width: 560px) {
+  td code, th code { white-space: normal; overflow-wrap: anywhere; }
+}
 
 code {
   font-family: var(--font-mono);
@@ -521,6 +582,7 @@ pre code {
   .compare-grid, .compare-grid.cols-3 { grid-template-columns: 1fr; }
 }
 .compare-col {
+  min-width: 0;
   border-radius: var(--radius);
   padding: 14px 16px;
   border: 1px solid;
@@ -741,7 +803,7 @@ details.ref-block > summary::before { content: "▸ "; color: var(--accent); }
 details.ref-block[open] > summary::before { content: "▾ "; }
 details.ref-block .ref-body { padding: 0 16px 15px; }
 
-/* ---------- Self-check practice generator (NIM-seeded, see assets/practice.js) ---------- */
+/* ---------- Self-check practice generator (NRP-seeded, see assets/practice.js) ---------- */
 .practice-widget {
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
@@ -790,8 +852,14 @@ details.ref-block .ref-body { padding: 0 16px 15px; }
   margin: 8px 0 0;
   min-height: 1em;
 }
-.practice-questions { margin-top: 10px; display: grid; gap: 14px; }
+.practice-questions {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
 .practice-card {
+  min-width: 0;
   border: 1px solid var(--hair);
   border-radius: var(--radius);
   padding: 14px 16px;
@@ -812,6 +880,7 @@ details.ref-block .ref-body { padding: 0 16px 15px; }
   padding: 10px 14px;
   margin: 8px 0;
   font-size: 14px;
+  overflow-x: auto;
 }
 .practice-reveal-btn {
   display: block;

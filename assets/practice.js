@@ -1,18 +1,27 @@
 /*
   practice.js
-  Version: 1.0
-  Date: 2026-10-05
-  Changes: v1.0 first version. Adds a "self-check practice" widget used on
+  Version: 1.2
+  Date: 2026-10-11
+  Changes: v1.2 replaces "NIM" with "NRP" in the default empty-input message
+  ("Masukkan NRP dulu.") and in this header's design notes; no logic changed (the
+  seed is still a hash of whatever the student types, and the input class
+  .practice-nrp-input and localStorage key were already named for NRP).
+  v1.1 translates the dictionary question bank (week03.html) from
+  English to Indonesian (prompts, explanations) so all three practice
+  widgets match the site's language; question logic, generated code and
+  expected answers are unchanged (answers such as "KeyError: 'X'" are
+  Python's own output and stay as-is).
+  v1.0 first version. Adds a "self-check practice" widget used on
   week02.html (Lists & Tuples), week03.html (Dictionaries), and
-  week04.html (Sets): a student types their NIM, and five short questions
-  are generated client-side with their NIM as a random seed (via a
-  seeded PRNG, mulberry32, keyed off a hash of the NIM string). The same
-  NIM always regenerates the identical set of questions -- so a student
-  can retry -- while different NIMs get different questions, values, and
+  week04.html (Sets): a student types their NRP, and five short questions
+  are generated client-side with their NRP as a random seed (via a
+  seeded PRNG, mulberry32, keyed off a hash of the NRP string). The same
+  NRP always regenerates the identical set of questions -- so a student
+  can retry -- while different NRPs get different questions, values, and
   (for dictionaries) different missing/present keys, discouraging
   answer-sharing. Answers are revealed on click, locally, with a short
   explanation; nothing is submitted or graded -- this is a self-check
-  companion to the real per-NIM assignments distributed separately via
+  companion to the real per-NRP assignments distributed separately via
   MORNING (see each page's "Tugas"/"assignment" callout), not a
   replacement for them.
 
@@ -238,7 +247,7 @@
     return qs;
   }
 
-  // ---------- Dictionaries (week03.html, English) ----------
+  // ---------- Dictionaries (week03.html, Indonesian) ----------
   function genDictQuestions(rng) {
     var qs = [];
     var pairs = sample(CAPITALS, randInt(rng, 4, 5), rng);
@@ -251,10 +260,10 @@
       var key = pairs[idx][0];
       var code = 'capitals = ' + pyDictRepr(pairs) + "\ncapitals['" + key + "']";
       qs.push({
-        prompt: 'What does this evaluate to?',
+        prompt: 'Apa hasil ekspresi ini?',
         code: code,
         answer: pyVal(pairs[idx][1]),
-        explanation: 'Dictionary access looks up the value stored under that exact key.'
+        explanation: 'Akses dictionary mencari value yang tersimpan di bawah key yang persis sama.'
       });
     })();
 
@@ -262,10 +271,10 @@
       var missing = notIncluded[randInt(rng, 0, notIncluded.length - 1)][0];
       var code = 'capitals = ' + pyDictRepr(pairs) + "\ncapitals['" + missing + "']";
       qs.push({
-        prompt: 'What happens when this runs?',
+        prompt: 'Apa yang terjadi saat kode ini dijalankan?',
         code: code,
         answer: "KeyError: '" + missing + "'",
-        explanation: "'" + missing + "' was never added as a key in this dictionary, so indexing with it raises a KeyError instead of returning a value."
+        explanation: "'" + missing + "' tidak pernah ditambahkan sebagai key di dictionary ini, jadi mengaksesnya memunculkan KeyError, bukan mengembalikan value."
       });
     })();
 
@@ -276,21 +285,21 @@
         : notIncluded[randInt(rng, 0, notIncluded.length - 1)][0];
       var code = 'capitals = ' + pyDictRepr(pairs) + "\n'" + key + "' in capitals";
       qs.push({
-        prompt: 'True or False?',
+        prompt: 'True atau False?',
         code: code,
         answer: useExisting ? 'True' : 'False',
-        explanation: '`in` on a dictionary checks its keys only -- ' +
-          (useExisting ? ("'" + key + "' is one of the keys here.") : ("'" + key + "' was never added as a key here."))
+        explanation: '`in` pada dictionary hanya memeriksa key-nya: ' +
+          (useExisting ? ("'" + key + "' memang salah satu key di sini.") : ("'" + key + "' tidak pernah ditambahkan sebagai key di sini."))
       });
     })();
 
     (function lengthQ() {
       var code = 'capitals = ' + pyDictRepr(pairs) + '\nlen(capitals)';
       qs.push({
-        prompt: 'What does this evaluate to?',
+        prompt: 'Apa hasil ekspresi ini?',
         code: code,
         answer: String(pairs.length),
-        explanation: 'len() on a dictionary counts its key-value pairs: there are ' + pairs.length + ' here.'
+        explanation: 'len() pada dictionary menghitung jumlah pasangan key-value: di sini ada ' + pairs.length + '.'
       });
     })();
 
@@ -310,12 +319,12 @@
       }
       var code = 'capitals = ' + pyDictRepr(pairs) + "\ncapitals['" + key + "'] = '" + value + "'\ncapitals";
       qs.push({
-        prompt: 'What does `capitals` look like after this runs?',
+        prompt: 'Seperti apa isi `capitals` setelah kode ini dijalankan?',
         code: code,
         answer: pyDictRepr(resultPairs),
         explanation: addNew
-          ? ("'" + key + "' is a new key, so it's added at the end -- dictionaries keep insertion order (Python 3.7+).")
-          : ("'" + key + "' already existed, so its value is overwritten in place; it does not move to the end.")
+          ? ("'" + key + "' adalah key baru, jadi ditambahkan di bagian akhir: dictionary menjaga urutan penyisipan (Python 3.7+).")
+          : ("'" + key + "' sudah ada, jadi value-nya ditimpa di tempat; posisinya tidak pindah ke akhir.")
       });
     })();
 
@@ -489,7 +498,7 @@
         var nrp = (input.value || '').trim();
         if (errEl) errEl.textContent = '';
         if (!nrp) {
-          if (errEl) errEl.textContent = widget.getAttribute('data-empty-msg') || 'Masukkan NIM dulu.';
+          if (errEl) errEl.textContent = widget.getAttribute('data-empty-msg') || 'Masukkan NRP dulu.';
           out.innerHTML = '';
           return;
         }
