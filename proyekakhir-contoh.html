@@ -1,0 +1,500 @@
+<!--
+  proyekakhir-contoh.html
+  Version: 1.3
+  Date: 2026-11-30
+  Changes: v1.3 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v1.2 version bump only (kept in step with proyekakhir.html). v1.1 renames "syarat minimal" to "syarat minimum". v1.0 first version. Corrected worked example for the final project: algorithm, flowchart (square area is s*s, validation is u > 0), code, Streamlit app (tested with Streamlit AppTest), test table and change log from really running the code, and a table of minimum requirements the example does not yet meet. Replaces the 2025 sample, which had r*r*r for the square area, `return print()`, and `r != 0`.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh Lengkap Proyek Akhir &middot; Pemrograman Komputer</title>
+<meta name="description" content="Contoh proyek kecil (luas dan keliling bidang dua dimensi) dari Tahap 1 sampai 7, dengan kode, flowchart, tabel pengujian, dan tampilan Streamlit yang sudah dijalankan.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#konten">Langsung ke konten</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="course-code">IEC304202223</span>
+      <a href="index.html">Pemrograman Komputer</a>
+    </div>
+    <nav class="top-nav" aria-label="Navigasi utama">
+      <a href="index.html">Silabus</a>
+      <span class="nav-label">Minggu</span>
+      <a class="wk" href="week01.html" aria-label="Minggu 1" title="Minggu 1">1</a>
+      <a class="wk" href="week02.html" aria-label="Minggu 2" title="Minggu 2">2</a>
+      <a class="wk" href="week03.html" aria-label="Minggu 3" title="Minggu 3">3</a>
+      <a class="wk" href="week04.html" aria-label="Minggu 4" title="Minggu 4">4</a>
+      <a class="wk" href="week05.html" aria-label="Minggu 5" title="Minggu 5">5</a>
+      <a class="wk" href="week06.html" aria-label="Minggu 6" title="Minggu 6">6</a>
+      <a class="wk" href="week07.html" aria-label="Minggu 7" title="Minggu 7">7</a>
+      <a class="wk" href="week08.html" aria-label="Minggu 8" title="Minggu 8">8</a>
+      <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
+      <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
+      <a href="proyekakhir.html" aria-current="page">Proyek Akhir</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
+  </div>
+</header>
+
+<main id="konten">
+  <div class="page-head">
+    <p class="eyebrow">Proyek Akhir &middot; Contoh</p>
+    <h1>Contoh lengkap: luas dan keliling</h1>
+    <p class="subtitle">Satu proyek kecil dikerjakan melalui tujuh tahap. Semua kode sudah dijalankan; tombol &ldquo;Lihat hasil&rdquo; menampilkan keluaran sebenarnya.</p>
+  </div>
+
+  <div class="cols">
+  <aside class="sidenav">
+  <nav class="toc" aria-label="Daftar isi">
+    <p class="toc-title">Daftar isi</p>
+    <ol>
+      <li><a href="#ringkasan">Tentang contoh ini</a></li>
+      <li><a href="#tahap1">Tahap 1: Proposal</a></li>
+      <li><a href="#tahap2">Tahap 2: Algoritma</a></li>
+      <li><a href="#tahap3">Tahap 3: Syntax writing</a></li>
+      <li><a href="#tahap4">Tahap 4: Rancangan UI</a></li>
+      <li><a href="#tahap5">Tahap 5: Kode untuk UI</a></li>
+      <li><a href="#tahap6">Tahap 6: Testing</a></li>
+      <li><a href="#tahap7">Tahap 7: Presentasi</a></li>
+      <li><a href="#syarat">Apakah contoh ini memenuhi syarat minimum?</a></li>
+    </ol>
+  </nav>
+  </aside>
+  <div class="content">
+
+  <h2 id="ringkasan">Tentang contoh ini</h2>
+  <p>Contoh ini mengikuti satu proyek kecil dari Tahap 1 sampai 7: <strong>program menghitung luas dan keliling bidang dua dimensi</strong> sebagai alat bantu belajar siswa SD. Seluruh kode di halaman ini sudah dijalankan; tombol &ldquo;Lihat hasil&rdquo; menampilkan keluaran yang sebenarnya. Berkas lengkapnya dapat diunduh: <a href="proyek/contoh/bidang.py">bidang.py</a>, <a href="proyek/contoh/main_terminal.py">main_terminal.py</a>, <a href="proyek/contoh/app.py">app.py</a>, dan <a href="proyek/contoh/test_bidang.py">test_bidang.py</a>.</p>
+  <div class="callout">
+    <p class="callout-title">Contoh ini sengaja kecil</p>
+    <p>Proyek Anda harus memenuhi <a href="proyekakhir.html#syarat">syarat minimum</a> dan lebih kaya dari ini. Di bagian akhir ada daftar syarat yang belum dipenuhi contoh ini.</p>
+  </div>
+
+  <h2 id="tahap1">Tahap 1: Proposal</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Bagian</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td>Judul</td><td>Program Penghitung Luas dan Keliling Lingkaran dan Persegi untuk Belajar Siswa Sekolah Dasar</td></tr>
+      <tr><td>Latar belakang</td><td>Siswa SD sering salah memakai rumus luas dan keliling, misalnya tertukar antara r &times; r dan 2 &times; r. Alat bantu yang langsung memberi hasil dan menunjukkan rumusnya dapat membantu mereka memeriksa pekerjaan sendiri.</td></tr>
+      <tr><td>Tujuan</td><td>(1) Menghitung luas dan keliling lingkaran dari jari-jari. (2) Menghitung luas dan keliling persegi dari panjang sisi. (3) Menolak ukuran yang bukan angka positif dengan pesan yang jelas.</td></tr>
+      <tr><td>Batasan dan asumsi</td><td>Hanya dua bentuk (lingkaran dan persegi). Satu ukuran per perhitungan. Nilai &pi; memakai <code>math.pi</code>.</td></tr>
+      <tr><td>Data/input dan output</td><td>Input: bentuk (str) dan ukuran (float). Output: luas dan keliling (float, dua desimal) atau pesan kesalahan.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="tahap2">Tahap 2: Algoritma</h2>
+  <p>Algoritma dituliskan dengan nomor baris. Algoritma 1 adalah alur utama; Algoritma 2 dan 3 adalah rumus tiap bentuk. Validasi ukuran dilakukan <em>sebelum</em> memilih rumus, supaya berlaku untuk semua bentuk.</p>
+  <div class="snippet">
+    <p class="snippet-label">Algoritma</p>
+    <pre><code>Algoritma 1. Alur utama
+Input: bentuk S (lingkaran atau persegi), ukuran u
+1  Jika u &gt; 0:
+2      Jika S = lingkaran: luas, keliling = Algoritma 2 (r = u)
+3      Atau jika S = persegi: luas, keliling = Algoritma 3 (s = u)
+4      Selain itu: ukuran tidak valid
+5  Selain itu: ukuran tidak valid
+Output: luas, keliling, atau pesan ukuran tidak valid
+
+Algoritma 2. Lingkaran (input: r)
+1  luas = pi * r * r
+2  keliling = 2 * pi * r
+Output: luas, keliling
+
+Algoritma 3. Persegi (input: s)
+1  luas = s * s
+2  keliling = 4 * s
+Output: luas, keliling</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="proyek/contoh/alur.png" alt="Flowchart: input bentuk dan ukuran, cek ukuran lebih dari 0, pilih lingkaran atau persegi, hitung luas dan keliling, tampilkan hasil atau pesan ukuran tidak valid" width="640">
+    <figcaption>Flowchart contoh. Setiap keputusan punya cabang Ya dan Tidak.</figcaption>
+  </figure>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Langkah</th><th>Simbol</th><th>Tipe data</th><th>Fungsi (argumen)</th></tr></thead>
+    <tbody>
+      <tr><td>Input bentuk dan ukuran</td><td>Jajargenjang</td><td>str, float</td><td><code>input()</code>, <code>float()</code></td></tr>
+      <tr><td>Ukuran &gt; 0?</td><td>Belah ketupat</td><td>bool</td><td><code>valid_positif(ukuran)</code></td></tr>
+      <tr><td>Bentuk = lingkaran?</td><td>Belah ketupat</td><td>bool</td><td>operator <code>==</code> dengan <code>'lingkaran'</code></td></tr>
+      <tr><td>Hitung lingkaran</td><td>Persegi</td><td>float, float</td><td><code>hitung_lingkaran(r)</code></td></tr>
+      <tr><td>Hitung persegi</td><td>Persegi</td><td>float, float</td><td><code>hitung_persegi(s)</code></td></tr>
+      <tr><td>Tampilkan hasil</td><td>Jajargenjang</td><td>float, float</td><td><code>print(luas, keliling)</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="fixed-note"><strong>Dibanding contoh versi 2025:</strong> luas persegi memakai s &times; s (bukan r &times; r &times; r), dan syarat validasi memakai <code>u &gt; 0</code> (bukan <code>u != 0</code>). Alasannya terlihat di <a href="#tahap6">Tahap 6</a>.</div>
+
+  <h2 id="tahap3">Tahap 3: Syntax writing</h2>
+  <p>Fungsi disimpan di <code>bidang.py</code>. Program utama (versi terminal) ada di <code>main_terminal.py</code>. Pembagian tugas ditulis di komentar atas berkas: misalnya Andi menulis fungsi, Budi menulis program utama.</p>
+  <div class="snippet">
+    <p class="snippet-label">bidang.py</p>
+    <pre><code># bidang.py
+# Fungsi perhitungan luas dan keliling bidang dua dimensi (Tahap 3)
+import math
+
+
+def hitung_lingkaran(r):
+    """Algoritma 2: luas dan keliling lingkaran dari jari-jari r."""
+    luas = math.pi * r ** 2
+    keliling = 2 * math.pi * r
+    return luas, keliling
+
+
+def hitung_persegi(s):
+    """Algoritma 3: luas dan keliling persegi dari panjang sisi s."""
+    luas = s * s
+    keliling = 4 * s
+    return luas, keliling
+
+
+def valid_positif(nilai):
+    """Validasi input: hanya angka lebih dari 0 yang diterima."""
+    return nilai &gt; 0
+
+
+def hitung(bentuk, ukuran):
+    """Algoritma 1: pilih rumus sesuai bentuk. Mengembalikan (luas, keliling)
+    atau None jika ukuran tidak valid."""
+    if not valid_positif(ukuran):
+        return None
+    if bentuk == "lingkaran":
+        return hitung_lingkaran(ukuran)
+    elif bentuk == "persegi":
+        return hitung_persegi(ukuran)
+    return None</code></pre>
+  </div>
+  <p>Cobalah fungsinya langsung, tanpa input dari keyboard:</p>
+  <div class="snippet">
+    <p class="snippet-label">Memanggil fungsi di bidang.py</p>
+    <pre><code>print(hitung_lingkaran(7))
+print(hitung_persegi(5))
+print(hitung('lingkaran', 7))
+print(hitung('lingkaran', -3))
+print(hitung('segitiga', 4))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>(153.93804002589985, 43.982297150257104)
+(25, 20)
+(153.93804002589985, 43.982297150257104)
+None
+None</code></pre></div>
+      <p class="reveal-note">Fungsi <em>mengembalikan</em> (<code>return</code>) hasilnya, jadi UI Streamlit nanti bisa memakai nilai yang sama. <code>None</code> berarti ukuran atau bentuk tidak valid.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">main_terminal.py</p>
+    <pre><code># main_terminal.py
+# Program utama versi terminal (Tahap 3, dengan perbaikan Tahap 6)
+from bidang import hitung
+
+bentuk = input("Pilih bentuk (lingkaran/persegi): ")
+try:
+    ukuran = float(input("Masukkan jari-jari atau sisi (cm): "))
+except ValueError:                      # perbaikan Tahap 6: input bukan angka
+    ukuran = 0
+
+hasil = hitung(bentuk, ukuran)
+if hasil is None:
+    print("Silakan masukkan bentuk dan ukuran yang valid")
+else:
+    luas, keliling = hasil
+    print(f"Luas     = {luas:.2f} cm2")
+    print(f"Keliling = {keliling:.2f} cm")</code></pre>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">Contoh dijalankan: lingkaran, r = 7</p>
+    <pre><code># main_terminal.py
+# Program utama versi terminal (Tahap 3, dengan perbaikan Tahap 6)
+from bidang import hitung
+
+bentuk = input("Pilih bentuk (lingkaran/persegi): ")
+try:
+    ukuran = float(input("Masukkan jari-jari atau sisi (cm): "))
+except ValueError:                      # perbaikan Tahap 6: input bukan angka
+    ukuran = 0
+
+hasil = hitung(bentuk, ukuran)
+if hasil is None:
+    print("Silakan masukkan bentuk dan ukuran yang valid")
+else:
+    luas, keliling = hasil
+    print(f"Luas     = {luas:.2f} cm2")
+    print(f"Keliling = {keliling:.2f} cm")</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Pilih bentuk (lingkaran/persegi): lingkaran
+Masukkan jari-jari atau sisi (cm): 7
+Luas     = 153.94 cm2
+Keliling = 43.98 cm</code></pre></div>
+    </details>
+  </div>
+  <div class="snippet">
+    <p class="snippet-label">Contoh dijalankan: persegi, s = 5</p>
+    <pre><code># main_terminal.py
+# Program utama versi terminal (Tahap 3, dengan perbaikan Tahap 6)
+from bidang import hitung
+
+bentuk = input("Pilih bentuk (lingkaran/persegi): ")
+try:
+    ukuran = float(input("Masukkan jari-jari atau sisi (cm): "))
+except ValueError:                      # perbaikan Tahap 6: input bukan angka
+    ukuran = 0
+
+hasil = hitung(bentuk, ukuran)
+if hasil is None:
+    print("Silakan masukkan bentuk dan ukuran yang valid")
+else:
+    luas, keliling = hasil
+    print(f"Luas     = {luas:.2f} cm2")
+    print(f"Keliling = {keliling:.2f} cm")</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Pilih bentuk (lingkaran/persegi): persegi
+Masukkan jari-jari atau sisi (cm): 5
+Luas     = 25.00 cm2
+Keliling = 20.00 cm</code></pre></div>
+    </details>
+  </div>
+  <p>Tabel kesesuaian kode dengan flowchart (bagian dari laporan Tahap 3):</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Langkah flowchart</th><th>Bagian kode</th></tr></thead>
+    <tbody>
+      <tr><td>Input bentuk dan ukuran</td><td><code>main_terminal.py</code>, dua baris <code>input()</code></td></tr>
+      <tr><td>Ukuran &gt; 0?</td><td><code>valid_positif()</code>, dipanggil di awal <code>hitung()</code></td></tr>
+      <tr><td>Bentuk = lingkaran? / persegi?</td><td><code>if</code>/<code>elif</code> di <code>hitung()</code></td></tr>
+      <tr><td>Algoritma 2 dan 3</td><td><code>hitung_lingkaran()</code> dan <code>hitung_persegi()</code></td></tr>
+      <tr><td>Tampilkan hasil atau pesan</td><td><code>if hasil is None</code> ... <code>else</code> di program utama</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="tahap4">Tahap 4: Rancangan UI</h2>
+  <p>Rancangan berupa sketsa layout dengan penjelasan fungsi tiap elemen. Untuk contoh ini sketsanya ditulis sebagai teks; di proyek Anda boleh berupa gambar tangan, Figma, atau PowerPoint.</p>
+  <div class="snippet">
+    <p class="snippet-label">Sketsa layout</p>
+    <pre><code>+--------------------------------------------+
+|  Kalkulator Luas dan Keliling              |   &lt;- judul
+|  Alat bantu belajar siswa SD               |
+|                                            |
+|  Pilih bentuk   [ lingkaran            v]  |   &lt;- dropdown
+|  Satuan         [ cm                   v]  |   &lt;- dropdown
+|  Jari-jari (cm) [ 1.00              - + ]  |   &lt;- kolom angka
+|                                            |
+|  [ Hitung ]                                |   &lt;- tombol
+|                                            |
+|  Luas     = ...                            |   &lt;- hasil
+|  Keliling = ...                            |
++--------------------------------------------+</code></pre>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Elemen</th><th>Fungsi</th><th>Prinsip</th></tr></thead>
+    <tbody>
+      <tr><td>Dropdown bentuk</td><td>Memilih rumus yang dipakai</td><td>Efficiency: satu klik, tanpa mengetik</td></tr>
+      <tr><td>Label ukuran berubah</td><td>&lsquo;Jari-jari&rsquo; untuk lingkaran, &lsquo;Panjang sisi&rsquo; untuk persegi</td><td>Clarity: bukan &lsquo;r&rsquo; atau &lsquo;s&rsquo;</td></tr>
+      <tr><td>Pesan merah bila ukuran &le; 0</td><td>Memberi tahu apa yang salah</td><td>Feedback</td></tr>
+      <tr><td>Input di atas, hasil di bawah</td><td>Alur dibaca dari atas ke bawah</td><td>Layout</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="tahap5">Tahap 5: Kode untuk UI</h2>
+  <p>Antarmuka ditulis dengan Streamlit di <code>app.py</code>. Perhatikan bahwa logika perhitungan <strong>tidak disalin</strong>: UI memanggil <code>hitung()</code> dari <code>bidang.py</code>.</p>
+  <div class="snippet">
+    <p class="snippet-label">app.py</p>
+    <pre><code># app.py
+# Antarmuka Streamlit (Tahap 5). Jalankan: streamlit run app.py
+import streamlit as st
+from bidang import hitung
+
+SATUAN = ["cm", "m", "mm"]   # pilihan satuan (ditambah pada Tahap 6)
+
+st.title("Kalkulator Luas dan Keliling")
+st.caption("Alat bantu belajar siswa SD")
+
+bentuk = st.selectbox("Pilih bentuk", ["lingkaran", "persegi"])
+label = "Jari-jari" if bentuk == "lingkaran" else "Panjang sisi"
+satuan = st.selectbox("Satuan", SATUAN)
+ukuran = st.number_input(f"{label} ({satuan})", min_value=0.0, value=1.0, step=0.5)
+
+if st.button("Hitung"):
+    hasil = hitung(bentuk, ukuran)
+    if hasil is None:
+        st.error("Silakan masukkan ukuran yang lebih besar dari 0")
+    else:
+        luas, keliling = hasil
+        st.success(f"Luas = {luas:.2f} {satuan}²")
+        st.success(f"Keliling = {keliling:.2f} {satuan}")</code></pre>
+  </div>
+  <p>Jalankan dengan <code>streamlit run app.py</code>. Tampilan saat program berjalan (screenshot untuk laporan):</p>
+  <figure class="figure">
+    <img src="proyek/contoh/app_lingkaran.png" alt="Tampilan aplikasi Streamlit Kalkulator Luas dan Keliling dengan hasil lingkaran berjari-jari 1 cm: luas 3.14 cm persegi dan keliling 6.28 cm" width="520">
+    <figcaption>Aplikasi berjalan: lingkaran, satuan cm, jari-jari 1.</figcaption>
+  </figure>
+
+  <h2 id="tahap6">Tahap 6: Testing</h2>
+  <p>Versi pertama Algoritma 2 (seperti contoh 2025) memakai syarat <code>r != 0</code>. Setelah menguji tiga nilai, ditemukan masalah:</p>
+  <div class="snippet">
+    <p class="snippet-label">Draf pertama: syarat r != 0</p>
+    <pre><code>import math
+
+def hitung_lingkaran(r):
+    if r != 0:
+        luas = math.pi * r ** 2
+        keliling = 2 * math.pi * r
+        return luas, keliling
+    else:
+        print("Silakan masukkan nilai jari-jari yang valid")
+
+for r in [7, 0, -3]:
+    print("r =", r, "-&gt;", hitung_lingkaran(r))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>r = 7 -&gt; (153.93804002589985, 43.982297150257104)
+Silakan masukkan nilai jari-jari yang valid
+r = 0 -&gt; None
+r = -3 -&gt; (28.274333882308138, -18.84955592153876)</code></pre></div>
+      <p class="reveal-note"><code>r = -3</code> lolos validasi dan menghasilkan keliling <em>negatif</em>. Pada <code>r = 0</code> fungsi hanya mencetak pesan dan mengembalikan <code>None</code>, sehingga program yang memakai <code>luas, keliling = hitung_lingkaran(r)</code> akan error.</p>
+    </details>
+  </div>
+  <p>Tabel pengujian dari versi akhir (<code>test_bidang.py</code> dijalankan sungguhan):</p>
+  <div class="snippet">
+    <p class="snippet-label">test_bidang.py</p>
+    <pre><code># test_bidang.py : uji otomatis (Tahap 6)
+import math
+from bidang import hitung
+
+kasus = [  # (bentuk, ukuran, diharapkan)
+    ("lingkaran", 7,  (153.94, 43.98)),
+    ("persegi",   5,  (25.00, 20.00)),
+    ("lingkaran", 0,  None),
+    ("lingkaran", -3, None),
+    ("persegi",   -2, None),
+    ("segitiga",  4,  None),
+    ("lingkaran", 0.5, (0.79, 3.14)),
+]
+gagal = 0
+for no, (bentuk, ukuran, harap) in enumerate(kasus, 1):
+    hasil = hitung(bentuk, ukuran)
+    if hasil is not None:
+        hasil = (round(hasil[0], 2), round(hasil[1], 2))
+    status = "Lulus" if hasil == harap else "GAGAL"
+    gagal += status == "GAGAL"
+    print(f"{no}. {bentuk:&lt;10} {ukuran:&gt;5} -&gt; {hasil}  [{status}]")
+print("Semua lulus" if gagal == 0 else f"{gagal} uji gagal")</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>1. lingkaran      7 -&gt; (153.94, 43.98)  [Lulus]
+2. persegi        5 -&gt; (25, 20)  [Lulus]
+3. lingkaran      0 -&gt; None  [Lulus]
+4. lingkaran     -3 -&gt; None  [Lulus]
+5. persegi       -2 -&gt; None  [Lulus]
+6. segitiga       4 -&gt; None  [Lulus]
+7. lingkaran    0.5 -&gt; (0.79, 3.14)  [Lulus]
+Semua lulus</code></pre></div>
+    </details>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>No</th><th>Input</th><th>Diharapkan</th><th>Hasil (versi akhir)</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>lingkaran, 7</td><td>luas 153.94, keliling 43.98</td><td>sesuai</td><td>Lulus</td></tr>
+      <tr><td>2</td><td>persegi, 5</td><td>luas 25.00, keliling 20.00</td><td>sesuai</td><td>Lulus</td></tr>
+      <tr><td>3</td><td>lingkaran, 0</td><td>pesan tidak valid</td><td>sesuai</td><td>Lulus</td></tr>
+      <tr><td>4</td><td>lingkaran, -3</td><td>pesan tidak valid</td><td>sesuai (draf pertama: gagal)</td><td>Lulus</td></tr>
+      <tr><td>5</td><td>persegi, -2</td><td>pesan tidak valid</td><td>sesuai</td><td>Lulus</td></tr>
+      <tr><td>6</td><td>segitiga, 4</td><td>pesan tidak valid</td><td>sesuai</td><td>Lulus</td></tr>
+      <tr><td>7</td><td>lingkaran, 0.5</td><td>luas 0.79, keliling 3.14</td><td>sesuai</td><td>Lulus</td></tr>
+      <tr><td>8</td><td>lingkaran, &lsquo;abc&rsquo; (teks, versi terminal)</td><td>pesan tidak valid</td><td>sesuai (sebelum perbaikan: program berhenti dengan <code>ValueError</code>)</td><td>Lulus</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Perubahan</th><th>Alasan</th></tr></thead>
+    <tbody>
+      <tr><td><code>r != 0</code> diganti <code>valid_positif()</code> yang memeriksa <code>nilai &gt; 0</code></td><td>Ukuran negatif lolos validasi dan menghasilkan keliling negatif (kasus 4)</td></tr>
+      <tr><td>Validasi dipindahkan ke <code>hitung()</code> dan fungsi mengembalikan <code>None</code> bila tidak valid, bukan mencetak pesan</td><td>Fungsi tidak boleh mencetak sendiri: pemanggil (terminal atau Streamlit) yang memutuskan cara menampilkan pesan</td></tr>
+      <tr><td><code>float(input())</code> dibungkus <code>try</code>/<code>except ValueError</code> di <code>main_terminal.py</code></td><td>Pengguna yang mengetik teks membuat program berhenti (kasus 8). Pada Streamlit, <code>number_input</code> sudah menolak teks</td></tr>
+      <tr><td>Menambahkan pilihan satuan (cm, m, mm) di UI</td><td>Masukan dari uji pengguna: siswa mengukur dengan satuan berbeda</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Bukti bahwa input teks ditangani pada versi akhir:</p>
+  <div class="snippet">
+    <p class="snippet-label">main_terminal.py dengan input teks</p>
+    <pre><code># main_terminal.py
+# Program utama versi terminal (Tahap 3, dengan perbaikan Tahap 6)
+from bidang import hitung
+
+bentuk = input("Pilih bentuk (lingkaran/persegi): ")
+try:
+    ukuran = float(input("Masukkan jari-jari atau sisi (cm): "))
+except ValueError:                      # perbaikan Tahap 6: input bukan angka
+    ukuran = 0
+
+hasil = hitung(bentuk, ukuran)
+if hasil is None:
+    print("Silakan masukkan bentuk dan ukuran yang valid")
+else:
+    luas, keliling = hasil
+    print(f"Luas     = {luas:.2f} cm2")
+    print(f"Keliling = {keliling:.2f} cm")</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Pilih bentuk (lingkaran/persegi): lingkaran
+Masukkan jari-jari atau sisi (cm): abc
+Silakan masukkan bentuk dan ukuran yang valid</code></pre></div>
+    </details>
+  </div>
+
+  <h2 id="tahap7">Tahap 7: Presentasi</h2>
+  <p>Kerangka presentasi ±10 menit demo dan ±5 menit tanya jawab:</p>
+  <ol>
+    <li><strong>Masalah dan solusi</strong> (1 menit): siswa SD kesulitan memeriksa hitungan luas dan keliling.</li>
+    <li><strong>Demo langsung</strong> (5 menit): lingkaran r = 7, persegi s = 5, lalu ukuran 0 dan negatif untuk menunjukkan pesan kesalahan.</li>
+    <li><strong>Fitur utama dan UI</strong> (2 menit): dropdown bentuk, label yang berubah, pilihan satuan.</li>
+    <li><strong>Tantangan</strong> (2 menit): bug <code>r != 0</code> yang ditemukan lewat pengujian dan cara memperbaikinya.</li>
+  </ol>
+  <p>Contoh pertanyaan yang bisa diberikan kepada anggota mana pun: &ldquo;Mengapa <code>hitung_lingkaran</code> memakai <code>return</code> dan bukan <code>print</code>?&rdquo; atau &ldquo;Apa yang terjadi jika <code>valid_positif</code> dihapus?&rdquo;</p>
+
+  <h2 id="syarat">Apakah contoh ini memenuhi syarat minimum?</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Syarat minimum</th><th>Contoh ini</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td>Tiga fungsi buatan sendiri dengan parameter dan return</td><td>Ya</td><td>Empat fungsi: <code>hitung_lingkaran</code>, <code>hitung_persegi</code>, <code>valid_positif</code>, <code>hitung</code></td></tr>
+      <tr><td>Percabangan dan perulangan</td><td>Sebagian</td><td>Ada <code>if</code>/<code>elif</code>; <strong>belum ada perulangan</strong></td></tr>
+      <tr><td>Minimal satu struktur data</td><td>Ya</td><td>List <code>SATUAN</code> di <code>app.py</code></td></tr>
+      <tr><td>Validasi input</td><td>Ya</td><td><code>valid_positif()</code> dan <code>try</code>/<code>except</code></td></tr>
+      <tr><td>Antarmuka sederhana</td><td>Ya</td><td>Streamlit</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Contoh ini hanya memenuhi sebagian syarat. Proyek Anda perlu melengkapinya, misalnya dengan perulangan untuk menghitung banyak bentuk sekaligus dari sebuah daftar, atau menu yang kembali ke awal setelah satu perhitungan.</p>
+
+  <div class="prevnext">
+    <a href="proyekakhir.html"><span class="dir">Sebelumnya</span>&larr; Proyek Akhir: panduan</a>
+    <span></span>
+  </div>
+  </div>
+  </div>
+</main>
+
+<footer class="page-footer">
+  <div class="footer-inner">
+    <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
+    <span>Halaman v1.3 &middot; 30 November 2026</span>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

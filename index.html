@@ -1,8 +1,8 @@
 <!--
   index.html
-  Version: 1.3
-  Date: 2026-11-15
-  Changes: v1.3 adds the Minggu 8 link to the top navigation and flips the Minggu 8 syllabus card to "Tersedia" with a live link to week08.html (card title "Fungsi" expanded to "Membuat Fungsi" to match the page and deck); no other changes.
+  Version: 1.6
+  Date: 2026-11-30
+  Changes: v1.6 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). Also flips the Minggu 9 and 10 syllabus cards to "Tersedia" with live links, retitled to the topics actually taught (Algoritma &amp; Flowchart; Build UI with Streamlit) per Flo's choice to keep the syllabus dates. v1.5 renames "syarat minimal" to "syarat minimum" in the Proyek Akhir callout. v1.4 adds the Proyek Akhir link to the top navigation and a Proyek Akhir callout (links to proyekakhir.html and proyekakhir-contoh.html) above the references (no other change). v1.3 adds the Minggu 8 link to the top navigation and flips the Minggu 8 syllabus card to "Tersedia" with a live link to week08.html (card title "Fungsi" expanded to "Membuat Fungsi" to match the page and deck); no other changes.
   Earlier: v1.2 reduces em-dash usage in prose per Flo's request (5 of 5
   em-dashes replaced with commas, periods, colons, or a plain hyphen as
   natural substitutes); no changes to code, reveal-output text, or HTML
@@ -38,14 +38,18 @@
     </div>
     <nav class="top-nav" aria-label="Navigasi utama">
       <a href="index.html" aria-current="page">Silabus</a>
-      <a href="week01.html">Minggu 1</a>
-      <a href="week02.html">Minggu 2</a>
-      <a href="week03.html">Minggu 3</a>
-      <a href="week04.html">Minggu 4</a>
-      <a href="week05.html">Minggu 5</a>
-      <a href="week06.html">Minggu 6</a>
-      <a href="week07.html">Minggu 7</a>
-      <a href="week08.html">Minggu 8</a>
+      <span class="nav-label">Minggu</span>
+      <a class="wk" href="week01.html" aria-label="Minggu 1" title="Minggu 1">1</a>
+      <a class="wk" href="week02.html" aria-label="Minggu 2" title="Minggu 2">2</a>
+      <a class="wk" href="week03.html" aria-label="Minggu 3" title="Minggu 3">3</a>
+      <a class="wk" href="week04.html" aria-label="Minggu 4" title="Minggu 4">4</a>
+      <a class="wk" href="week05.html" aria-label="Minggu 5" title="Minggu 5">5</a>
+      <a class="wk" href="week06.html" aria-label="Minggu 6" title="Minggu 6">6</a>
+      <a class="wk" href="week07.html" aria-label="Minggu 7" title="Minggu 7">7</a>
+      <a class="wk" href="week08.html" aria-label="Minggu 8" title="Minggu 8">8</a>
+      <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
+      <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
+      <a href="proyekakhir.html">Proyek Akhir</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -138,22 +142,22 @@
       </span>
       <span class="wk-status ready">Tersedia</span>
     </a>
-    <span class="week-card is-todo">
+    <a class="week-card is-ready" href="week09.html">
       <span class="wk-num">09</span>
       <span class="wk-body">
-        <span class="wk-title">Pendahuluan Data Science dengan NumPy</span>
+        <span class="wk-title">Algoritma &amp; Flowchart</span>
         <span class="wk-date">24 &amp; 25 November 2026</span>
       </span>
-      <span class="wk-status todo">Segera</span>
-    </span>
-    <span class="week-card is-todo">
+      <span class="wk-status ready">Tersedia</span>
+    </a>
+    <a class="week-card is-ready" href="week10.html">
       <span class="wk-num">10</span>
       <span class="wk-body">
-        <span class="wk-title">Manipulasi Data Tidak Terstruktur (Gambar)</span>
+        <span class="wk-title">Build UI with Streamlit</span>
         <span class="wk-date">1 &amp; 2 Desember 2026</span>
       </span>
-      <span class="wk-status todo">Segera</span>
-    </span>
+      <span class="wk-status ready">Tersedia</span>
+    </a>
     <span class="week-card is-todo">
       <span class="wk-num">11</span>
       <span class="wk-body">
@@ -195,6 +199,11 @@
     </span>
   </div>
 
+  <div class="callout">
+    <p class="callout-title">Proyek Akhir (Minggu 8&ndash;14)</p>
+    <p>Final project berkelompok, tujuh tahap, satu tahap per minggu. Baca <a href="proyekakhir.html">panduan proyek akhir</a> untuk kelompok, kalender, syarat minimum, dan isi tiap tahap, atau lihat <a href="proyekakhir-contoh.html">contoh lengkapnya</a>.</p>
+  </div>
+
   <h2>Referensi</h2>
   <ul>
     <li>Swaroop, H. (2022). <em>A Byte of Python.</em> Independent.</li>
@@ -214,7 +223,7 @@
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Situs v1.3 &middot; 15 November 2026</span>
+    <span>Situs v1.5 &middot; 17 November 2026</span>
   </div>
 </footer>
 
