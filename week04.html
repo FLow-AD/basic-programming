@@ -1,8 +1,8 @@
 <!--
   week04.html
-  Version: 2.6
-  Date: 2026-11-30
-  Changes: v2.6 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.5 adds the Proyek Akhir link to the top navigation (no other change). v2.4 adds the Minggu 8 link to the top navigation; no content changes.
+  Version: 2.7
+  Date: 2026-12-02
+  Changes: v2.7 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.6 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.5 adds the Proyek Akhir link to the top navigation (no other change). v2.4 adds the Minggu 8 link to the top navigation; no content changes.
   Earlier: v2.3 replaces "NIM" with "NRP" everywhere it is shown to the student (the practice
   section title and table-of-contents entry, the input label and its empty-input
   message, the practice intro paragraph, and the "Tugas" callout); no other content,
@@ -79,6 +79,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -88,7 +89,28 @@
   <div class="page-head">
     <p class="eyebrow">Minggu 4 &middot; 6 &amp; 7 Oktober 2026</p>
     <h1>Data Dinamis: Sets</h1>
-    <p class="subtitle">Sebuah struktur yang menyimpan kumpulan data <strong>unik</strong> dan <strong>tidak berurutan</strong> &mdash; mirip himpunan dalam matematika, lengkap dengan operasi gabungan, irisan, dan selisihnya.</p>
+    <p class="subtitle">Sebuah struktur yang menyimpan kumpulan data <strong>unik</strong> dan <strong>tidak berurutan</strong> &mdash; mirip set dalam matematika, lengkap dengan operasi gabungan, irisan, dan selisihnya.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a href="#latihan-mandiri">Latihan mandiri</a>
+      <a class="all" href="download.html#minggu-4">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>membentuk set dan memeriksa ukuran serta keanggotaannya;</li>
+      <li>melakukan gabungan, irisan, dan selisih, serta memeriksa relasi antar set;</li>
+      <li>membedakan set dengan frozenset.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 03</summary>
+        <ul>
+        <li><strong>Sub-CPMK 03</strong>: Mahasiswa mampu mengidentifikasi struktur data, merangkum, menggunakan, dan mendemonstrasikan operasi pada berbagai struktur data.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
   </div>
 
   <div class="cols">
@@ -111,7 +133,7 @@
   <div class="content">
 
   <h2 id="apa-itu">Apa itu set?</h2>
-  <p><strong>Set</strong> (himpunan) adalah salah satu tipe data komposit Python, seperti list ia dapat menyimpan sekumpulan data. Sets == himpunan matematika: hubungan antara dua buah himpunan dinyatakan lewat irisan dan gabungan, dan dalam Python koleksi data yang unik dalam suatu set disebut sebagai elemen atau anggota himpunan.</p>
+  <p><strong>Set</strong> adalah salah satu data type komposit Python, seperti list ia dapat menyimpan sekumpulan data. Sets == set matematika: hubungan antara dua buah set dinyatakan lewat irisan dan gabungan, dan dalam Python koleksi data yang unik dalam suatu set disebut sebagai elemen atau anggota set.</p>
   <p>Karakteristik set:</p>
   <ul>
     <li>Tidak memiliki urutan (unordered).</li>
@@ -186,7 +208,7 @@ print(x)</code></pre>
       <p class="reveal-note">Hasil: <code>&lt;class 'set'&gt;</code> lalu <code>set()</code>.</p>
     </div>
     <div class="compare-col warn">
-      <span class="tag">Sintaks benar, tapi bukan set kosong</span>
+      <span class="tag">Syntax benar, tapi bukan set kosong</span>
       <pre><code>x = {}
 print(type(x))
 print(x)</code></pre>
@@ -237,7 +259,7 @@ True
 False</code></pre></div>
     </details>
   </div>
-  <p>Set tidak memiliki indeks dan tidak bisa dipotong (di-<em>slice</em>), karena tidak ada konsep "elemen pertama" pada sesuatu yang tidak berurutan:</p>
+  <p>Set tidak memiliki index dan tidak bisa dipotong (di-<em>slice</em>), karena tidak ada konsep "elemen pertama" pada sesuatu yang tidak berurutan:</p>
   <div class="snippet">
     <pre><code>x = {'foo', 'bar', 'baz'}
 x[0]</code></pre>
@@ -248,7 +270,7 @@ x[0]</code></pre>
   </div>
 
   <h2 id="operasi">Operasi pada set</h2>
-  <p>Operasi pada set dalam Python secara umum sama seperti himpunan dalam matematika. Setiap operasi tersedia dalam dua bentuk: sebagai <strong>metode</strong> dan sebagai <strong>operator</strong>, keduanya ekivalen.</p>
+  <p>Operasi pada set dalam Python secara umum sama seperti set dalam matematika. Setiap operasi tersedia dalam dua bentuk: sebagai <strong>metode</strong> dan sebagai <strong>operator</strong>, keduanya ekivalen.</p>
 
   <h3>1. Gabungan (union)</h3>
   <div class="snippet">
@@ -278,7 +300,7 @@ print(a | b | c | d)</code></pre>
   </div>
 
   <h3>2. Irisan (intersection)</h3>
-  <p>Mencari elemen yang eksis pada kedua himpunan.</p>
+  <p>Mencari elemen yang eksis pada kedua set.</p>
   <div class="snippet">
     <pre><code>x1 = {'foo', 'bar', 'baz'}
 x2 = {'baz', 'qux', 'quux'}
@@ -306,7 +328,7 @@ print(a &amp; b &amp; c &amp; d)</code></pre>
   </div>
 
   <h3>3. Selisih (difference)</h3>
-  <p>Mencari elemen yang merupakan anggota himpunan satu tetapi bukan anggota himpunan kedua, yaitu membuang anggota himpunan 1 yang juga merupakan anggota himpunan 2.</p>
+  <p>Mencari elemen yang merupakan anggota set satu tetapi bukan anggota set kedua, yaitu membuang anggota set 1 yang juga merupakan anggota set 2.</p>
   <div class="snippet">
     <pre><code>x1 = {'foo', 'bar', 'baz'}
 x2 = {'baz', 'qux', 'quux'}
@@ -334,7 +356,7 @@ print(a - b - c)</code></pre>
   </div>
 
   <h3>4. Selisih simetris (symmetric difference)</h3>
-  <p>Mencari elemen-elemen yang merupakan anggota himpunan 1, himpunan 2, tetapi bukan keduanya (yang tidak ada di irisannya).</p>
+  <p>Mencari elemen-elemen yang merupakan anggota set 1, set 2, tetapi bukan keduanya (yang tidak ada di irisannya).</p>
   <div class="snippet">
     <pre><code>x1 = {'foo', 'bar', 'baz'}
 x2 = {'baz', 'qux', 'quux'}
@@ -387,7 +409,7 @@ a.symmetric_difference(b, c)</code></pre>
   <h2 id="relasi">Memeriksa relasi antar set</h2>
 
   <h3>Beririsan atau tidak (<code>isdisjoint</code>)</h3>
-  <p>Bila hasilnya <code>True</code>, irisan dari kedua himpunan tersebut merupakan himpunan kosong.</p>
+  <p>Bila hasilnya <code>True</code>, irisan dari kedua set tersebut merupakan set kosong.</p>
   <div class="snippet">
     <pre><code>x1 = {'foo', 'bar', 'baz'}
 x2 = {'baz', 'qux', 'quux'}
@@ -417,7 +439,7 @@ set()</code></pre></div>
   </div>
 
   <h3>Subset (<code>issubset</code>, <code>&lt;=</code>) dan proper subset (<code>&lt;</code>)</h3>
-  <p>Memeriksa apakah suatu himpunan merupakan bagian dari himpunan lainnya:</p>
+  <p>Memeriksa apakah suatu set merupakan bagian dari set lainnya:</p>
   <div class="snippet">
     <pre><code>x1 = {'foo', 'bar', 'baz'}
 print(x1.issubset({'foo', 'bar', 'baz', 'qux', 'quux'}))
@@ -429,7 +451,7 @@ print(x1 &lt;= x1)</code></pre>
       <div class="reveal-output"><pre><code>True
 False
 True</code></pre></div>
-      <p class="reveal-note"><code>x1 &lt;= x1</code> bernilai <code>True</code>: <code>&lt;=</code> mengizinkan himpunan yang identik (subset boleh sama dengan himpunan itu sendiri).</p>
+      <p class="reveal-note"><code>x1 &lt;= x1</code> bernilai <code>True</code>: <code>&lt;=</code> mengizinkan set yang identik (subset boleh sama dengan set itu sendiri).</p>
     </details>
   </div>
   <p><strong>Proper subset</strong> (<code>&lt;</code>) lebih ketat: tidak boleh identik.</p>
@@ -448,12 +470,12 @@ print(x1 &lt; x1)</code></pre>
       <div class="reveal-output"><pre><code>True
 False
 False</code></pre></div>
-      <p class="reveal-note">Begitu <code>x1</code> dan <code>x2</code> identik, <code>x1 &lt; x2</code> menjadi <code>False</code>, termasuk <code>x1 &lt; x1</code>, sebuah himpunan bukan proper subset dari dirinya sendiri.</p>
+      <p class="reveal-note">Begitu <code>x1</code> dan <code>x2</code> identik, <code>x1 &lt; x2</code> menjadi <code>False</code>, termasuk <code>x1 &lt; x1</code>, sebuah set bukan proper subset dari dirinya sendiri.</p>
     </details>
   </div>
 
   <h3>Superset (<code>issuperset</code>, <code>&gt;=</code>) dan proper superset (<code>&gt;</code>)</h3>
-  <p>Memeriksa apakah suatu himpunan berisi semua elemen yang terdapat di himpunan lainnya:</p>
+  <p>Memeriksa apakah suatu set berisi semua elemen yang terdapat di set lainnya:</p>
   <div class="snippet">
     <pre><code>x1 = {'foo', 'bar', 'baz'}
 print(x1.issuperset({'foo', 'bar'}))
@@ -514,7 +536,7 @@ print(sorted(x1))</code></pre>
       <summary class="reveal-btn">Tampilkan hasil</summary>
       <div class="reveal-output"><pre><code>['bar', 'baz', 'foo', 'qux']
 ['bar', 'baz', 'corge', 'foo', 'garply', 'qux']</code></pre></div>
-      <p class="reveal-note"><code>x1.update(x2[, x3, &hellip;])</code> dan <code>x1 |= x2 [| x3 &hellip;]</code> keduanya bisa menerima lebih dari satu himpunan/iterable sekaligus.</p>
+      <p class="reveal-note"><code>x1.update(x2[, x3, &hellip;])</code> dan <code>x1 |= x2 [| x3 &hellip;]</code> keduanya bisa menerima lebih dari satu set/iterable sekaligus.</p>
     </details>
   </div>
   <div class="snippet">
@@ -569,11 +591,11 @@ print(sorted(x1))</code></pre>
       <table>
         <thead><tr><th>Metode</th><th>Kegunaan</th></tr></thead>
         <tbody>
-          <tr><td><code>x.add(&lt;elem&gt;)</code></td><td>Menambahkan satu anggota ke dalam himpunan.</td></tr>
-          <tr><td><code>x.remove(&lt;elem&gt;)</code></td><td>Menghapus anggota dari himpunan; error jika elemen tidak ada.</td></tr>
-          <tr><td><code>x.discard(&lt;elem&gt;)</code></td><td>Menghapus anggota dari himpunan; aman meski elemen tidak ada.</td></tr>
+          <tr><td><code>x.add(&lt;elem&gt;)</code></td><td>Menambahkan satu anggota ke dalam set.</td></tr>
+          <tr><td><code>x.remove(&lt;elem&gt;)</code></td><td>Menghapus anggota dari set; error jika elemen tidak ada.</td></tr>
+          <tr><td><code>x.discard(&lt;elem&gt;)</code></td><td>Menghapus anggota dari set; aman meski elemen tidak ada.</td></tr>
           <tr><td><code>x.pop()</code></td><td>Menghapus dan mengembalikan satu anggota (arbitrary, karena set tidak berurutan).</td></tr>
-          <tr><td><code>x.clear()</code></td><td>Mengosongkan himpunan.</td></tr>
+          <tr><td><code>x.clear()</code></td><td>Mengosongkan set.</td></tr>
         </tbody>
       </table>
       <p style="margin: 10px 0 0; font-size: 14px;"><code>&lt;elem&gt;</code> harus bersifat immutable dan berupa satu objek.</p>
@@ -768,7 +790,7 @@ print(d)</code></pre>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v2.6 &middot; 30 November 2026</span>
+    <span>Halaman v2.7 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

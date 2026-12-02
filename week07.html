@@ -1,8 +1,8 @@
 <!--
   week07.html
-  Version: 2.4
-  Date: 2026-11-30
-  Changes: v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation and a "Berikutnya" link to week08.html at the bottom; no content changes.
+  Version: 2.6
+  Date: 2026-12-02
+  Changes: v2.6 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.5 replaces the term keluaran with output (Flo's request); no other change. v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation and a "Berikutnya" link to week08.html at the bottom; no content changes.
   Earlier: v2.1 reduces em-dash usage in prose per Flo's request (24 of 29 em-dashes replaced with commas, periods, colons, parentheses, or connector words as natural substitutes); no changes to code, reveal-output text, or HTML structure/classes; re-validated with check_pages.py (0 mismatches) and a tag-balance check (no mismatches).
   v2.0 applies the site's redesign: wraps the existing table
   of contents in a sticky left section rail ("aside class=sidenav")
@@ -60,6 +60,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -70,6 +71,26 @@
     <p class="eyebrow">Minggu 7 &middot; 27 &amp; 28 Oktober 2026</p>
     <h1>Teknik Memformat String</h1>
     <p class="subtitle">Dua cara menyisipkan nilai ke dalam string: metode <code>.format()</code> dan <em>formatted string literal</em> (f-string) &mdash; beserta mini-language <code>format_spec</code> yang dipakai keduanya untuk mengatur lebar, perataan, dan presisi tampilan.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a class="all" href="download.html#minggu-7">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>menyisipkan nilai ke dalam string dengan <code>.format()</code> dan f-string;</li>
+      <li>mengatur lebar, perataan, dan presisi tampilan dengan <code>format_spec</code>;</li>
+      <li>mengenali batasan f-string dan memilih cara yang sesuai.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 05</summary>
+        <ul>
+        <li><strong>Sub-CPMK 05</strong>: Mahasiswa mampu mengidentifikasi, membedakan, dan mengoperasikan fungsi pengulangan untuk memecahkan masalah.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
   </div>
 
   <div class="cols">
@@ -131,7 +152,7 @@
   </div>
 
   <h3 id="argumen-posisi">Argumen posisi</h3>
-  <p>Argumen posisi disisipkan ke dalam <code>&lt;template&gt;</code> dalam bentuk angka, seperti indeks pada list. Nomor yang sama boleh dipakai berulang kali, dan urutannya boleh ditulis bebas (tidak harus 0, 1, 2, ...):</p>
+  <p>Argumen posisi disisipkan ke dalam <code>&lt;template&gt;</code> dalam bentuk angka, seperti index pada list. Nomor yang sama boleh dipakai berulang kali, dan urutannya boleh ditulis bebas (tidak harus 0, 1, 2, ...):</p>
   <div class="snippet">
     <pre><code>print('{0}/{1}/{2}'.format('foo', 'bar', 'baz'))
 print('{2}.{1}.{0}/{0}{0}.{1}{1}.{2}{2}'.format('foo', 'bar', 'baz'))</code></pre>
@@ -142,12 +163,12 @@ baz.bar.foo/foofoo.barbar.bazbaz</code></pre></div>
     </details>
   </div>
   <div class="snippet">
-    <p class="snippet-label">Indeks yang tidak ada &mdash; tebak dulu, lalu klik untuk lihat hasil</p>
+    <p class="snippet-label">Index yang tidak ada &mdash; tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>'{3}'.format('foo', 'bar', 'baz')</code></pre>
     <details class="reveal">
       <summary class="reveal-btn">Lihat hasil</summary>
       <div class="reveal-output is-error"><pre><code>IndexError: Replacement index 3 out of range for positional args tuple</code></pre></div>
-      <p class="reveal-note">Hanya ada 3 argumen posisi (indeks 0, 1, 2), sedangkan indeks <code>3</code> tidak ada.</p>
+      <p class="reveal-note">Hanya ada 3 argumen posisi (index 0, 1, 2), sedangkan index <code>3</code> tidak ada.</p>
     </details>
   </div>
   <div class="callout">
@@ -166,7 +187,7 @@ baz.bar.foo/foofoo.barbar.bazbaz</code></pre></div>
     <div class="compare-col no">
       <span class="tag">Field lebih banyak dari argumen</span>
       <pre><code>'{}{}{}{}'.format('foo','bar','baz')</code></pre>
-      <p class="reveal-note"><code>IndexError: Replacement index 3 out of range for positional args tuple</code>: 4 field otomatis (indeks 0&ndash;3) tapi cuma 3 argumen.</p>
+      <p class="reveal-note"><code>IndexError: Replacement index 3 out of range for positional args tuple</code>: 4 field otomatis (index 0&ndash;3) tapi cuma 3 argumen.</p>
     </div>
     <div class="compare-col warn">
       <span class="tag">Argumen lebih banyak dari field</span>
@@ -176,7 +197,7 @@ baz.bar.foo/foofoo.barbar.bazbaz</code></pre></div>
     <div class="compare-col no">
       <span class="tag">Mencampur manual &amp; otomatis</span>
       <pre><code>'{1}{}{0}'.format('foo','bar','baz')</code></pre>
-      <p class="reveal-note"><code>ValueError: cannot switch from manual field specification to automatic field numbering</code>: sekali memakai indeks manual (<code>{1}</code>, <code>{0}</code>) dalam satu template, field otomatis (<code>{}</code>) tidak boleh dicampur di situ.</p>
+      <p class="reveal-note"><code>ValueError: cannot switch from manual field specification to automatic field numbering</code>: sekali memakai index manual (<code>{1}</code>, <code>{0}</code>) dalam satu template, field otomatis (<code>{}</code>) tidak boleh dicampur di situ.</p>
     </div>
   </div>
 
@@ -224,7 +245,7 @@ foo/bar/baz</code></pre></div>
     </details>
   </div>
   <div class="compare-col no" style="margin: 14px 0 20px;">
-    <span class="tag">Keyword sebelum positional: ini bukan aturan .format(), tapi aturan sintaks Python untuk pemanggilan fungsi apa pun</span>
+    <span class="tag">Keyword sebelum positional: ini bukan aturan .format(), tapi aturan syntax Python untuk pemanggilan fungsi apa pun</span>
     <pre><code>'{0}{x}{1}'.format('foo', x='baz', 'bar')</code></pre>
     <p class="reveal-note"><code>SyntaxError: positional argument follows keyword argument</code>: begitu satu argumen ditulis pakai <code>nama=</code>, semua argumen posisi setelahnya juga dianggap melanggar urutan, walau di sini niatnya menyisipkan satu argumen posisi terakhir.</p>
   </div>
@@ -249,8 +270,8 @@ print('{0}/{1}/{s}'.format(x, y, s=z))</code></pre>
       <table>
         <thead><tr><th>Komponen</th><th>Arti</th></tr></thead>
         <tbody>
-          <tr><td><code>&lt;name&gt;</code></td><td>Menentukan sumber nilai yang akan diformat (indeks posisi atau nama keyword).</td></tr>
-          <tr><td><code>&lt;conversion&gt;</code></td><td>Menentukan fungsi bawaan Python mana yang dipakai untuk mengonversi nilainya menjadi string.</td></tr>
+          <tr><td><code>&lt;name&gt;</code></td><td>Menentukan sumber nilai yang akan diformat (index posisi atau nama keyword).</td></tr>
+          <tr><td><code>&lt;conversion&gt;</code></td><td>Menentukan built-in function Python mana yang dipakai untuk mengonversi nilainya menjadi string.</td></tr>
           <tr><td><code>&lt;format_spec&gt;</code></td><td>Merincikan detail lebih lanjut tentang bagaimana nilai tersebut ditampilkan.</td></tr>
         </tbody>
       </table>
@@ -296,11 +317,11 @@ print('{0!r}'.format('hi'))</code></pre>
           <tr><td><code>&lt;fill&gt;</code></td><td>Karakter yang dipakai untuk mengisi ruang kosong ketika nilai belum memenuhi seluruh lebar field.</td></tr>
           <tr><td><code>&lt;align&gt;</code></td><td>Perataan nilai ketika nilai belum memenuhi seluruh lebar field (<code>&lt;</code> kiri, <code>&gt;</code> kanan, <code>^</code> tengah).</td></tr>
           <tr><td><code>&lt;sign&gt;</code></td><td>Mengatur apakah tanda (+/&minus;) disertakan di depan nilai numerik.</td></tr>
-          <tr><td><code>#</code></td><td>Memilih bentuk keluaran alternatif untuk tipe presentasi tertentu.</td></tr>
+          <tr><td><code>#</code></td><td>Memilih bentuk output alternatif untuk tipe presentasi tertentu.</td></tr>
           <tr><td><code>0</code></td><td>Nilai diisi angka nol di sebelah kiri, bukan spasi ASCII.</td></tr>
-          <tr><td><code>&lt;width&gt;</code></td><td>Lebar minimum dari keluaran.</td></tr>
-          <tr><td><code>&lt;group&gt;</code></td><td>Karakter pengelompokan untuk keluaran numerik (mis. pemisah ribuan).</td></tr>
-          <tr><td><code>.&lt;prec&gt;</code></td><td>Jumlah digit di belakang titik desimal untuk tipe floating-point, atau lebar keluaran maksimum untuk tipe string.</td></tr>
+          <tr><td><code>&lt;width&gt;</code></td><td>Lebar minimum dari output.</td></tr>
+          <tr><td><code>&lt;group&gt;</code></td><td>Karakter pengelompokan untuk output numerik (mis. pemisah ribuan).</td></tr>
+          <tr><td><code>.&lt;prec&gt;</code></td><td>Jumlah digit di belakang titik desimal untuk tipe floating-point, atau lebar output maksimum untuk tipe string.</td></tr>
           <tr><td><code>&lt;type&gt;</code></td><td>Tipe presentasi: jenis konversi yang dilakukan pada argumen terkait.</td></tr>
         </tbody>
       </table>
@@ -378,7 +399,7 @@ print('{:#b}'.format(10))</code></pre>
   </div>
 
   <h3 id="nested-replacement">Nested replacement fields</h3>
-  <p><code>&lt;name&gt;</code> mengindikasikan argumen yang disisipkan, dapat berupa angka (indeks) untuk positional arguments atau kata kunci untuk keyword argument. Kalau argumen itu sendiri berupa list, elemennya bisa diakses langsung di dalam replacement field dengan menuliskan indeksnya; inilah yang disebut <em>nested replacement</em>:</p>
+  <p><code>&lt;name&gt;</code> mengindikasikan argumen yang disisipkan, dapat berupa angka (index) untuk positional arguments atau keyword untuk keyword argument. Kalau argumen itu sendiri berupa list, elemennya bisa diakses langsung di dalam replacement field dengan menuliskan index-nya; inilah yang disebut <em>nested replacement</em>:</p>
   <div class="snippet">
     <pre><code>x, y, z = 1, 2, 3
 a = ['foo', 'bar', 'baz']
@@ -388,7 +409,7 @@ print('{my_list[0]}, {my_list[2]}'.format(my_list=a))</code></pre>
       <summary class="reveal-btn">Lihat hasil</summary>
       <div class="reveal-output"><pre><code>foo, baz
 foo, baz</code></pre></div>
-      <p class="reveal-note"><code>{0[0]}</code> berarti: ambil argumen posisi ke-0 (yaitu <code>a</code>), lalu indeks <code>[0]</code>-nya. <code>{my_list[2]}</code> berarti: ambil keyword argument <code>my_list</code>, lalu indeks <code>[2]</code>-nya. Perhatikan tidak ada tanda kutip di sekitar <code>0</code> maupun <code>2</code> di dalam kurung siku, berbeda dari indexing Python biasa.</p>
+      <p class="reveal-note"><code>{0[0]}</code> berarti: ambil argumen posisi ke-0 (yaitu <code>a</code>), lalu index <code>[0]</code>-nya. <code>{my_list[2]}</code> berarti: ambil keyword argument <code>my_list</code>, lalu index <code>[2]</code>-nya. Perhatikan tidak ada tanda kutip di sekitar <code>0</code> maupun <code>2</code> di dalam kurung siku, berbeda dari indexing Python biasa.</p>
     </details>
   </div>
 
@@ -455,7 +476,7 @@ x=5, y=3, x + y = 8</code></pre></div>
   </div>
 
   <h3 id="fstring-batasan">Batasan</h3>
-  <p>Bagian ekspresi di dalam <code>{ }</code> historisnya (sebelum Python 3.12) punya dua batasan sintaks yang sering mengejutkan pemula:</p>
+  <p>Bagian ekspresi di dalam <code>{ }</code> historisnya (sebelum Python 3.12) punya dua batasan syntax yang sering mengejutkan pemula:</p>
   <div class="compare-grid">
     <div class="compare-col no">
       <span class="tag">Backslash di dalam ekspresi</span>
@@ -479,7 +500,7 @@ x=5, y=3, x + y = 8</code></pre></div>
   </div>
 
   <div class="prevnext">
-    <a href="week06.html"><span class="dir">Sebelumnya</span>&larr; Minggu 6: Pengulangan, Input dan Output</a>
+    <a href="week06.html"><span class="dir">Sebelumnya</span>&larr; Minggu 6: Looping, Input dan Output</a>
     <a href="week08.html"><span class="dir">Selanjutnya</span>Minggu 8: Membuat Fungsi &rarr;</a>
   </div>
   </div>
@@ -489,7 +510,7 @@ x=5, y=3, x + y = 8</code></pre></div>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v2.4 &middot; 30 November 2026</span>
+    <span>Halaman v2.6 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

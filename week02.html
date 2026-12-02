@@ -1,8 +1,8 @@
 <!--
   week02.html
-  Version: 2.6
-  Date: 2026-11-30
-  Changes: v2.6 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.5 adds the Proyek Akhir link to the top navigation (no other change). v2.4 adds the Minggu 8 link to the top navigation; no content changes.
+  Version: 2.7
+  Date: 2026-12-02
+  Changes: v2.7 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.6 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.5 adds the Proyek Akhir link to the top navigation (no other change). v2.4 adds the Minggu 8 link to the top navigation; no content changes.
   Earlier: v2.3 replaces "NIM" with "NRP" everywhere it is shown to the student (the practice
   section title and table-of-contents entry, the input label and its empty-input
   message, the practice intro paragraph, and the "Tugas" callout); no other content,
@@ -70,6 +70,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -79,7 +80,28 @@
   <div class="page-head">
     <p class="eyebrow">Minggu 2 &middot; 22 &amp; 23 September 2026</p>
     <h1>Data Dinamis: List &amp; Tuple</h1>
-    <p class="subtitle">Struktur data yang bisa menyimpan sejumlah data sekaligus: list yang bisa diubah, dan tuple yang tidak.</p>
+    <p class="subtitle">Data structure yang bisa menyimpan sejumlah data sekaligus: list yang bisa diubah, dan tuple yang tidak.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a href="#latihan-mandiri">Latihan mandiri</a>
+      <a class="all" href="download.html#minggu-2">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>membuat list dan tuple, lalu mengambil isinya dengan indexing dan slicing;</li>
+      <li>mengubah list dengan operator dan metode list, serta membedakan alias dengan salinan;</li>
+      <li>memakai packing dan unpacking pada tuple.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 03</summary>
+        <ul>
+        <li><strong>Sub-CPMK 03</strong>: Mahasiswa mampu mengidentifikasi struktur data, merangkum, menggunakan, dan mendemonstrasikan operasi pada berbagai struktur data.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
   </div>
 
   <div class="cols">
@@ -87,7 +109,7 @@
   <nav class="toc" aria-label="Daftar isi">
     <p class="toc-title">Daftar isi</p>
     <ol>
-      <li><a href="#struktur-data">Struktur data</a></li>
+      <li><a href="#struktur-data">Data structure</a></li>
       <li><a href="#apa-itu-list">Apa itu list?</a></li>
       <li><a href="#indexing">Indexing &amp; slicing</a></li>
       <li><a href="#operator-list">Operator &amp; fungsi pada list</a></li>
@@ -103,8 +125,8 @@
   </aside>
   <div class="content">
 
-  <h2 id="struktur-data">Struktur data</h2>
-  <p>Struktur data adalah struktur yang dapat menyimpan sejumlah data sekaligus. Python punya empat jenis bawaan: <strong>list</strong>, <strong>tuple</strong>, <strong>dictionary</strong>, dan <strong>set</strong>. Minggu ini fokus ke dua yang pertama; dictionary dan set menyusul di Minggu 3 dan 4.</p>
+  <h2 id="struktur-data">Data structure</h2>
+  <p>Data structure adalah struktur yang dapat menyimpan sejumlah data sekaligus. Python punya empat jenis bawaan: <strong>list</strong>, <strong>tuple</strong>, <strong>dictionary</strong>, dan <strong>set</strong>. Minggu ini fokus ke dua yang pertama; dictionary dan set menyusul di Minggu 3 dan 4.</p>
 
   <h2 id="apa-itu-list">Apa itu list?</h2>
   <p>List menyimpan koleksi item yang berurutan, ditulis di antara kurung siku <code>[ ]</code> dengan item dipisah koma. Karena isinya bisa ditambah, dihapus, atau diubah setelah dibuat, list disebut bertipe <strong>mutable</strong>.</p>
@@ -117,7 +139,7 @@ shoplist = ['apple', 'mango', 'carrot', 'banana']</code></pre>
   <ul>
     <li>Memiliki urutan (<em>ordered</em>): urutan yang sama isinya, jika urutannya beda, dianggap list yang berbeda.</li>
     <li>Bisa menyimpan objek apa pun, boleh campuran tipe, dan boleh berisi objek yang berulang.</li>
-    <li>Elemen diakses lewat indeks, dimulai dari <code>0</code> seperti pada string.</li>
+    <li>Elemen diakses lewat index, dimulai dari <code>0</code> seperti pada string.</li>
     <li>Bisa bersarang (list di dalam list) sedalam apa pun.</li>
     <li>Bersifat <em>mutable</em> dan dinamis (ukurannya bisa berubah).</li>
   </ul>
@@ -132,10 +154,10 @@ print(a[-1], a[-2], a[-5])</code></pre>
       <summary class="reveal-btn">Lihat hasil</summary>
       <div class="reveal-output"><pre><code>foo baz corge
 corge quux bar</code></pre></div>
-      <p class="reveal-note">Indeks negatif dihitung dari belakang: <code>a[-1]</code> adalah elemen terakhir.</p>
+      <p class="reveal-note">Index negatif dihitung dari belakang: <code>a[-1]</code> adalah elemen terakhir.</p>
     </details>
   </div>
-  <p><code>a[m:n]</code> memberikan sebagian <code>a</code> dari indeks <code>m</code> sampai <code>n</code> (tidak termasuk <code>n</code>).</p>
+  <p><code>a[m:n]</code> memberikan sebagian <code>a</code> dari index <code>m</code> sampai <code>n</code> (tidak termasuk <code>n</code>).</p>
   <div class="snippet">
     <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>a = ['foo', 'bar', 'baz', 'qux', 'quux', 'corge']
@@ -151,7 +173,7 @@ print(a[:4] + a[4:] == a)</code></pre>
 ['bar', 'baz', 'qux']
 True
 True</code></pre></div>
-      <p class="reveal-note">Slice dengan indeks positif dan negatif bisa saling bertemu di elemen yang sama; <code>a[:4] + a[4:]</code> selalu menyusun ulang seluruh list.</p>
+      <p class="reveal-note">Slice dengan index positif dan negatif bisa saling bertemu di elemen yang sama; <code>a[:4] + a[4:]</code> selalu menyusun ulang seluruh list.</p>
     </details>
   </div>
   <p>Bagian ketiga <code>a[awal:akhir:langkah]</code> mengatur <em>stride</em> (interval). Langkah negatif membalik arah.</p>
@@ -214,7 +236,7 @@ print(x[1][1][0])</code></pre>
       <summary class="reveal-btn">Lihat hasil</summary>
       <div class="reveal-output"><pre><code>5
 ccc</code></pre></div>
-      <p class="reveal-note">Operator dan fungsi hanya berlaku pada level list yang dimaksud, tidak <em>recursive</em>: <code>x</code> punya 5 elemen (3 string dan 2 sublist) &mdash; isi di dalam sublist tidak ikut dihitung oleh <code>len(x)</code>. Untuk masuk ke sublist, tambahkan indeks lagi: <code>x[1]</code> lalu <code>x[1][1]</code> lalu <code>x[1][1][0]</code>.</p>
+      <p class="reveal-note">Operator dan fungsi hanya berlaku pada level list yang dimaksud, tidak <em>recursive</em>: <code>x</code> punya 5 elemen (3 string dan 2 sublist) &mdash; isi di dalam sublist tidak ikut dihitung oleh <code>len(x)</code>. Untuk masuk ke sublist, tambahkan index lagi: <code>x[1]</code> lalu <code>x[1][1]</code> lalu <code>x[1][1][0]</code>.</p>
     </details>
   </div>
   <div class="snippet">
@@ -304,10 +326,10 @@ d is a: False d: [1, 2, 3]</code></pre></div>
       <tr><td><code>list.extend(iterable)</code></td><td><code>a.extend([1, 2, 3])</code></td><td><code>['a', 'b', 1, 2, 3]</code></td></tr>
       <tr><td><code>list.insert(index, obj)</code></td><td><code>a.insert(1, 3.14)</code></td><td><code>['a', 3.14, 'b']</code></td></tr>
       <tr><td><code>list.remove(obj)</code></td><td><code>a.remove('a')</code></td><td><code>[3.14, 'b']</code></td></tr>
-      <tr><td><code>list.pop(index=-1)</code></td><td><code>a.pop()</code> atau <code>a.pop(0)</code></td><td>Mengembalikan &amp; menghapus elemen pada <code>index</code> (indeks terakhir jika kosong)</td></tr>
+      <tr><td><code>list.pop(index=-1)</code></td><td><code>a.pop()</code> atau <code>a.pop(0)</code></td><td>Mengembalikan &amp; menghapus elemen pada <code>index</code> (index terakhir jika kosong)</td></tr>
       <tr><td><code>list.clear()</code></td><td><code>a.clear()</code></td><td><code>[]</code></td></tr>
       <tr><td><code>list.count(obj)</code></td><td><code>a.count('a')</code></td><td>Jumlah kemunculan <code>'a'</code></td></tr>
-      <tr><td><code>list.index(obj)</code></td><td><code>a.index('b')</code></td><td>Indeks kemunculan pertama <code>'b'</code></td></tr>
+      <tr><td><code>list.index(obj)</code></td><td><code>a.index('b')</code></td><td>Index kemunculan pertama <code>'b'</code></td></tr>
       <tr><td><code>list.sort(*, key=None, reverse=False)</code></td><td><code>a.sort()</code></td><td>Mengurutkan <code>a</code> di tempat; mengembalikan <code>None</code></td></tr>
       <tr><td><code>list.reverse()</code></td><td><code>a.reverse()</code></td><td>Membalik <code>a</code> di tempat</td></tr>
       <tr><td><code>list.copy()</code></td><td><code>a.copy()</code></td><td>Salinan dangkal (<em>shallow copy</em>) baru dari <code>a</code></td></tr>
@@ -316,7 +338,7 @@ d is a: False d: [1, 2, 3]</code></pre></div>
   <div class="fixed-note"><strong>Diperbaiki dari slide asli:</strong> slide menulis <code>a.pop(index=-1)</code> seolah bisa dipanggil dengan keyword argument. Faktanya <code>list.pop()</code> hanya menerima argumen posisi: <code>a.pop(index=-1)</code> menghasilkan <code>TypeError: list.pop() takes no keyword arguments</code>. Tulis <code>a.pop()</code> atau <code>a.pop(0)</code>.</div>
   <div class="callout">
     <p class="callout-title">Jebakan: <code>sort()</code> mengembalikan <code>None</code></p>
-    <p><code>r = s.sort()</code> membuat <code>r</code> bernilai <code>None</code>, karena <code>sort()</code> mengurutkan <code>s</code> di tempat (in place) dan tidak mengembalikan apa pun. Jika ingin list terurut <em>baru</em> tanpa mengubah aslinya, gunakan fungsi bawaan <code>sorted(s)</code> yang mengembalikan list baru.</p>
+    <p><code>r = s.sort()</code> membuat <code>r</code> bernilai <code>None</code>, karena <code>sort()</code> mengurutkan <code>s</code> di tempat (in place) dan tidak mengembalikan apa pun. Jika ingin list terurut <em>baru</em> tanpa mengubah aslinya, gunakan built-in function <code>sorted(s)</code> yang mengembalikan list baru.</p>
   </div>
   <p>Sifat dinamis list terlihat dari ukurannya yang bisa berubah kapan pun dibutuhkan: bertambah lewat <code>append</code>/<code>extend</code>/<code>insert</code>/penugasan slice, berkurang lewat <code>remove</code>/<code>pop</code>/<code>del</code>/penugasan slice kosong.</p>
 
@@ -464,7 +486,7 @@ s1, s2, s3, s4, s5 = t</code></pre>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v2.6 &middot; 30 November 2026</span>
+    <span>Halaman v2.7 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

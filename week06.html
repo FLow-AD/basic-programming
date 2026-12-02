@@ -1,8 +1,8 @@
 <!--
   week06.html
-  Version: 2.4
-  Date: 2026-11-30
-  Changes: v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation; no content changes.
+  Version: 2.6
+  Date: 2026-12-02
+  Changes: v2.6 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.5 replaces the term keluaran with output (Flo's request); no other change. v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation; no content changes.
   Earlier: v2.1 reduces em-dash usage in prose per Flo's request (50 of 59
   em-dashes replaced with commas, periods, colons, semicolons, or connector
   words as natural substitutes); no changes to code, reveal-output text, or
@@ -57,7 +57,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minggu 6: Pengulangan, Input &amp; Output &middot; Pemrograman Komputer</title>
+<title>Minggu 6: Looping, Input &amp; Output &middot; Pemrograman Komputer</title>
 <meta name="description" content="Membaca input dari keyboard, menuliskan output dan string terformat, lalu mengulang proses itu dengan while loop (indefinite) dan for loop (definite).">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -84,6 +84,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -92,8 +93,29 @@
 <main id="konten">
   <div class="page-head">
     <p class="eyebrow">Minggu 6 &middot; 20 &amp; 21 Oktober 2026</p>
-    <h1>Input, Output, dan Pengulangan</h1>
-    <p class="subtitle">Membaca data dari keyboard, menampilkannya dengan rapi, lalu mengulang sebuah proses sebanyak yang dibutuhkan: <code>while</code> untuk pengulangan yang jumlahnya belum pasti, <code>for</code> untuk pengulangan yang jumlahnya sudah pasti sejak awal.</p>
+    <h1>Input, Output, dan Looping</h1>
+    <p class="subtitle">Membaca data dari keyboard, menampilkannya dengan rapi, lalu mengulang sebuah proses sebanyak yang dibutuhkan: <code>while</code> untuk looping yang jumlahnya belum pasti, <code>for</code> untuk looping yang jumlahnya sudah pasti sejak awal.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a href="#latihan">Latihan</a>
+      <a class="all" href="download.html#minggu-6">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>membaca input dari keyboard dan mengubahnya ke tipe yang tepat;</li>
+      <li>menampilkan output dengan <code>print</code> dan f-string;</li>
+      <li>memilih <code>while</code> atau <code>for</code> dan menulis looping untuk menyelesaikan masalah.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 05</summary>
+        <ul>
+        <li><strong>Sub-CPMK 05</strong>: Mahasiswa mampu mengidentifikasi, membedakan, dan mengoperasikan fungsi pengulangan untuk memecahkan masalah.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
   </div>
 
   <div class="cols">
@@ -104,7 +126,7 @@
       <li><a href="#input">Input: membaca dari keyboard</a></li>
       <li><a href="#output">Output: <code>print()</code></a></li>
       <li><a href="#fstring">String terformat (f-string)</a></li>
-      <li><a href="#iterasi">Apa itu iterasi?</a></li>
+      <li><a href="#iterasi">Apa itu iteration?</a></li>
       <li><a href="#while">While loops</a></li>
       <li><a href="#for">For loops</a></li>
       <li><a href="#latihan">Latihan</a></li>
@@ -117,12 +139,12 @@
   <p>Terkadang program membutuhkan data dari pengguna, biasanya dengan meminta pengguna memasukkan nilai memakai keyboard. Fungsi <code>input()</code> dapat digunakan untuk hal ini.</p>
   <pre><code>input([&lt;prompt&gt;])</code></pre>
   <div class="fixed-note"><strong>Catatan:</strong> ini notasi, bukan kode yang bisa langsung dijalankan. <code>&lt;prompt&gt;</code> adalah argumen opsional.</div>
-  <p>Fungsi <code>input()</code> memberhentikan eksekusi program dan mempersilakan pengguna mengetikkan masukan dengan keyboard. Saat kunci Enter ditekan, semua karakter yang diketik akan dibaca dan diinterpretasi sebagai <strong>string</strong>. Jika argumen <code>&lt;prompt&gt;</code> diisi, <code>input()</code> menampilkannya sebagai keterangan yang membantu pengguna mengetahui apa yang perlu dimasukkan:</p>
+  <p>Fungsi <code>input()</code> memberhentikan eksekusi program dan mempersilakan pengguna mengetikkan input dengan keyboard. Saat kunci Enter ditekan, semua karakter yang diketik akan dibaca dan diinterpretasi sebagai <strong>string</strong>. Jika argumen <code>&lt;prompt&gt;</code> diisi, <code>input()</code> menampilkannya sebagai keterangan yang membantu pengguna mengetahui apa yang perlu dimasukkan:</p>
   <pre><code>name = input("What is your name? ")
 name</code></pre>
   <div class="fixed-note"><strong>Catatan:</strong> kode ini butuh keyboard sungguhan, jadi tidak dijalankan otomatis di halaman ini. Baris <code>name</code> sendirian di baris kedua adalah gaya REPL (Python shell atau sel Jupyter/Colab). Setelah mengetik jawaban dan menekan Enter, mengevaluasi <code>name</code> begitu saja akan menampilkan string yang baru dimasukkan. Di dalam skrip biasa (file <code>.py</code>), gunakan <code>print(name)</code> secara eksplisit; nilai yang hanya &ldquo;ditinggal begitu saja&rdquo; di akhir baris tidak tampil ke layar.</div>
 
-  <p><code>input()</code> <strong>selalu</strong> mengembalikan string, walaupun yang diketik pengguna berupa angka. Untuk memakainya sebagai angka, konversi tipe datanya secara eksplisit dengan <code>int()</code> atau <code>float()</code>:</p>
+  <p><code>input()</code> <strong>selalu</strong> mengembalikan string, walaupun yang diketik pengguna berupa angka. Untuk memakainya sebagai angka, konversi data type-nya secara eksplisit dengan <code>int()</code> atau <code>float()</code>:</p>
   <div class="snippet">
     <p class="snippet-label">Anggap pengguna mengetik &ldquo;5&rdquo;: tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>number = "5"  # anggap ini hasil input("Enter a number: ")
@@ -157,7 +179,7 @@ print("Name:", first_name, last_name)</code></pre>
       <div class="reveal-output"><pre><code>Name: Winston Smith</code></pre></div>
     </details>
   </div>
-  <p>Selain string, tipe data lain juga bisa langsung dijadikan argumen <code>print()</code>:</p>
+  <p>Selain string, data type lain juga bisa langsung dijadikan argumen <code>print()</code>:</p>
   <div class="snippet">
     <pre><code>example_list = [1, 2, 3]
 print(type(example_list))
@@ -178,7 +200,7 @@ print(example_list, example_int, example_dict, len)</code></pre>
 &lt;class 'dict'&gt;
 &lt;class 'builtin_function_or_method'&gt;
 [1, 2, 3] -12 {'foo': 1, 'bar': 2} &lt;built-in function len&gt;</code></pre></div>
-      <p class="reveal-note">Bahkan sebuah fungsi bawaan seperti <code>len</code> (tanpa tanda kurung, jadi objek fungsinya sendiri, bukan hasil pemanggilannya) bisa dicetak.</p>
+      <p class="reveal-note">Bahkan sebuah built-in function seperti <code>len</code> (tanpa tanda kurung, jadi objek fungsinya sendiri, bukan hasil pemanggilannya) bisa dicetak.</p>
     </details>
   </div>
 
@@ -222,7 +244,7 @@ baz → 3</code></pre></div>
   </div>
   <p>Kombinasi <code>end</code> dengan ekspresi kondisional berguna untuk menampilkan hasil satu <em>loop</em> dalam satu baris:</p>
   <div class="snippet">
-    <p class="snippet-label">Setiap iterasi di baris sendiri (default): tebak dulu, lalu klik untuk lihat hasil</p>
+    <p class="snippet-label">Setiap iteration di baris sendiri (default): tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>for number in range(10):
     print(number)</code></pre>
     <details class="reveal">
@@ -240,7 +262,7 @@ baz → 3</code></pre></div>
     </details>
   </div>
   <div class="snippet">
-    <p class="snippet-label">Semua iterasi dalam satu baris: tebak dulu, lalu klik untuk lihat hasil</p>
+    <p class="snippet-label">Semua iteration dalam satu baris: tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>for number in range(10):
     print(number, end=(" " if number &lt; 9 else "\n"))</code></pre>
     <details class="reveal">
@@ -276,21 +298,21 @@ Hello, Ani. In 50 years, you'll be 75.</code></pre></div>
     </details>
   </div>
 
-  <h2 id="iterasi">Apa itu iterasi?</h2>
-  <p><strong>Iterasi</strong> berarti mengeksekusi blok kode yang sama berulang kali. Struktur program yang mengimplementasikan iterasi disebut <strong>loop</strong>. Dalam pemrograman, terdapat dua tipe iterasi:</p>
+  <h2 id="iterasi">Apa itu iteration?</h2>
+  <p><strong>Iteration</strong> berarti mengeksekusi blok kode yang sama berulang kali. Struktur program yang mengimplementasikan iteration disebut <strong>loop</strong>. Dalam pemrograman, terdapat dua tipe iteration:</p>
   <ul>
-    <li><strong>Indefinite</strong> &mdash; jumlah pengulangan tidak didefinisikan secara eksplisit di awal. Pengulangan dilakukan selama sebuah kondisi terpenuhi &rarr; <strong>while loop</strong>.</li>
-    <li><strong>Definite</strong> &mdash; jumlah pengulangan didefinisikan secara eksplisit ketika loop dimulai &rarr; <strong>for loop</strong>.</li>
+    <li><strong>Indefinite</strong> &mdash; jumlah looping tidak didefinisikan secara eksplisit di awal. Looping dilakukan selama sebuah kondisi terpenuhi &rarr; <strong>while loop</strong>.</li>
+    <li><strong>Definite</strong> &mdash; jumlah looping didefinisikan secara eksplisit ketika loop dimulai &rarr; <strong>for loop</strong>.</li>
   </ul>
 
   <h2 id="while">While loops</h2>
-  <p>While loop adalah salah satu jenis pengulangan yang bersifat <em>indefinite</em>.</p>
+  <p>While loop adalah salah satu jenis looping yang bersifat <em>indefinite</em>.</p>
   <pre><code>while &lt;expr&gt;:
     &lt;statement(s)&gt;</code></pre>
-  <p><code>&lt;statement(s)&gt;</code> menunjukkan blok yang akan dieksekusi secara berulang, disebut juga sebagai <strong>badan</strong> (<em>body</em>) dari loop. <code>&lt;expr&gt;</code> merupakan ekspresi yang menunjukkan kontrol dari pengulangan, berupa satu atau lebih variabel yang diinisialisasi di awal loop dan dimodifikasi di tengah <code>&lt;statement(s)&gt;</code>.</p>
-  <p>Ketika sebuah while loop ditemukan, <code>&lt;expr&gt;</code> akan dievaluasi dalam konteks Boolean. Jika benar, badan pengulangan akan dieksekusi terus-menerus sampai <code>&lt;expr&gt;</code> bernilai salah. <code>&lt;expr&gt;</code> dites <strong>terlebih dahulu</strong>, sebelum badan loop dijalankan sama sekali. Jika sejak awal sudah salah, badan pengulangan tidak akan dieksekusi sama sekali.</p>
+  <p><code>&lt;statement(s)&gt;</code> menunjukkan blok yang akan dieksekusi secara berulang, disebut juga sebagai <strong>badan</strong> (<em>body</em>) dari loop. <code>&lt;expr&gt;</code> merupakan ekspresi yang menunjukkan kontrol dari looping, berupa satu atau lebih variabel yang diinisialisasi di awal loop dan dimodifikasi di tengah <code>&lt;statement(s)&gt;</code>.</p>
+  <p>Ketika sebuah while loop ditemukan, <code>&lt;expr&gt;</code> akan dievaluasi dalam konteks Boolean. Jika benar, badan looping akan dieksekusi terus-menerus sampai <code>&lt;expr&gt;</code> bernilai salah. <code>&lt;expr&gt;</code> dites <strong>terlebih dahulu</strong>, sebelum badan loop dijalankan sama sekali. Jika sejak awal sudah salah, badan looping tidak akan dieksekusi sama sekali.</p>
   <div class="snippet">
-    <p class="snippet-label">Pengulangan numerik: tebak dulu, lalu klik untuk lihat hasil</p>
+    <p class="snippet-label">Looping numerik: tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>n = 5
 
 while n &gt; 0:
@@ -306,7 +328,7 @@ while n &gt; 0:
     </details>
   </div>
   <div class="snippet">
-    <p class="snippet-label">Pengulangan yang melibatkan list: tebak dulu, lalu klik untuk lihat hasil</p>
+    <p class="snippet-label">Looping yang melibatkan list: tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>a = ["foo", "bar", "baz"]
 
 while a:
@@ -321,10 +343,10 @@ foo</code></pre></div>
   </div>
 
   <h3>Break &amp; continue</h3>
-  <p>Terdapat dua kata kunci untuk mengakhiri iterasi loop sebelum kondisi <code>&lt;expr&gt;</code> bernilai salah:</p>
+  <p>Terdapat dua keyword untuk mengakhiri iteration loop sebelum kondisi <code>&lt;expr&gt;</code> bernilai salah:</p>
   <ul>
     <li><code>break</code>, mengakhiri loop sepenuhnya dan melanjutkan proses ke pernyataan berikutnya setelah while loop &mdash; melompat langsung keluar, tanpa mengecek <code>&lt;expr&gt;</code> lagi.</li>
-    <li><code>continue</code>, mengakhiri iterasi loop saat itu dan melompat kembali ke awal loop, lalu <code>&lt;expr&gt;</code> dievaluasi kembali untuk menentukan apakah loop dieksekusi lagi atau berakhir.</li>
+    <li><code>continue</code>, mengakhiri iteration loop saat itu dan melompat kembali ke awal loop, lalu <code>&lt;expr&gt;</code> dievaluasi kembali untuk menentukan apakah loop dieksekusi lagi atau berakhir.</li>
   </ul>
   <div class="snippet">
     <p class="snippet-label"><code>break</code>: tebak dulu, lalu klik untuk lihat hasil</p>
@@ -340,7 +362,7 @@ print("Loop ended.")</code></pre>
       <div class="reveal-output"><pre><code>4
 3
 Loop ended.</code></pre></div>
-      <p class="reveal-note"><code>break</code> terjadi sebelum <code>print(n)</code> sempat dijalankan pada iterasi saat <code>n</code> menjadi <code>2</code>, jadi <code>2</code> tidak pernah tercetak. Loop langsung berakhir dan lanjut ke <code>print("Loop ended.")</code> di luar loop.</p>
+      <p class="reveal-note"><code>break</code> terjadi sebelum <code>print(n)</code> sempat dijalankan pada iteration saat <code>n</code> menjadi <code>2</code>, jadi <code>2</code> tidak pernah tercetak. Loop langsung berakhir dan lanjut ke <code>print("Loop ended.")</code> di luar loop.</p>
     </details>
   </div>
   <div class="snippet">
@@ -359,7 +381,7 @@ print("Loop ended.")</code></pre>
 1
 0
 Loop ended.</code></pre></div>
-      <p class="reveal-note"><code>continue</code> hanya melewati <code>print(n)</code> pada iterasi saat <code>n</code> menjadi <code>2</code> (jadi <code>2</code> tidak tercetak), tapi loop tetap berlanjut sampai <code>n &gt; 0</code> bernilai salah; berbeda dari <code>break</code> yang menghentikan loop seketika itu juga.</p>
+      <p class="reveal-note"><code>continue</code> hanya melewati <code>print(n)</code> pada iteration saat <code>n</code> menjadi <code>2</code> (jadi <code>2</code> tidak tercetak), tapi loop tetap berlanjut sampai <code>n &gt; 0</code> bernilai salah; berbeda dari <code>break</code> yang menghentikan loop seketika itu juga.</p>
     </details>
   </div>
 
@@ -439,7 +461,7 @@ else:
     <details class="reveal">
       <summary class="reveal-btn">Lihat hasil</summary>
       <div class="reveal-output"><pre><code>corge not found in list.</code></pre></div>
-      <p class="reveal-note">Hasil akhirnya sama, dan untuk kasus sesederhana ini, <code>in</code> jelas lebih ringkas. Pola while + <code>else</code> di atas lebih terasa manfaatnya pada pencarian yang butuh langkah tambahan di setiap iterasinya, bukan sekadar cek keanggotaan.</p>
+      <p class="reveal-note">Hasil akhirnya sama, dan untuk kasus sesederhana ini, <code>in</code> jelas lebih ringkas. Pola while + <code>else</code> di atas lebih terasa manfaatnya pada pencarian yang butuh langkah tambahan di setiap iteration-nya, bukan sekadar cek keanggotaan.</p>
     </details>
   </div>
 
@@ -505,7 +527,7 @@ bar
         break  # Berlaku untuk while &lt;expr2&gt;: saja
 
     break  # Berlaku untuk while &lt;expr1&gt;:</code></pre>
-  <p>While loop juga dapat bersarang di dalam pernyataan bersyarat <code>if</code>, begitu juga sebaliknya:</p>
+  <p>While loop juga dapat bersarang di dalam conditional statement <code>if</code>, begitu juga sebaliknya:</p>
   <pre><code>if &lt;expr&gt;:
     statement
     while &lt;expr&gt;:
@@ -528,7 +550,7 @@ else:
         statement</code></pre>
 
   <h3>One-line while loops</h3>
-  <p>Sama seperti pernyataan bersyarat <code>if</code>, while loop juga dapat dituliskan dalam satu baris untuk pernyataan yang sederhana: badan loop yang hanya berisi pernyataan sederhana (bukan pernyataan majemuk seperti <code>if</code>) boleh ditulis setelah tanda titik dua, dipisahkan titik koma jika lebih dari satu:</p>
+  <p>Sama seperti conditional statement <code>if</code>, while loop juga dapat dituliskan dalam satu baris untuk pernyataan yang sederhana: badan loop yang hanya berisi pernyataan sederhana (bukan pernyataan majemuk seperti <code>if</code>) boleh ditulis setelah tanda titik dua, dipisahkan titik koma jika lebih dari satu:</p>
   <div class="snippet">
     <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>n = 5
@@ -552,10 +574,10 @@ foo</code></pre></div>
   </div>
 
   <h2 id="for">For loops</h2>
-  <p>Secara umum, ada beberapa macam for loop lintas bahasa pemrograman: <em>count-controlled</em> (bentuk umum <code>for(A; Z; I)</code> bergaya C, dengan <code>A</code> inisialisasi, <code>Z</code> kondisi berhenti, <code>I</code> ekspresi penghitung), <em>numeric range</em> (bentuk sederhana dari yang sebelumnya, dimulai dari <code>A</code> dan berhenti di <code>Z</code>), <em>vectorized</em> (semua iterasi dilakukan secara paralel), dan <em>iterator-based</em> (melakukan iterasi sejumlah <em>set</em> item). Pada Python, jenis for loop yang diadopsi adalah <strong>iterator-based</strong>.</p>
+  <p>Secara umum, ada beberapa macam for loop lintas bahasa pemrograman: <em>count-controlled</em> (bentuk umum <code>for(A; Z; I)</code> bergaya C, dengan <code>A</code> inisialisasi, <code>Z</code> kondisi berhenti, <code>I</code> ekspresi penghitung), <em>numeric range</em> (bentuk sederhana dari yang sebelumnya, dimulai dari <code>A</code> dan berhenti di <code>Z</code>), <em>vectorized</em> (semua iteration dilakukan secara paralel), dan <em>iterator-based</em> (melakukan iteration sejumlah <em>set</em> item). Pada Python, jenis for loop yang diadopsi adalah <strong>iterator-based</strong>.</p>
   <pre><code>for &lt;var&gt; in &lt;iterable&gt;:
     &lt;statement(s)&gt;</code></pre>
-  <p><code>&lt;iterable&gt;</code> merupakan koleksi dari objek (seperti list atau tuple). <code>&lt;statement(s)&gt;</code> pada badan pengulangan ditunjukkan dengan indent, persis seperti while loop. Contoh:</p>
+  <p><code>&lt;iterable&gt;</code> merupakan koleksi dari objek (seperti list atau tuple). <code>&lt;statement(s)&gt;</code> pada badan looping ditunjukkan dengan indent, persis seperti while loop. Contoh:</p>
   <div class="snippet">
     <pre><code>a = ["foo", "bar", "baz"]
 
@@ -570,7 +592,7 @@ baz</code></pre></div>
   </div>
 
   <h3>Iterables &amp; iterators</h3>
-  <p>Pada Python, <strong>iterable</strong> berarti objek yang dapat digunakan dalam iterasi &mdash; string, list, tuple, set, dan dict semuanya iterable. Jika sebuah objek adalah iterable, kita dapat menggunakan fungsi <code>iter()</code> untuk mendapatkan <strong>iterator</strong>-nya.</p>
+  <p>Pada Python, <strong>iterable</strong> berarti objek yang dapat digunakan dalam iteration &mdash; string, list, tuple, set, dan dict semuanya iterable. Jika sebuah objek adalah iterable, kita dapat menggunakan fungsi <code>iter()</code> untuk mendapatkan <strong>iterator</strong>-nya.</p>
   <div class="snippet">
     <p class="snippet-label">Lima jenis iterable: tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>print(type(iter("foobar")))
@@ -585,7 +607,7 @@ print(type(iter({"foo": 1, "bar": 2, "baz": 3})))</code></pre>
 &lt;class 'tuple_iterator'&gt;
 &lt;class 'set_iterator'&gt;
 &lt;class 'dict_keyiterator'&gt;</code></pre></div>
-      <p class="reveal-note">Tiap tipe data punya kelas iterator sendiri; slide aslinya hanya menuliskan <code>iter(...)</code> begitu saja, tapi hasil cetaknya (bukan lewat <code>type()</code>) berupa repr seperti <code>&lt;list_iterator object at 0x...&gt;</code> yang alamat memorinya berbeda-beda tiap dijalankan, sehingga di sini dibungkus <code>type()</code> supaya hasilnya bisa ditebak dan diverifikasi.</p>
+      <p class="reveal-note">Tiap data type punya kelas iterator sendiri; slide aslinya hanya menuliskan <code>iter(...)</code> begitu saja, tapi hasil cetaknya (bukan lewat <code>type()</code>) berupa repr seperti <code>&lt;list_iterator object at 0x...&gt;</code> yang alamat memorinya berbeda-beda tiap dijalankan, sehingga di sini dibungkus <code>type()</code> supaya hasilnya bisa ditebak dan diverifikasi.</p>
     </details>
   </div>
   <p>Tidak semua objek merupakan iterable. Angka dan fungsi, misalnya, bukan:</p>
@@ -830,7 +852,7 @@ Tahun 5 : saldo = 1276281.56</code></pre></div>
   </div>
 
   <h3>Konversi suhu</h3>
-  <p>Buatlah program yang masukannya adalah suhu dalam Celsius (dari keyboard), dan tampilan keluarannya adalah suhu dalam Reamur, Fahrenheit, dan Kelvin, lengkap dengan keterangan untuk tiap hasilnya.</p>
+  <p>Buatlah program yang input-nya adalah suhu dalam Celsius (dari keyboard), dan tampilan output-nya adalah suhu dalam Reamur, Fahrenheit, dan Kelvin, lengkap dengan keterangan untuk tiap hasilnya.</p>
   <div class="fixed-note"><strong>Catatan:</strong> tabel rumus pada slide asli hanya mencakup konversi Celsius &harr; Fahrenheit &harr; Kelvin, padahal soal latihannya juga meminta Reamur. Rumus <code>°Ré = °C &times; 4/5</code> yang dipakai di bawah adalah rumus konversi Reamur standar (bukan bagian dari tabel slide), ditambahkan di sini supaya latihannya bisa dikerjakan lengkap.</div>
   <div class="snippet">
     <p class="snippet-label">celsius = 25: tebak dulu, lalu klik untuk lihat hasil</p>
@@ -854,7 +876,7 @@ print("-", kelvin, "derajat Kelvin")</code></pre>
   </div>
 
   <h3>Barisan aritmatika</h3>
-  <p>Buatlah program yang dapat menghitung <em>n</em> buah suku pertama dari barisan aritmatika <code>2, 5, 8, 11, ...</code>, sekali dengan perulangan <code>for</code>, sekali lagi dengan perulangan <code>while</code>.</p>
+  <p>Buatlah program yang dapat menghitung <em>n</em> buah suku pertama dari barisan aritmatika <code>2, 5, 8, 11, ...</code>, sekali dengan looping <code>for</code>, sekali lagi dengan looping <code>while</code>.</p>
   <div class="snippet">
     <p class="snippet-label">Dengan <code>for</code>: tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>n = 6   # di praktik nyata: n = int(input("Berapa suku? "))
@@ -914,7 +936,7 @@ while count &lt; n:
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v2.4 &middot; 30 November 2026</span>
+    <span>Halaman v2.6 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

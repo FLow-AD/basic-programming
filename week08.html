@@ -1,8 +1,8 @@
 <!--
   week08.html
-  Version: 1.3
-  Date: 2026-12-01
-  Changes: v1.3 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v1.2 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). Also points the "next" link at the bottom to week09.html. v1.1 adds the Proyek Akhir link to the top navigation and a "Terkait" link to proyekakhir.html at the bottom (no other change). v1.0 first version. Covers the revised "Membuat Fungsi" deck
+  Version: 1.5
+  Date: 2026-12-02
+  Changes: v1.5 renames the Rangkuman link in the Bahan minggu ini row to Summary, matching the section title; no other change. v1.4 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v1.3 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v1.2 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). Also points the "next" link at the bottom to week09.html. v1.1 adds the Proyek Akhir link to the top navigation and a "Terkait" link to proyekakhir.html at the bottom (no other change). v1.0 first version. Covers the revised "Membuat Fungsi" deck
   (53-slide PDF, Flo's edited version of v2.0): why functions (DRY), built-in
   functions and the black-box view, uses (abstraction, modularity,
   namespaces), anatomy and syntax of def, tracing a call, positional /
@@ -20,7 +20,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minggu 8: Membuat Fungsi &middot; Pemrograman Komputer</title>
-<meta name="description" content="Membuat fungsi di Python: mengapa perlu fungsi (DRY, modularity), anatomi def, argumen positional, keyword, dan default, return versus print, scope lokal dan global, fungsi dengan perulangan, serta latihan.">
+<meta name="description" content="Membuat fungsi di Python: mengapa perlu fungsi (DRY, modularity), anatomi def, argumen positional, keyword, dan default, return versus print, scope lokal dan global, fungsi dengan looping, serta latihan.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -46,6 +46,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -55,7 +56,31 @@
   <div class="page-head">
     <p class="eyebrow">Minggu 8 &middot; 17 &amp; 18 November 2026</p>
     <h1>Membuat Fungsi</h1>
-    <p class="subtitle">Menulis kode sekali, memakainya berkali-kali: kapan kita perlu fungsi, bagaimana sintaks <code>def</code>, cara memberi argumen (positional, keyword, default), mengembalikan nilai dengan <code>return</code>, dan ruang lingkup (<em>scope</em>) variabel.</p>
+    <p class="subtitle">Menulis kode sekali, memakainya berkali-kali: kapan kita perlu fungsi, bagaimana syntax <code>def</code>, cara memberi argumen (positional, keyword, default), mengembalikan nilai dengan <code>return</code>, dan <em>scope</em> variabel.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a href="#latihan">Latihan</a>
+      <a href="#rangkuman">Summary</a>
+      <a href="latihan/Latihan_Fungsi_Mahasiswa_v1.0_2026-11-15.ipynb">Latihan Fungsi<span class="ext">IPYNB</span></a>
+      <a class="all" href="download.html#minggu-8">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>menjelaskan kapan suatu kode sebaiknya dijadikan fungsi;</li>
+      <li>mendefinisikan dan memanggil fungsi dengan argumen positional, keyword, dan default;</li>
+      <li>mengembalikan nilai dengan <code>return</code> dan membedakan variabel lokal dengan global.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 06, 07</summary>
+        <ul>
+        <li><strong>Sub-CPMK 06</strong>: Mahasiswa mampu secara aktif berdiskusi dalam melakukan tugas kelompok dan menunjukkan kontribusinya dalam kelompok.</li>
+        <li><strong>Sub-CPMK 07</strong>: Mahasiswa mampu mengidentifikasi, menjelaskan, menggunakan, dan membuat fungsi untuk menyelesaikan masalah.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
   </div>
 
   <div class="cols">
@@ -64,16 +89,16 @@
     <p class="toc-title">Daftar isi</p>
     <ol>
       <li><a href="#mengapa">Mengapa perlu fungsi?</a></li>
-      <li><a href="#black-box">Fungsi bawaan dan black box</a></li>
+      <li><a href="#black-box">Built-in function dan black box</a></li>
       <li><a href="#kegunaan">Kegunaan fungsi</a></li>
       <li><a href="#definisi">Mendefinisikan dan memanggil fungsi</a></li>
       <li><a href="#argumen">Argumen: positional, keyword, default</a></li>
       <li><a href="#return">Return</a></li>
       <li><a href="#scope">Scope: lokal dan global</a></li>
-      <li><a href="#perulangan">Fungsi dan perulangan</a></li>
+      <li><a href="#perulangan">Fungsi dan looping</a></li>
       <li><a href="#contoh">Contoh lanjutan</a></li>
       <li><a href="#latihan">Latihan</a></li>
-      <li><a href="#rangkuman">Rangkuman</a></li>
+      <li><a href="#rangkuman">Summary</a></li>
     </ol>
   </nav>
   </aside>
@@ -132,22 +157,22 @@ Citra bayar 80</code></pre></div>
     <p><em>Don&rsquo;t Repeat Yourself</em>: setiap potongan logika sebaiknya hanya ditulis di satu tempat. Fungsi adalah alat utama untuk itu.</p>
   </div>
 
-  <h2 id="black-box">Fungsi bawaan dan black box</h2>
+  <h2 id="black-box">Built-in function dan black box</h2>
   <p>Dalam matematika, fungsi adalah hubungan antara satu atau lebih input dan sebuah output, ditulis <code>z = f(x, y)</code>: <code>f</code> beroperasi pada input <code>x</code> dan <code>y</code>, hasilnya <code>z</code>. Dalam pemrograman, fungsi lebih umum dan serbaguna: sebuah blok kode untuk mengerjakan satu tugas atau kelompok tugas yang terkait.</p>
   <p>Kita memakai fungsi tanpa perlu tahu isinya. Cukup tahu <strong>apa yang masuk</strong> (argumen) dan <strong>apa yang keluar</strong> (nilai kembalian):</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Input (argumen)</th><th>Fungsi</th><th>Output (return)</th><th>Jenis</th></tr></thead>
     <tbody>
-      <tr><td><code>3.14159, 2</code></td><td><code>round()</code></td><td><code>3.14</code></td><td>fungsi bawaan</td></tr>
-      <tr><td><code>['Susu', 'Roti', 'Madu']</code></td><td><code>len()</code></td><td><code>3</code></td><td>fungsi bawaan</td></tr>
+      <tr><td><code>3.14159, 2</code></td><td><code>round()</code></td><td><code>3.14</code></td><td>built-in function</td></tr>
+      <tr><td><code>['Susu', 'Roti', 'Madu']</code></td><td><code>len()</code></td><td><code>3</code></td><td>built-in function</td></tr>
       <tr><td><code>230</code></td><td><code>hitung_bayar()</code></td><td><code>195.5</code></td><td>fungsi buatan kita</td></tr>
     </tbody>
   </table>
   </div>
   <p>Pada pertemuan-pertemuan sebelumnya kita sudah memakai fungsi yang tersedia pada Python, misalnya pada data harga Toko ABC:</p>
   <div class="snippet">
-    <p class="snippet-label">Fungsi bawaan: tebak dulu, lalu klik untuk lihat hasil</p>
+    <p class="snippet-label">Built-in function: tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>print(type(25.2))
 harga = [18, 25, 35, 50, 75, 15]
 print(len(harga))
@@ -168,7 +193,7 @@ print(type(harga))</code></pre>
       <p class="reveal-note">Fungsi <code>print()</code>, <code>int()</code>, <code>str()</code>, dan <code>type()</code> yang dipakai sejak awal juga termasuk <em>built-in function</em>.</p>
     </details>
   </div>
-  <p>Setiap fungsi bawaan berguna untuk tugas yang spesifik. Kode yang melakukan tugas itu ditulis di suatu tempat, dan kita tidak perlu tahu di mana atau bagaimana kerjanya. Yang kita perlukan hanya <strong>antarmuka</strong>-nya:</p>
+  <p>Setiap built-in function berguna untuk tugas yang spesifik. Kode yang melakukan tugas itu ditulis di suatu tempat, dan kita tidak perlu tahu di mana atau bagaimana kerjanya. Yang kita perlukan hanya <strong>interface</strong>-nya:</p>
   <ol>
     <li>Argumen yang dibutuhkan (jika ada).</li>
     <li>Nilai yang dihasilkan (jika ada).</li>
@@ -288,7 +313,7 @@ hasil = hitung_tagihan(18, 2)</code></pre>
   <table>
     <thead><tr><th>Bagian</th><th>Arti</th></tr></thead>
     <tbody>
-      <tr><td><code>def</code></td><td>kata kunci: &ldquo;saya sedang mendefinisikan fungsi&rdquo;</td></tr>
+      <tr><td><code>def</code></td><td>keyword: &ldquo;saya sedang mendefinisikan fungsi&rdquo;</td></tr>
       <tr><td><code>hitung_tagihan</code></td><td>nama fungsi (<code>snake_case</code>, sebaiknya berupa kata kerja)</td></tr>
       <tr><td><code>(harga, jumlah)</code></td><td><strong>parameter</strong>: nama untuk nilai yang akan diterima</td></tr>
       <tr><td><code>:</code> lalu baris menjorok</td><td>badan fungsi (4 spasi); hanya berjalan saat fungsi dipanggil</td></tr>
@@ -298,7 +323,7 @@ hasil = hitung_tagihan(18, 2)</code></pre>
   </table>
   </div>
 
-  <h3 id="sintaks">Sintaks umum</h3>
+  <h3 id="sintaks">Syntax umum</h3>
   <div class="fixed-note"><strong>Catatan:</strong> ini notasi, bukan kode yang bisa langsung dijalankan: <code>&lt;function_name&gt;</code>, <code>&lt;parameters&gt;</code>, dan <code>&lt;statement(s)&gt;</code> adalah placeholder.</div>
 <pre><code>def &lt;function_name&gt;([&lt;parameters&gt;]):
     &lt;statement(s)&gt;</code></pre>
@@ -309,7 +334,7 @@ hasil = hitung_tagihan(18, 2)</code></pre>
   <table>
     <thead><tr><th>Komponen</th><th>Arti</th></tr></thead>
     <tbody>
-      <tr><td><code>def</code></td><td>Kata kunci yang memberi tahu Python bahwa sebuah fungsi sedang didefinisikan.</td></tr>
+      <tr><td><code>def</code></td><td>Keyword yang memberi tahu Python bahwa sebuah fungsi sedang didefinisikan.</td></tr>
       <tr><td><code>&lt;function_name&gt;</code></td><td>Pengidentifikasi untuk memberi nama fungsi.</td></tr>
       <tr><td><code>&lt;parameters&gt;</code></td><td>Opsional: daftar parameter yang dapat diteruskan ke dalam fungsi.</td></tr>
       <tr><td><code>:</code></td><td>Tanda baca yang menunjukkan akhir header fungsi.</td></tr>
@@ -319,7 +344,7 @@ hasil = hitung_tagihan(18, 2)</code></pre>
   </div>
     </div>
   </details>
-  <p>Badan fungsi adalah blok pernyataan yang dieksekusi ketika fungsi dipanggil, dan dibatasi oleh <strong>indentasi</strong> (aturan <em>off-side</em>). Sintaks untuk memanggil fungsi:</p>
+  <p>Badan fungsi adalah blok pernyataan yang dieksekusi ketika fungsi dipanggil, dan dibatasi oleh <strong>indentasi</strong> (aturan <em>off-side</em>). Syntax untuk memanggil fungsi:</p>
 <pre><code>&lt;function_name&gt;([&lt;arguments&gt;])</code></pre>
   <p><code>&lt;arguments&gt;</code> adalah nilai yang diteruskan ke dalam fungsi sesuai dengan <code>&lt;parameters&gt;</code> pada definisinya.</p>
 
@@ -567,7 +592,7 @@ hitung_tagihan('Roti', 25, diskon=20)</code></pre>
     <p>Parameter dengan default harus ditulis <strong>setelah</strong> parameter tanpa default. Menulis <code>def f(a=1, b):</code> menghasilkan <code>SyntaxError</code>.</p>
   </div>
 
-  <h3 id="error-argumen">Rangkuman error argumen</h3>
+  <h3 id="error-argumen">Summary error argumen</h3>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Kode</th><th>Pesan Python</th><th>Penyebab</th></tr></thead>
@@ -874,8 +899,8 @@ print(hasil)</code></pre>
     </details>
   </div>
 
-  <h2 id="perulangan">Fungsi dan perulangan</h2>
-  <p>Fungsi boleh berisi perulangan, menerima list sebagai argumen, dan memanggil fungsi lain:</p>
+  <h2 id="perulangan">Fungsi dan looping</h2>
+  <p>Fungsi boleh berisi looping, menerima list sebagai argumen, dan memanggil fungsi lain:</p>
   <div class="snippet">
     <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>def hitung_bayar(total):
@@ -906,7 +931,7 @@ print(tagihan_akhir([50, 75, 100]))</code></pre>
   </div>
 
   <h3 id="cek3">Cek 3: cari bug</h3>
-  <p>Setiap potongan kode memiliki satu kesalahan. Apa yang salah, dan bagaimana memperbaikinya?</p>
+  <p>Setiap potongan kode memiliki satu bug. Apa yang salah, dan bagaimana memperbaikinya?</p>
   <div class="snippet">
     <p class="snippet-label">Bug 1</p>
     <pre><code>def hitung_ongkir(berat):
@@ -970,7 +995,7 @@ Result of function call: 22</code></pre></div>
     </details>
   </div>
 
-  <h3 id="contoh-fahrenheit">Fungsi di dalam perulangan, dan memakai ulang latihan lama</h3>
+  <h3 id="contoh-fahrenheit">Fungsi di dalam looping, dan memakai ulang latihan lama</h3>
   <div class="snippet">
     <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>def fahrenheit(t_celsius):
@@ -1130,7 +1155,7 @@ print(avg([1, 2, 3, 4, 5]))</code></pre>
     <p>Download <a href="latihan/Latihan_Fungsi_Mahasiswa_v1.0_2026-11-15.ipynb" download>Latihan_Fungsi_Mahasiswa_v1.0_2026-11-15.ipynb</a>, lalu di Google Colab pilih <strong>File &rarr; Upload notebook</strong>. Setiap bagian memiliki sel pemeriksa yang menampilkan <code>OK</code> atau <code>SALAH</code>. Notebook ini latihan mandiri: tidak dinilai dan tidak dikumpulkan.</p>
   </div>
 
-  <h2 id="rangkuman">Rangkuman</h2>
+  <h2 id="rangkuman">Summary</h2>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Konsep</th><th>Intinya</th></tr></thead>
@@ -1161,7 +1186,7 @@ print(avg([1, 2, 3, 4, 5]))</code></pre>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v1.3 &middot; 1 Desember 2026</span>
+    <span>Halaman v1.5 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

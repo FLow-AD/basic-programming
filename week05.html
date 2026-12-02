@@ -1,8 +1,8 @@
 <!--
   week05.html
-  Version: 2.4
-  Date: 2026-11-30
-  Changes: v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation; no content changes.
+  Version: 2.5
+  Date: 2026-12-02
+  Changes: v2.5 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation; no content changes.
   Earlier: v2.1 reduces em-dash usage in prose per Flo's request (18 of 21 em-dashes replaced with commas, periods, colons, semicolons, parentheses, or connector words as natural substitutes); no changes to code, reveal-output text, or HTML structure/classes; re-validated with check_pages.py (0 mismatches) and a tag-balance check (no mismatches).
   v2.0 applies the site's redesign: wraps the existing table
   of contents in a sticky left section rail ("aside class=sidenav")
@@ -26,7 +26,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minggu 5: Conditional Statements &middot; Pemrograman Komputer</title>
-<meta name="description" content="Pernyataan bersyarat if/elif/else, blok dan indentasi, penulisan if satu baris, ekspresi bersyarat (ternary operator), dan pernyataan pass.">
+<meta name="description" content="Conditional statement if/elif/else, blok dan indentasi, penulisan if satu baris, ekspresi bersyarat (ternary operator), dan pernyataan pass.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -52,6 +52,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -60,8 +61,28 @@
 <main id="konten">
   <div class="page-head">
     <p class="eyebrow">Minggu 5 &middot; 13 &amp; 14 Oktober 2026</p>
-    <h1>Pernyataan Bersyarat: Conditional Statements</h1>
+    <h1>Conditional Statements</h1>
     <p class="subtitle"><code>if</code>, <code>elif</code>, dan <code>else</code> mengubah alur program berdasarkan evaluasi Boolean, sebuah <strong>blok</strong> didefinisikan lewat indentasi, <strong>ekspresi bersyarat</strong> (ternary) memampatkan if/else menjadi satu ekspresi, dan <code>pass</code> jadi placeholder ketika suatu blok memang harus kosong.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a class="all" href="download.html#minggu-5">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>menulis <code>if</code>, <code>elif</code>, dan <code>else</code> dengan indentasi blok yang benar;</li>
+      <li>menyusun kondisi Boolean untuk memilih alur program;</li>
+      <li>memakai ekspresi bersyarat (ternary) dan <code>pass</code>.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 04</summary>
+        <ul>
+        <li><strong>Sub-CPMK 04</strong>: Mahasiswa mampu mengidentifikasi, membedakan, melakukan operasi, dan mendemonstrasikan penggunaan pernyataan kondisi pada bahasa pemrograman Python.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
   </div>
 
   <div class="cols">
@@ -81,7 +102,7 @@
   <div class="content">
 
   <h2 id="if-statement">Pengenalan if statement</h2>
-  <p>Bentuk paling sederhana dari pernyataan bersyarat adalah sebagai berikut:</p>
+  <p>Bentuk paling sederhana dari conditional statement adalah sebagai berikut:</p>
   <pre><code>if &lt;expr&gt;:
     &lt;statement&gt;</code></pre>
   <div class="fixed-note"><strong>Catatan:</strong> ini notasi, bukan kode yang bisa dijalankan langsung: <code>&lt;expr&gt;</code> dan <code>&lt;statement&gt;</code> adalah placeholder.</div>
@@ -230,7 +251,7 @@ elif &lt;expr&gt;:
     ...
 else:
     &lt;statement(s)&gt;</code></pre>
-  <div class="fixed-note"><strong>Catatan pada slide asli:</strong> pada contoh elif di slide, kondisi kesetaraan ditulis sebagai <code>if name = 'Fred':</code> (tanda &ldquo;=&rdquo; tunggal, kemungkinan hasil rendering font pada slide untuk &ldquo;==&rdquo;). Dibaca apa adanya, <code>=</code> tunggal di dalam ekspresi <code>if</code> tidak valid secara sintaks di Python (penugasan tidak boleh muncul di dalam ekspresi), jadi contoh-contoh berikut memakai <code>==</code>, sesuai maksud aslinya untuk membandingkan nilai.</div>
+  <div class="fixed-note"><strong>Catatan pada slide asli:</strong> pada contoh elif di slide, kondisi kesetaraan ditulis sebagai <code>if name = 'Fred':</code> (tanda &ldquo;=&rdquo; tunggal, kemungkinan hasil rendering font pada slide untuk &ldquo;==&rdquo;). Dibaca apa adanya, <code>=</code> tunggal di dalam ekspresi <code>if</code> tidak valid secara syntax di Python (penugasan tidak boleh muncul di dalam ekspresi), jadi contoh-contoh berikut memakai <code>==</code>, sesuai maksud aslinya untuk membandingkan nilai.</div>
   <div class="snippet">
     <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>name = 'Joe'
@@ -453,7 +474,7 @@ print(s)</code></pre>
   </div>
 
   <h2 id="pass">Pernyataan pass</h2>
-  <p>Ada kalanya ketika suatu syarat dipenuhi, kita menginginkan Python untuk tidak melakukan apa-apa, atau dengan kata lain, blok tersebut memang harus kosong. Karena Python mendefinisikan blok lewat indentasi (bukan tanda kurung kurawal), sebuah <code>if</code> tanpa isi sama sekali bukan sintaks yang valid. Untuk kasus ini, gunakan pernyataan <code>pass</code>: sebuah <em>no-op</em> (tidak melakukan apa-apa) yang hanya berfungsi sebagai placeholder sintaksis agar blok tetap valid secara sintaks.</p>
+  <p>Ada kalanya ketika suatu syarat dipenuhi, kita menginginkan Python untuk tidak melakukan apa-apa, atau dengan kata lain, blok tersebut memang harus kosong. Karena Python mendefinisikan blok lewat indentasi (bukan tanda kurung kurawal), sebuah <code>if</code> tanpa isi sama sekali bukan syntax yang valid. Untuk kasus ini, gunakan pernyataan <code>pass</code>: sebuah <em>no-op</em> (tidak melakukan apa-apa) yang hanya berfungsi sebagai placeholder sintaksis agar blok tetap valid secara syntax.</p>
   <div class="compare-grid">
     <div class="compare-col no">
       <span class="tag">Salah &mdash; blok if kosong</span>
@@ -468,7 +489,7 @@ print('foo')</code></pre>
     pass
 
 print('foo')</code></pre>
-      <p class="reveal-note">Hasil: <code>foo</code>. <code>pass</code> mengisi blok <code>if</code> tanpa melakukan apa-apa, sehingga sintaksnya valid; <code>print('foo')</code> sendiri berada di luar blok <code>if</code> (indentasinya sejajar dengan <code>if</code>), jadi selalu dijalankan terlepas dari isi blok <code>if</code>.</p>
+      <p class="reveal-note">Hasil: <code>foo</code>. <code>pass</code> mengisi blok <code>if</code> tanpa melakukan apa-apa, sehingga syntax-nya valid; <code>print('foo')</code> sendiri berada di luar blok <code>if</code> (indentasinya sejajar dengan <code>if</code>), jadi selalu dijalankan terlepas dari isi blok <code>if</code>.</p>
     </div>
   </div>
   <p><code>pass</code> sering dipakai sebagai placeholder sementara saat kerangka program sedang ditulis (misalnya badan fungsi atau kelas yang isinya belum diputuskan), supaya kode tetap bisa dijalankan sebelum logikanya dilengkapi.</p>
@@ -480,7 +501,7 @@ print('foo')</code></pre>
 
   <div class="prevnext">
     <a href="week04.html"><span class="dir">Sebelumnya</span>&larr; Minggu 4: Sets</a>
-    <a href="week06.html"><span class="dir">Selanjutnya</span>Minggu 6: Pengulangan, Input dan Output &rarr;</a>
+    <a href="week06.html"><span class="dir">Selanjutnya</span>Minggu 6: Looping, Input dan Output &rarr;</a>
   </div>
   </div>
   </div>
@@ -489,7 +510,7 @@ print('foo')</code></pre>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v2.4 &middot; 30 November 2026</span>
+    <span>Halaman v2.5 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

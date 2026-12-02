@@ -1,8 +1,8 @@
 <!--
   week10.html
-  Version: 1.1
-  Date: 2026-12-01
-  Changes: v1.1 uses the English terms download/upload instead of unduh/unggah (Flo's request). v1.0 first version. Built from the Build UI with Streamlit deck v2.1 (Flo's 2025 deck plus new material): bridge from flowcharts, running on a laptop and in Colab via a Cloudflare quick tunnel (replaces localtunnel), text/chart/table elements, widgets and their return types, the rerun model and session_state, the duplicate-widget error, sidebar/columns/metric, option_menu (sidebar_.py), cache_data, media, the drink-promo app, common errors, the EOQ discussion case (student sheet and draft code only) and Stage 4-5. Streamlit results come from streamlit.testing AppTest runs and real screenshots (Streamlit 1.67.0); the plain-Python snippet is run in Python 3.13.
+  Version: 1.4
+  Date: 2026-12-02
+  Changes: v1.4 adds a Final project: Tahap 3 section (due before the 15-16 Desember session) and the Tahap 4-5 due date (together, before the Minggu 13 session); calendar shifted one week. v1.3 adds the Bahan minggu ini row, objectives with RPS Sub-CPMK, the Download link and English terms, and replaces Minggu lalu. v1.2 links the EOQ case sheet v1.3 and the Colab notebook v1.1, and the draft code renamed from app_draf.py to app_eoq.py (Flo's request); version labels removed from student download links; keluaran replaced by output. v1.1 uses the English terms download/upload instead of unduh/unggah (Flo's request). v1.0 first version. Built from the Build UI with Streamlit deck v2.1 (Flo's 2025 deck plus new material): bridge from flowcharts, running on a laptop and in Colab via a Cloudflare quick tunnel (replaces localtunnel), text/chart/table elements, widgets and their return types, the rerun model and session_state, the duplicate-widget error, sidebar/columns/metric, option_menu (sidebar_.py), cache_data, media, the drink-promo app, common errors, the EOQ discussion case (student sheet and draft code only) and Stage 4-5. Streamlit results come from streamlit.testing AppTest runs and real screenshots (Streamlit 1.67.0); the plain-Python snippet is run in Python 3.13.
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -10,7 +10,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minggu 10: Build UI with Streamlit &middot; Pemrograman Komputer</title>
-<meta name="description" content="Streamlit untuk antarmuka web: menjalankan di laptop dan Colab, widget dan tipe datanya, jalan ulang dan session_state, sidebar, kolom, metric, option_menu, cache_data, contoh promo minuman, kasus aplikasi EOQ.">
+<meta name="description" content="Streamlit untuk interface web: menjalankan di laptop dan Colab, widget dan data type-nya, jalan ulang dan session_state, sidebar, kolom, metric, option_menu, cache_data, contoh promo minuman, kasus aplikasi EOQ.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -36,6 +36,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-current="page" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -46,6 +47,37 @@
     <p class="eyebrow">Minggu 10 &middot; 1 &amp; 2 Desember 2026</p>
     <h1>Build UI with Streamlit</h1>
     <p class="subtitle">Mengubah algoritma menjadi aplikasi web dengan Python: menjalankan Streamlit, memilih widget input, memahami cara Streamlit menjalankan ulang skrip, dan menata tampilan dengan sidebar, kolom, dan metric.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a href="#kasus">Kasus diskusi</a>
+      <a href="#tahap3">Final project: Tahap 3</a>
+      <a href="#tahap45">Tahap 4 dan 5</a>
+      <a href="streamlit/Jalankan_Streamlit_di_Colab_v1.2_2026-12-02.ipynb">Notebook Jalankan Streamlit di Colab<span class="ext">IPYNB</span></a>
+      <a href="kasus/Lembar_Kasus_Streamlit_Aplikasi_EOQ_v1.4_2026-12-02.pdf">Lembar kasus aplikasi EOQ<span class="ext">PDF</span></a>
+      <a href="kasus/app_eoq.py">app_eoq.py<span class="ext">PY</span></a>
+      <a href="streamlit/layout_app.py">layout_app.py<span class="ext">PY</span></a>
+      <a href="streamlit/sidebar_.py">sidebar_.py<span class="ext">PY</span></a>
+      <a href="streamlit/promo_app.py">promo_app.py<span class="ext">PY</span></a>
+      <a class="all" href="download.html#minggu-10">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>menjalankan aplikasi Streamlit di laptop atau di Colab;</li>
+      <li>memilih widget input yang sesuai dengan jenis data;</li>
+      <li>menjelaskan mengapa Streamlit menjalankan ulang skrip dan kapan memakai <code>session_state</code>;</li>
+      <li>menata aplikasi dengan sidebar, kolom, dan metric.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 06, 08</summary>
+        <ul>
+        <li><strong>Sub-CPMK 06</strong>: Mahasiswa mampu secara aktif berdiskusi dalam melakukan tugas kelompok dan menunjukkan kontribusinya dalam kelompok.</li>
+        <li><strong>Sub-CPMK 08</strong>: Mahasiswa mampu mendemonstrasikan operasi matematika, struktur data, pernyataan kondisi, pengulangan, dan fungsi dengan membuat program aplikasi berbasis web.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
   </div>
 
   <div class="cols">
@@ -66,15 +98,16 @@
       <li><a href="#contoh">Contoh lengkap: promo minuman</a></li>
       <li><a href="#error">Error yang sering muncul</a></li>
       <li><a href="#kasus">Kasus diskusi: aplikasi EOQ</a></li>
+      <li><a href="#tahap3">Final project: Tahap 3</a></li>
       <li><a href="#tahap45">Final project: Tahap 4 dan 5</a></li>
-      <li><a href="#rangkuman">Rangkuman</a></li>
+      <li><a href="#rangkuman">Summary</a></li>
     </ol>
   </nav>
   </aside>
   <div class="content">
 
   <h2 id="jembatan">Dari flowchart ke aplikasi</h2>
-  <p>Minggu lalu kita merancang program dengan algoritma dan flowchart. Streamlit mengubah rancangan itu menjadi aplikasi web dengan Python saja. Setiap simbol flowchart punya pasangannya:</p>
+  <p>Di sesi Algoritma &amp; Flowchart kita merancang program dengan algoritma dan flowchart. Streamlit mengubah rancangan itu menjadi aplikasi web dengan Python saja. Setiap simbol flowchart punya pasangannya:</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Simbol flowchart</th><th>Di aplikasi Streamlit</th><th>Contoh</th></tr></thead>
@@ -83,7 +116,7 @@
       <tr><td>Persegi panjang: hitung</td><td>kode Python biasa atau fungsi</td><td><code>total = harga * jumlah</code></td></tr>
       <tr><td>Belah ketupat: keputusan</td><td>if / elif / else</td><td><code>if total &gt;= 100000:</code></td></tr>
       <tr><td>Jajaran genjang: Print</td><td>elemen output</td><td><code>st.write, st.metric, st.success</code></td></tr>
-      <tr><td>Perulangan</td><td>for / while di dalam kode</td><td><code>for x in data:</code></td></tr>
+      <tr><td>Looping</td><td>for / while di dalam kode</td><td><code>for x in data:</code></td></tr>
     </tbody>
   </table>
   </div>
@@ -101,7 +134,7 @@
     <li>Simpan kode sebagai <code>app.py</code>, lalu jalankan dari folder yang sama: <code>streamlit run app.py</code></li>
     <li>Browser terbuka di <code>http://localhost:8501</code>. Setiap kali file disimpan, klik <strong>Rerun</strong> di pojok kanan atas.</li>
   </ol>
-  <p>Jika file Streamlit dijalankan dengan <code>python app.py</code>, aplikasinya <strong>tidak</strong> tampil. Yang muncul hanya peringatan berikut (keluaran nyata):</p>
+  <p>Jika file Streamlit dijalankan dengan <code>python app.py</code>, aplikasinya <strong>tidak</strong> tampil. Yang muncul hanya peringatan berikut (output nyata):</p>
   <div class="snippet">
     <div class="reveal-output is-error"><pre><code>Warning: to view this Streamlit app on a browser, run it with the following
 command:
@@ -120,13 +153,13 @@ url = "https://github.com/cloudflare/cloudflared/releases/latest/download/"
 !sleep 5 &amp;&amp; ./cloudflared tunnel --url http://localhost:8501 --no-autoupdate</code></pre>
   </div>
   <ul>
-    <li>Klik tautan <code>https://....trycloudflare.com</code> yang muncul di keluaran sel terakhir.</li>
-    <li>Sel terakhir terus berjalan selama aplikasi dipakai; menghentikannya berarti menutup tautan.</li>
-    <li>Tautan berubah setiap kali dijalankan dan dapat dibuka siapa pun yang mengetahuinya. Jangan memasukkan data rahasia.</li>
+    <li>Klik link <code>https://....trycloudflare.com</code> yang muncul di output sel terakhir.</li>
+    <li>Sel terakhir terus berjalan selama aplikasi dipakai; menghentikannya berarti menutup link.</li>
+    <li>Link berubah setiap kali dijalankan dan dapat dibuka siapa pun yang mengetahuinya. Jangan memasukkan data rahasia.</li>
   </ul>
   <div class="callout">
     <p class="callout-title">Notebook siap pakai</p>
-    <p>Download <a href="streamlit/Jalankan_Streamlit_di_Colab_v1.0_2026-11-30.ipynb">notebook Jalankan Streamlit di Colab (v1.0)</a>, buka di Colab, lalu jalankan sel dari atas ke bawah. Cadangannya (localtunnel) ada di sel terakhir notebook.</p>
+    <p>Download <a href="streamlit/Jalankan_Streamlit_di_Colab_v1.2_2026-12-02.ipynb">notebook Jalankan Streamlit di Colab</a>, buka di Colab, lalu jalankan sel dari atas ke bawah. Cadangannya (localtunnel) ada di sel terakhir notebook.</p>
   </div>
 
   <h2 id="dasar">Teks, grafik, dan tabel</h2>
@@ -153,7 +186,7 @@ st.dataframe(df.style.highlight_min(axis=0))</code></pre>
   </div>
   <figure class="figure">
     <img src="img/week10/dasar.png" alt="Aplikasi berjudul My app dengan header Sample Line Chart, subheader Two lines, grafik dua garis a dan b, teks, markdown, dan tabel dengan nilai minimum setiap kolom disorot kuning" width="520" loading="lazy">
-    <figcaption>Hasil <code>dasar_app.py</code> (tangkapan layar nyata). <code>highlight_min(axis=0)</code> menyorot nilai terkecil setiap kolom.</figcaption>
+    <figcaption>Hasil <code>dasar_app.py</code> (screenshot nyata). <code>highlight_min(axis=0)</code> menyorot nilai terkecil setiap kolom.</figcaption>
   </figure>
   <div class="table-wrap">
   <table>
@@ -161,7 +194,7 @@ st.dataframe(df.style.highlight_min(axis=0))</code></pre>
     <tbody>
       <tr><td><code>st.title / st.header / st.subheader</code></td><td>judul bertingkat (h1, h2, h3)</td></tr>
       <tr><td><code>st.write</code></td><td>menampilkan teks, angka, atau DataFrame</td></tr>
-      <tr><td><code>st.markdown</code></td><td>teks berformat: _miring_, **tebal**, tautan, emoji</td></tr>
+      <tr><td><code>st.markdown</code></td><td>teks berformat: _miring_, **tebal**, link, emoji</td></tr>
       <tr><td><code>st.dataframe</code></td><td>tabel interaktif</td></tr>
       <tr><td><code>st.line_chart / st.bar_chart / st.area_chart</code></td><td>grafik bawaan</td></tr>
       <tr><td><code>st.map</code></td><td>peta dari kolom lat dan lon (perlu koneksi internet untuk ubin peta)</td></tr>
@@ -187,11 +220,11 @@ st.write("Hasil:", transport, genre, setuju, nilai, jumlah, nama)</code></pre>
   </div>
   <figure class="figure">
     <img src="img/week10/widget.png" alt="Aplikasi dengan selectbox transportasi, radio rock classical jazz, checkbox, slider bernilai 25, number input bernilai 10, text input berisi Flo, dan baris hasil" width="520" loading="lazy">
-    <figcaption>Hasil <code>widget_app.py</code> (tangkapan layar nyata).</figcaption>
+    <figcaption>Hasil <code>widget_app.py</code> (screenshot nyata).</figcaption>
   </figure>
 
   <h3 id="memilih-widget">Memilih widget yang tepat</h3>
-  <p>Tipe data yang dikembalikan widget menentukan apa yang bisa dihitung. Tipe di tabel ini diperiksa dengan menjalankan <code>widget_app.py</code>.</p>
+  <p>Data type yang dikembalikan widget menentukan apa yang bisa dihitung. Tipe di tabel ini diperiksa dengan menjalankan <code>widget_app.py</code>.</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Data yang diminta</th><th>Widget</th><th>Hasilnya bertipe</th></tr></thead>
@@ -202,7 +235,7 @@ st.write("Hasil:", transport, genre, setuju, nilai, jumlah, nama)</code></pre>
       <tr><td>Beberapa pilihan</td><td><code>st.multiselect</code></td><td>list</td></tr>
       <tr><td>Ya atau tidak</td><td><code>st.checkbox</code></td><td>bool</td></tr>
       <tr><td>Angka dalam rentang kecil</td><td><code>st.slider</code></td><td>int atau float</td></tr>
-      <tr><td>Tanggal, jam, berkas</td><td><code>st.date_input / st.time_input / st.file_uploader</code></td><td>date / time / berkas yang di-upload</td></tr>
+      <tr><td>Tanggal, jam, file</td><td><code>st.date_input / st.time_input / st.file_uploader</code></td><td>date / time / file yang di-upload</td></tr>
     </tbody>
   </table>
   </div>
@@ -311,7 +344,7 @@ st.success(f"Bayar: Rp{total - diskon:,}".replace(",", "."))</code></pre>
   </figure>
 
   <h2 id="menu">Menu beberapa halaman</h2>
-  <p>Contoh kelas <a href="streamlit/sidebar_.py"><code>sidebar_.py</code></a> membuat menu di sidebar dengan paket tambahan <strong>streamlit-option-menu</strong>, yang bukan bagian dari Streamlit. Pasang dulu:</p>
+  <p>Contoh kelas <a href="streamlit/sidebar_.py"><code>sidebar_.py</code></a> membuat menu di sidebar dengan package tambahan <strong>streamlit-option-menu</strong>, yang bukan bagian dari Streamlit. Pasang dulu:</p>
   <div class="snippet">
     <pre><code>pip install streamlit-option-menu</code></pre>
   </div>
@@ -327,7 +360,7 @@ if selected == "Home":
   </div>
   <figure class="figure">
     <img src="img/week10/menu_res.png" alt="Aplikasi sidebar_.py dengan menu Main Menu di sidebar; pilihan More Resources aktif dan halaman Documentations tampil" width="560" loading="lazy">
-    <figcaption><code>sidebar_.py</code> setelah menu <em>More Resources</em> dipilih (tangkapan layar nyata).</figcaption>
+    <figcaption><code>sidebar_.py</code> setelah menu <em>More Resources</em> dipilih (screenshot nyata).</figcaption>
   </figure>
 
   <h2 id="cache">Mempercepat dengan cache_data</h2>
@@ -400,7 +433,7 @@ else:
   <table>
     <thead><tr><th>Yang terlihat</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
     <tbody>
-      <tr><td>ModuleNotFoundError: No module named 'streamlit_option_menu'</td><td>paket tambahan belum dipasang</td><td><code>pip install streamlit-option-menu</code></td></tr>
+      <tr><td>ModuleNotFoundError: No module named 'streamlit_option_menu'</td><td>package tambahan belum dipasang</td><td><code>pip install streamlit-option-menu</code></td></tr>
       <tr><td>StreamlitDuplicateElementId</td><td>dua widget sama persis</td><td>label berbeda, atau <code>key=</code></td></tr>
       <tr><td>ValueError: could not convert string to float: '2,5'</td><td>angka diketik di text_input</td><td>pakai <code>number_input</code></td></tr>
       <tr><td>Warning: to view this Streamlit app on a browser...</td><td>dijalankan dengan <code>python app.py</code></td><td><code>streamlit run app.py</code></td></tr>
@@ -425,10 +458,21 @@ else:
   </div>
   <div class="callout">
     <p class="callout-title">Download bahan kasus</p>
-    <p><a href="kasus/Lembar_Kasus_Streamlit_Aplikasi_EOQ_v1.1_2026-11-30.pdf">Lembar kasus (PDF)</a> dan <a href="kasus/app_draf.py">app_draf.py</a> (kode draf yang ditinjau).</p>
+    <p><a href="kasus/Lembar_Kasus_Streamlit_Aplikasi_EOQ_v1.4_2026-12-02.pdf">Lembar kasus (PDF)</a> dan <a href="kasus/app_eoq.py">app_eoq.py</a> (kode draf yang ditinjau).</p>
   </div>
 
+  <h2 id="tahap3">Final project: Tahap 3</h2>
+  <p>Tahap 3 menerjemahkan algoritma dan flowchart Tahap 2 yang sudah disetujui asisten menjadi kode Python (lihat <a href="proyekakhir.html#tahap3">Proyek Akhir, Tahap 3</a>). Dikumpulkan di MORNING <strong>sebelum sesi 15&ndash;16 Desember</strong>.</p>
+  <ul>
+    <li>Kode lengkap dengan komentar yang menjelaskan <strong>tujuan</strong> tiap bagian, bukan mengulang kodenya.</li>
+    <li>Tabel kesesuaian: setiap fungsi atau bagian penting kode dan langkah flowchart Tahap 2 yang diwakilinya.</li>
+    <li>Perhitungan ditulis sebagai fungsi dengan parameter dan <code>return</code>, bukan hanya <code>print</code>: fungsi yang sama nanti dipanggil oleh UI di Tahap 5.</li>
+    <li>Pernyataan kontribusi setiap anggota, dan formulir Gen-AI di halaman terakhir.</li>
+    <li>Boleh di Colab atau laptop; jalankan dari awal sampai akhir tanpa error sebelum dikumpulkan.</li>
+  </ul>
+
   <h2 id="tahap45">Final project: Tahap 4 dan 5</h2>
+  <p>Tahap 4 dan 5 dikumpulkan <strong>bersama</strong> sebelum sesi Minggu 13 (22 Desember atau 6 Januari, sesuai shift). Kirim rancangan Tahap 4 ke asisten lebih awal untuk umpan balik.</p>
   <ul>
     <li><strong>Tahap 4 (Desain UI):</strong> setiap simbol <em>Baca</em> di flowchart Tahap 2 menjadi satu widget; tuliskan jenis widget, label, satuan, dan batasnya (<a href="proyekakhir.html#tahap4">Proyek Akhir, Tahap 4</a>).</li>
     <li>Setiap simbol <em>Print</em> menjadi satu elemen output: angka penting di <code>st.metric</code>, tabel di <code>st.dataframe</code>, grafik di <code>st.line_chart</code>.</li>
@@ -437,7 +481,7 @@ else:
     <li>Uji dengan data tepat di batas dan input yang tidak valid.</li>
   </ul>
 
-  <h2 id="rangkuman">Rangkuman</h2>
+  <h2 id="rangkuman">Summary</h2>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Konsep</th><th>Intinya</th></tr></thead>
@@ -467,7 +511,7 @@ else:
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v1.1 &middot; 1 Desember 2026</span>
+    <span>Halaman v1.4 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

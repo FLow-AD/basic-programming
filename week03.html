@@ -1,8 +1,8 @@
 <!--
   week03.html
-  Version: 3.4
-  Date: 2026-11-30
-  Changes: v3.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v3.3 adds the Proyek Akhir link to the top navigation (no other change). v3.2 adds the Minggu 8 link to the top navigation; no content changes.
+  Version: 3.5
+  Date: 2026-12-02
+  Changes: v3.5 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v3.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v3.3 adds the Proyek Akhir link to the top navigation (no other change). v3.2 adds the Minggu 8 link to the top navigation; no content changes.
   Earlier: v3.1 replaces "NIM" with "NRP" everywhere it is shown to the student (the practice
   section title and table-of-contents entry, the input label and its empty-input
   message, the practice intro paragraph, and the "Tugas" callout); no other content,
@@ -52,7 +52,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minggu 3: Dictionaries &middot; Pemrograman Komputer</title>
-<meta name="description" content="Apa itu dictionary, bedanya dengan list, key vs. indeks, metode dictionary, pengurutan, dan pencarian aman dengan .get().">
+<meta name="description" content="Apa itu dictionary, bedanya dengan list, key vs. index, metode dictionary, pengurutan, dan pencarian aman dengan .get().">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -78,6 +78,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -88,6 +89,27 @@
     <p class="eyebrow">Minggu 3 &middot; 29 &amp; 30 September 2026</p>
     <h1>Data Dinamis: Dictionaries</h1>
     <p class="subtitle">Struktur yang memetakan <strong>key</strong> ke <strong>value</strong>, bukan posisi ke item, jadi kamu mencari data lewat namanya, bukan dengan menghitung slot.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a href="#latihan-mandiri">Latihan mandiri</a>
+      <a class="all" href="download.html#minggu-3">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>membuat dictionary dan mengakses value lewat key;</li>
+      <li>menambah, mengubah, dan menghapus pasangan key-value, serta memakai metode dictionary;</li>
+      <li>memilih antara dictionary dan list untuk menyimpan suatu data.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 03</summary>
+        <ul>
+        <li><strong>Sub-CPMK 03</strong>: Mahasiswa mampu mengidentifikasi struktur data, merangkum, menggunakan, dan mendemonstrasikan operasi pada berbagai struktur data.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
   </div>
 
   <div class="cols">
@@ -97,7 +119,7 @@
     <ol>
       <li><a href="#apa-itu">Apa itu dictionary?</a></li>
       <li><a href="#membuat">Membuat dictionary</a></li>
-      <li><a href="#akses">Mengakses isi: key, bukan indeks</a></li>
+      <li><a href="#akses">Mengakses isi: key, bukan index</a></li>
       <li><a href="#ubah">Menambah, mengubah, menghapus</a></li>
       <li><a href="#batasan">Batasan</a></li>
       <li><a href="#bertahap">Membangun langkah demi langkah</a></li>
@@ -112,7 +134,7 @@
   <div class="content">
 
   <h2 id="apa-itu">Apa itu dictionary?</h2>
-  <p>Dictionary adalah salah satu tipe data komposit Python; seperti list, ia dapat menyimpan koleksi data. Dictionary juga dikenal sebagai <em>associative array</em>: kumpulan pasangan <strong>key&ndash;value</strong> yang ditulis di dalam kurung kurawal <code>{ }</code>.</p>
+  <p>Dictionary adalah salah satu data type komposit Python; seperti list, ia dapat menyimpan koleksi data. Dictionary juga dikenal sebagai <em>associative array</em>: kumpulan pasangan <strong>key&ndash;value</strong> yang ditulis di dalam kurung kurawal <code>{ }</code>.</p>
   <pre><code>d = {
     &lt;key&gt;: &lt;value&gt;,
     &lt;key&gt;: &lt;value&gt;,
@@ -132,7 +154,7 @@
   </div>
 
   <h3>Dictionary vs. list, sekilas</h3>
-  <p>Keduanya <em>mutable</em>, ukurannya dinamis, dan keduanya bisa bersarang: list bisa berisi sub-list dan dictionary bisa berisi dictionary lain; keduanya juga bisa saling menampung, dictionary bisa berisi list dan list bisa berisi dictionary. Perbedaan sebenarnya ada pada <strong>cara mengakses elemen</strong>: list memakai <strong>indeks</strong> yang menandai posisi, dictionary memakai <strong>key</strong> yang menandai asosiasi. Sisa halaman ini sebagian besar membahas akibat dari satu perbedaan itu.</p>
+  <p>Keduanya <em>mutable</em>, ukurannya dinamis, dan keduanya bisa bersarang: list bisa berisi sub-list dan dictionary bisa berisi dictionary lain; keduanya juga bisa saling menampung, dictionary bisa berisi list dan list bisa berisi dictionary. Perbedaan sebenarnya ada pada <strong>cara mengakses elemen</strong>: list memakai <strong>index</strong> yang menandai posisi, dictionary memakai <strong>key</strong> yang menandai asosiasi. Sisa halaman ini sebagian besar membahas akibat dari satu perbedaan itu.</p>
 
   <h2 id="membuat">Membuat dictionary</h2>
   <p>Selain menulis literal langsung, <code>dict()</code> membuat dictionary dari urutan pasangan key&ndash;value:</p>
@@ -167,8 +189,8 @@ print(type(MLB_team))</code></pre>
     </details>
   </div>
 
-  <h2 id="akses">Mengakses isi: key, bukan indeks</h2>
-  <p>Entri muncul sesuai urutan penulisannya (dictionary menyimpan urutan penyisipan sejak Python 3.7), tetapi kamu tetap tidak bisa mengakses item lewat indeks posisi seperti pada list:</p>
+  <h2 id="akses">Mengakses isi: key, bukan index</h2>
+  <p>Entri muncul sesuai urutan penulisannya (dictionary menyimpan urutan penyisipan sejak Python 3.7), tetapi kamu tetap tidak bisa mengakses item lewat index posisi seperti pada list:</p>
   <div class="compare-grid cols-3">
     <div class="compare-col no">
       <span class="tag">Salah &mdash; diperlakukan seperti list</span>
@@ -183,7 +205,7 @@ print(type(MLB_team))</code></pre>
 'Rockies'</code></pre>
     </div>
     <div class="compare-col warn">
-      <span class="tag">Sintaks benar, key tidak terdefinisi</span>
+      <span class="tag">Syntax benar, key tidak terdefinisi</span>
       <pre><code>&gt;&gt;&gt; MLB_team['Toronto']</code></pre>
       <p class="reveal-note"><code>KeyError: 'Toronto'</code>. Caranya sudah benar, hanya saja key ini memang tidak ada.</p>
     </div>
@@ -202,7 +224,7 @@ print(MLB_team)</code></pre>
     </details>
   </div>
   <div class="snippet">
-    <p class="snippet-label">Sintaks sama, tapi key-nya sudah ada</p>
+    <p class="snippet-label">Syntax sama, tapi key-nya sudah ada</p>
     <pre><code>MLB_team['Seattle'] = 'Seahawks'
 print(MLB_team)</code></pre>
     <details class="reveal">
@@ -281,10 +303,10 @@ True</code></pre></div>
       <span class="tag">Salah &mdash; diperlakukan seperti list</span>
       <pre><code>MLB_team['Toronto']
 MLB_team[1]</code></pre>
-      <p class="reveal-note">Keduanya memunculkan <code>KeyError</code>: masing-masing karena key tidak terdefinisi dan karena indeks numerik.</p>
+      <p class="reveal-note">Keduanya memunculkan <code>KeyError</code>: masing-masing karena key tidak terdefinisi dan karena index numerik.</p>
     </div>
     <div class="compare-col warn">
-      <span class="tag">0, 1, 2, 3 ini adalah key, bukan indeks</span>
+      <span class="tag">0, 1, 2, 3 ini adalah key, bukan index</span>
       <pre><code>d = {0: 'a', 1: 'b', 2: 'c', 3: 'd'}
 d
 d[0]
@@ -308,7 +330,7 @@ c</code></pre></div>
   </div>
 
   <h3>Dictionary bukan list</h3>
-  <p>Meski sintaksnya tampak mirip, dictionary tidak punya satu pun operasi posisional milik list:</p>
+  <p>Meski syntax-nya tampak mirip, dictionary tidak punya satu pun operasi posisional milik list:</p>
   <div class="compare-col no" style="margin: 14px 0 20px;">
     <span class="tag">Ketiganya gagal</span>
     <pre><code>d = {3: 'd', 2: 'c', 1: 'b', 0: 'a'}
@@ -316,7 +338,7 @@ type(d)
 d[-1]
 d[0:2]
 d.append('e')</code></pre>
-    <p class="reveal-note"><code>type(d)</code> adalah <code>&lt;class 'dict'&gt;</code>. Lalu: <code>d[-1]</code> &rarr; <code>KeyError: -1</code> (tidak ada key <code>-1</code> di sini; indeks negatif adalah konsep list/string); <code>d[0:2]</code> &rarr; <code>TypeError: unhashable type: 'slice'</code> (slicing butuh posisi, sedangkan dictionary tidak punya); <code>d.append('e')</code> &rarr; <code>AttributeError: 'dict' object has no attribute 'append'</code> (dictionary bertambah lewat key, bukan <code>append</code>).</p>
+    <p class="reveal-note"><code>type(d)</code> adalah <code>&lt;class 'dict'&gt;</code>. Lalu: <code>d[-1]</code> &rarr; <code>KeyError: -1</code> (tidak ada key <code>-1</code> di sini; index negatif adalah konsep list/string); <code>d[0:2]</code> &rarr; <code>TypeError: unhashable type: 'slice'</code> (slicing butuh posisi, sedangkan dictionary tidak punya); <code>d.append('e')</code> &rarr; <code>AttributeError: 'dict' object has no attribute 'append'</code> (dictionary bertambah lewat key, bukan <code>append</code>).</p>
   </div>
 
   <h2 id="bertahap">Membangun langkah demi langkah</h2>
@@ -339,7 +361,7 @@ print(person)</code></pre>
       <p class="reveal-note">Value bisa berupa list, bahkan dictionary lain, karena dictionary bisa bersarang seperti list.</p>
     </details>
   </div>
-  <p>Masuk ke value bersarang dengan menambahkan indeks atau key lain di ujungnya:</p>
+  <p>Masuk ke value bersarang dengan menambahkan index atau key lain di ujungnya:</p>
   <div class="snippet">
     <pre><code>print(person['children'][-1])
 print(person['pets']['cat'])</code></pre>
@@ -347,7 +369,7 @@ print(person['pets']['cat'])</code></pre>
       <summary class="reveal-btn">Lihat hasil</summary>
       <div class="reveal-output"><pre><code>Joey
 Sox</code></pre></div>
-      <p class="reveal-note"><code>person['children']</code> adalah list, jadi <code>[-1]</code> adalah indeks list; <code>person['pets']</code> adalah dictionary, jadi <code>['cat']</code> adalah key-nya.</p>
+      <p class="reveal-note"><code>person['children']</code> adalah list, jadi <code>[-1]</code> adalah index list; <code>person['pets']</code> adalah dictionary, jadi <code>['cat']</code> adalah key-nya.</p>
     </details>
   </div>
 
@@ -367,7 +389,7 @@ ccc</code></pre></div>
       <p class="reveal-note">Satu dictionary, tiga tipe key berbeda (<code>int</code>, <code>float</code>, <code>bool</code>) dan satu value per key, semuanya sah karena ketiga tipe itu hashable.</p>
     </details>
   </div>
-  <p>Bahkan objek tipe atau fungsi bawaan bisa jadi key, karena keduanya juga hashable:</p>
+  <p>Bahkan objek tipe atau built-in function bisa jadi key, karena keduanya juga hashable:</p>
   <div class="snippet">
     <pre><code>d = {int: 1, float: 2, bool: 3}
 print(d)
@@ -589,9 +611,9 @@ print(dict(sorted(people.items(), key=lambda item: item[1])))</code></pre>
     <thead><tr><th>List</th><th>Dictionary</th></tr></thead>
     <tbody>
       <tr><td>Punya urutan (ordered)</td><td>Urutan penyisipan tetap terjaga (Python 3.7+), tetapi tidak ada urutan posisional untuk diindeks</td></tr>
-      <tr><td>Menyimpan data secara linear, tiap item mendapat indeks numerik</td><td>Menyimpan data sebagai pasangan key&ndash;value, tiap key dipetakan ke satu value</td></tr>
-      <tr><td>Akses dan ubah lewat indeks</td><td>Akses lewat key</td></tr>
-      <tr><td>Lebih cepat mengakses item lewat indeks</td><td>Lebih cepat mencari item lewat key yang cocok</td></tr>
+      <tr><td>Menyimpan data secara linear, tiap item mendapat index numerik</td><td>Menyimpan data sebagai pasangan key&ndash;value, tiap key dipetakan ke satu value</td></tr>
+      <tr><td>Akses dan ubah lewat index</td><td>Akses lewat key</td></tr>
+      <tr><td>Lebih cepat mengakses item lewat index</td><td>Lebih cepat mencari item lewat key yang cocok</td></tr>
     </tbody>
   </table>
 
@@ -623,7 +645,7 @@ print(dict(sorted(people.items(), key=lambda item: item[1])))</code></pre>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v3.4 &middot; 30 November 2026</span>
+    <span>Halaman v3.5 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

@@ -1,8 +1,8 @@
 <!--
   week01.html
-  Version: 2.5
-  Date: 2026-12-01
-  Changes: v2.5 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation; no content changes.
+  Version: 2.6
+  Date: 2026-12-02
+  Changes: v2.6 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.5 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation; no content changes.
   Earlier: v2.1 reduces em-dash usage in prose per Flo's request (17 of 20
   em-dashes replaced with commas, periods, colons, semicolons, or connector
   words as natural substitutes); no changes to code, reveal-output text, or
@@ -31,7 +31,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minggu 1: Pendahuluan &amp; Dasar &middot; Pemrograman Komputer</title>
-<meta name="description" content="Pengenalan pemrograman dan Python, instalasi, tipe data dasar, variabel, dan Python Style Rules.">
+<meta name="description" content="Pengenalan pemrograman dan Python, instalasi, data type dasar, variabel, dan Python Style Rules.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -57,6 +57,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -66,7 +67,29 @@
   <div class="page-head">
     <p class="eyebrow">Minggu 1 &middot; 15 &amp; 16 September 2026</p>
     <h1>Pendahuluan &amp; Dasar</h1>
-    <p class="subtitle">Apa itu pemrograman, kenapa Python, cara instalasi, tipe data dasar, variabel, dan aturan gaya penulisan kode.</p>
+    <p class="subtitle">Apa itu pemrograman, kenapa Python, cara instalasi, data type dasar, variabel, dan aturan gaya penulisan kode.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a class="all" href="download.html#minggu-1">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>menjelaskan apa itu pemrograman dan mengapa memakai Python;</li>
+      <li>menjalankan kode Python di Jupyter Notebook atau Google Colab;</li>
+      <li>membedakan data type dasar (<code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>) dan hasil operasinya;</li>
+      <li>menamai variabel dan menulis kode sesuai aturan gaya Python.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 01, 02</summary>
+        <ul>
+        <li><strong>Sub-CPMK 01</strong>: Mahasiswa mampu mengidentifikasi jenis bahasa dan logika pemrograman, menunjukkan cara menjalankan console bahasa pemrograman.</li>
+        <li><strong>Sub-CPMK 02</strong>: Mahasiswa mampu mengidentifikasi, menyebutkan, dan membandingkan jenis-jenis data dasar, bentuk dan hasil operasi.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
   </div>
 
   <div class="cols">
@@ -78,8 +101,8 @@
       <li><a href="#python">Kenapa Python?</a></li>
       <li><a href="#instalasi">Instalasi</a></li>
       <li><a href="#notebook">Jupyter Notebook &amp; Colab</a></li>
-      <li><a href="#tipe-data">Tipe data dasar</a></li>
-      <li><a href="#builtin">Fungsi bawaan (referensi)</a></li>
+      <li><a href="#tipe-data">Data type dasar</a></li>
+      <li><a href="#builtin">Built-in function (referensi)</a></li>
       <li><a href="#variabel">Variabel</a></li>
       <li><a href="#style">Python Style Rules</a></li>
     </ol>
@@ -120,8 +143,8 @@
 
   <div class="callout">
     <p class="callout-title">pip</p>
-    <p><code>pip install &lt;nama-paket&gt;</code> memasang paket, <code>pip uninstall &lt;nama-paket&gt;</code> mencopotnya, <code>pip list</code> menampilkan paket yang terpasang, dan <code>pip install --upgrade pip</code> memperbarui pip itu sendiri.</p>
-    <div class="fixed-note"><strong>Diperbaiki dari slide asli:</strong> <code>pip search</code> pernah ada tapi <strong>dinonaktifkan PyPI sejak 2021</strong> karena beban server, jadi perintah ini sekarang gagal. Cari paket langsung di <a href="https://pypi.org" rel="noopener">pypi.org</a>.</div>
+    <p><code>pip install &lt;nama-paket&gt;</code> memasang package, <code>pip uninstall &lt;nama-paket&gt;</code> mencopotnya, <code>pip list</code> menampilkan package yang terpasang, dan <code>pip install --upgrade pip</code> memperbarui pip itu sendiri.</p>
+    <div class="fixed-note"><strong>Diperbaiki dari slide asli:</strong> <code>pip search</code> pernah ada tapi <strong>dinonaktifkan PyPI sejak 2021</strong> karena beban server, jadi perintah ini sekarang gagal. Cari package langsung di <a href="https://pypi.org" rel="noopener">pypi.org</a>.</div>
   </div>
 
   <h2 id="notebook">Jupyter Notebook &amp; Google Colab</h2>
@@ -133,8 +156,8 @@
 drive.mount('/content/drive/')</code></pre>
   </div>
 
-  <h2 id="tipe-data">Tipe data dasar</h2>
-  <p>Python punya empat tipe data dasar: <strong>Numeric</strong> (angka), <strong>String</strong> (teks), <strong>Boolean</strong> (logika), dan <strong>Function</strong> (untuk mentransformasi data-data di atas). Cek tipe data apa pun dengan <code>type(...)</code>.</p>
+  <h2 id="tipe-data">Data type dasar</h2>
+  <p>Python punya empat data type dasar: <strong>Numeric</strong> (angka), <strong>String</strong> (teks), <strong>Boolean</strong> (logika), dan <strong>Function</strong> (untuk mentransformasi data-data di atas). Cek data type apa pun dengan <code>type(...)</code>.</p>
 
   <h3>Numeric: integer</h3>
   <p>Python 3 tidak membatasi seberapa besar nilai integer, hanya dibatasi memori komputer. Selain basis 10 (desimal), integer bisa ditulis dengan prefiks basis lain: <code>0b</code>/<code>0B</code> untuk biner, <code>0o</code>/<code>0O</code> untuk oktal, <code>0x</code>/<code>0X</code> untuk heksadesimal; semuanya tetap dikategorikan bertipe <code>int</code>.</p>
@@ -274,7 +297,7 @@ True</code></pre></div>
     </details>
   </div>
 
-  <h2 id="builtin">Fungsi bawaan (referensi)</h2>
+  <h2 id="builtin">Built-in function (referensi)</h2>
   <p>Python menyediakan banyak fungsi siap pakai. Bagian ini bersifat referensi; buka bagian yang relevan saat dibutuhkan, tidak perlu dihafal semua di minggu pertama.</p>
 
   <details class="ref-block">
@@ -322,7 +345,7 @@ True</code></pre></div>
         <tbody>
           <tr><td><code>all()</code></td><td>True jika semua elemen iterable bernilai true</td></tr>
           <tr><td><code>any()</code></td><td>True jika ada elemen iterable yang bernilai true</td></tr>
-          <tr><td><code>enumerate()</code></td><td>Mengembalikan <em>iterator</em> pasangan (indeks, nilai) dari suatu iterable</td></tr>
+          <tr><td><code>enumerate()</code></td><td>Mengembalikan <em>iterator</em> pasangan (index, nilai) dari suatu iterable</td></tr>
           <tr><td><code>filter()</code></td><td>Menyaring elemen dari suatu iterable</td></tr>
           <tr><td><code>len()</code></td><td>Panjang suatu objek</td></tr>
           <tr><td><code>map()</code></td><td>Menerapkan fungsi ke tiap item iterable</td></tr>
@@ -348,7 +371,7 @@ print(list(enumerate(['a', 'b'])))</code></pre>
   </details>
 
   <details class="ref-block">
-    <summary>Tipe data komposit</summary>
+    <summary>Data type komposit</summary>
     <div class="ref-body">
       <table>
         <thead><tr><th>Fungsi</th><th>Deskripsi</th></tr></thead>
@@ -373,7 +396,7 @@ print(list(enumerate(['a', 'b'])))</code></pre>
           <tr><td><code>print()</code></td><td>Mencetak ke console</td></tr>
           <tr><td><code>input()</code></td><td>Membaca input dari console</td></tr>
           <tr><td><code>format()</code></td><td>Mengonversi nilai ke representasi terformat</td></tr>
-          <tr><td><code>open()</code></td><td>Membuka berkas dan mengembalikan objek berkas</td></tr>
+          <tr><td><code>open()</code></td><td>Membuka file dan mengembalikan objek file</td></tr>
         </tbody>
       </table>
     </div>
@@ -539,16 +562,16 @@ x , y = y , x</code></pre>
 
   <h3>String</h3>
   <ul>
-    <li>Konsisten memilih <code>'</code> atau <code>"</code> di seluruh berkas.</li>
+    <li>Konsisten memilih <code>'</code> atau <code>"</code> di seluruh file.</li>
     <li>Gunakan <code>.format()</code> (atau f-string) untuk memformat string, terutama saat menggabungkan banyak nilai; <code>+</code> cukup untuk penggabungan sederhana.</li>
     <li>Hindari mengakumulasi string dengan <code>+=</code> di dalam loop &mdash; string bersifat immutable, sehingga tiap <code>+=</code> membuat objek sementara baru. Kumpulkan potongan dalam list, lalu <code>''.join(...)</code> sekali di akhir.</li>
   </ul>
 
   <h3>Import, pernyataan, dan nama</h3>
   <ul>
-    <li>Satu modul per baris <code>import</code>, diletakkan di paling atas berkas, dikelompokkan dari standard library &rarr; pihak ketiga &rarr; modul milik proyek sendiri.</li>
-    <li>Hindari nama satu karakter kecuali untuk counter/iterator, dan hindari garis strip (<code>-</code>) dalam nama modul.</li>
-    <li>Setiap berkas yang dijalankan langsung sebaiknya memakai penjaga <code>__main__</code>:</li>
+    <li>Satu module per baris <code>import</code>, diletakkan di paling atas file, dikelompokkan dari standard library &rarr; pihak ketiga &rarr; module milik proyek sendiri.</li>
+    <li>Hindari nama satu karakter kecuali untuk counter/iterator, dan hindari garis strip (<code>-</code>) dalam nama module.</li>
+    <li>Setiap file yang dijalankan langsung sebaiknya memakai penjaga <code>__main__</code>:</li>
   </ul>
   <div class="snippet">
     <pre><code>def main():
@@ -574,7 +597,7 @@ if __name__ == '__main__':
           <tr><td>Variabel lokal/parameter</td><td><code>lower_with_under</code></td><td>&nbsp;</td></tr>
         </tbody>
       </table>
-      <p>Pengawalan garis bawah tunggal (<code>_nama</code>) melindungi variabel/fungsi tingkat modul; garis bawah ganda (<code>__nama</code>) pada atribut kelas membuatnya privat pada kelas tersebut.</p>
+      <p>Pengawalan garis bawah tunggal (<code>_nama</code>) melindungi variabel/fungsi tingkat module; garis bawah ganda (<code>__nama</code>) pada atribut kelas membuatnya privat pada kelas tersebut.</p>
     </div>
   </details>
 
@@ -589,7 +612,7 @@ if __name__ == '__main__':
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v2.5 &middot; 1 Desember 2026</span>
+    <span>Halaman v2.6 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 
