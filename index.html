@@ -1,8 +1,8 @@
 <!--
   index.html
-  Version: 1.6
-  Date: 2026-11-30
-  Changes: v1.6 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). Also flips the Minggu 9 and 10 syllabus cards to "Tersedia" with live links, retitled to the topics actually taught (Algoritma &amp; Flowchart; Build UI with Streamlit) per Flo's choice to keep the syllabus dates. v1.5 renames "syarat minimal" to "syarat minimum" in the Proyek Akhir callout. v1.4 adds the Proyek Akhir link to the top navigation and a Proyek Akhir callout (links to proyekakhir.html and proyekakhir-contoh.html) above the references (no other change). v1.3 adds the Minggu 8 link to the top navigation and flips the Minggu 8 syllabus card to "Tersedia" with a live link to week08.html (card title "Fungsi" expanded to "Membuat Fungsi" to match the page and deck); no other changes.
+  Version: 1.9
+  Date: 2026-12-02
+  Changes: v1.9 removes AI-writing patterns from the prose (filler such as benar-benar/sama sekali/sebenarnya, em dashes, decorative contrasts, Perhatikan bahwa); code and examples unchanged (Flo's request). v1.8 adds a Download link in the top navigation (new download.html); common Indonesian terms switched to English in the prose (code unchanged). v1.7 revises Minggu 9-13 to follow the RPS: adds a "Tidak ada kelas" card for 24-25 November; Minggu 9 and 10 are both taught on 1-2 Desember; Minggu 11 is Pandas (8-9 Des), Minggu 12 is Matplotlib (15-16 Des), Minggu 13 is structured-data visualisation plus testing and debugging. NumPy and image data are dropped (not in the RPS). Pandas and Matplotlib are swapped relative to the RPS order so the final project can use Pandas earlier. v1.6 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). Also flips the Minggu 9 and 10 syllabus cards to "Tersedia" with live links, retitled to the topics actually taught (Algoritma &amp; Flowchart; Build UI with Streamlit) per Flo's choice to keep the syllabus dates. v1.5 renames "syarat minimal" to "syarat minimum" in the Proyek Akhir callout. v1.4 adds the Proyek Akhir link to the top navigation and a Proyek Akhir callout (links to proyekakhir.html and proyekakhir-contoh.html) above the references (no other change). v1.3 adds the Minggu 8 link to the top navigation and flips the Minggu 8 syllabus card to "Tersedia" with a live link to week08.html (card title "Fungsi" expanded to "Membuat Fungsi" to match the page and deck); no other changes.
   Earlier: v1.2 reduces em-dash usage in prose per Flo's request (5 of 5
   em-dashes replaced with commas, periods, colons, or a plain hyphen as
   natural substitutes); no changes to code, reveal-output text, or HTML
@@ -50,6 +50,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -64,7 +65,7 @@
 
   <div class="callout">
     <p class="callout-title">Cara pakai halaman ini</p>
-    <p>Setiap pertemuan punya halaman sendiri berisi ringkasan materi dan cuplikan kode yang bisa ditebak dulu hasilnya sebelum diklik (tombol &ldquo;Lihat hasil&rdquo;). Halaman ini bukan pengganti slide di kelas, melainkan bahan baca sebelum dan sesudah pertemuan.</p>
+    <p>Setiap pertemuan punya halaman sendiri berisi ringkasan materi dan cuplikan kode yang bisa ditebak dulu hasilnya sebelum diklik (tombol &ldquo;Lihat hasil&rdquo;). Gunakan halaman ini sebagai bahan baca sebelum dan sesudah pertemuan, berdampingan dengan slide di kelas.</p>
   </div>
 
   <h2>Rencana perkuliahan</h2>
@@ -114,7 +115,7 @@
     <a class="week-card is-ready" href="week06.html">
       <span class="wk-num">06</span>
       <span class="wk-body">
-        <span class="wk-title">Pengulangan, Input dan Output</span>
+        <span class="wk-title">Looping, Input dan Output</span>
         <span class="wk-date">20 &amp; 21 Oktober 2026</span>
       </span>
       <span class="wk-status ready">Tersedia</span>
@@ -142,11 +143,18 @@
       </span>
       <span class="wk-status ready">Tersedia</span>
     </a>
+    <span class="week-card is-todo">
+      <span class="wk-num">-</span>
+      <span class="wk-body">
+        <span class="wk-title">Tidak ada kelas</span>
+        <span class="wk-date">24 &amp; 25 November 2026</span>
+      </span>
+    </span>
     <a class="week-card is-ready" href="week09.html">
       <span class="wk-num">09</span>
       <span class="wk-body">
         <span class="wk-title">Algoritma &amp; Flowchart</span>
-        <span class="wk-date">24 &amp; 25 November 2026</span>
+        <span class="wk-date">1 &amp; 2 Desember 2026 (bersama Minggu 10)</span>
       </span>
       <span class="wk-status ready">Tersedia</span>
     </a>
@@ -154,14 +162,14 @@
       <span class="wk-num">10</span>
       <span class="wk-body">
         <span class="wk-title">Build UI with Streamlit</span>
-        <span class="wk-date">1 &amp; 2 Desember 2026</span>
+        <span class="wk-date">1 &amp; 2 Desember 2026 (bersama Minggu 9)</span>
       </span>
       <span class="wk-status ready">Tersedia</span>
     </a>
     <span class="week-card is-todo">
       <span class="wk-num">11</span>
       <span class="wk-body">
-        <span class="wk-title">Visualisasi Data dengan Matplotlib</span>
+        <span class="wk-title">Analisis Data Terstruktur dengan Pandas</span>
         <span class="wk-date">8 &amp; 9 Desember 2026</span>
       </span>
       <span class="wk-status todo">Segera</span>
@@ -169,7 +177,7 @@
     <span class="week-card is-todo">
       <span class="wk-num">12</span>
       <span class="wk-body">
-        <span class="wk-title">Analisis Data Terstruktur dengan Pandas</span>
+        <span class="wk-title">Visualisasi Data dengan Matplotlib</span>
         <span class="wk-date">15 &amp; 16 Desember 2026</span>
       </span>
       <span class="wk-status todo">Segera</span>
@@ -177,7 +185,7 @@
     <span class="week-card is-todo">
       <span class="wk-num">13</span>
       <span class="wk-body">
-        <span class="wk-title">Visualisasi Data Terstruktur dengan Pandas</span>
+        <span class="wk-title">Visualisasi Data Terstruktur, Testing &amp; Debugging</span>
         <span class="wk-date">22 Des &rsquo;26 &amp; 6 Jan &rsquo;27</span>
       </span>
       <span class="wk-status todo">Segera</span>
@@ -216,14 +224,14 @@
 
   <div class="callout">
     <p class="callout-title">Micro-credential</p>
-    <p>Sebagian nilai Tugas &amp; Kuis terkait dengan penyelesaian modul pada <a href="https://www.coursera.org/specializations/python" rel="noopener">Coursera: Python for Everybody Specialization (University of Michigan)</a>. </p>
+    <p>Sebagian nilai Tugas &amp; Kuis terkait dengan penyelesaian modul pada <a href="https://www.coursera.org/specializations/python" rel="noopener">Coursera: Python for Everybody Specialization (University of Michigan)</a>. Lihat pengumuman di MORNING untuk tonggak dan tenggat tiap modul.</p>
   </div>
 </main>
 
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Situs v1.5 &middot; 17 November 2026</span>
+    <span>Situs v1.9 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

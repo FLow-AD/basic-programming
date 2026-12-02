@@ -1,8 +1,8 @@
 <!--
   week04.html
-  Version: 2.7
+  Version: 2.8
   Date: 2026-12-02
-  Changes: v2.7 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.6 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.5 adds the Proyek Akhir link to the top navigation (no other change). v2.4 adds the Minggu 8 link to the top navigation; no content changes.
+  Changes: v2.8 removes AI-writing patterns from the prose (filler such as benar-benar/sama sekali/sebenarnya, em dashes, decorative contrasts, Perhatikan bahwa); code and examples unchanged (Flo's request). v2.7 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.6 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.5 adds the Proyek Akhir link to the top navigation (no other change). v2.4 adds the Minggu 8 link to the top navigation; no content changes.
   Earlier: v2.3 replaces "NIM" with "NRP" everywhere it is shown to the student (the practice
   section title and table-of-contents entry, the input label and its empty-input
   message, the practice intro paragraph, and the "Tugas" callout); no other content,
@@ -89,7 +89,7 @@
   <div class="page-head">
     <p class="eyebrow">Minggu 4 &middot; 6 &amp; 7 Oktober 2026</p>
     <h1>Data Dinamis: Sets</h1>
-    <p class="subtitle">Sebuah struktur yang menyimpan kumpulan data <strong>unik</strong> dan <strong>tidak berurutan</strong> &mdash; mirip set dalam matematika, lengkap dengan operasi gabungan, irisan, dan selisihnya.</p>
+    <p class="subtitle">Sebuah struktur yang menyimpan kumpulan data <strong>unik</strong> dan <strong>tidak berurutan</strong>, mirip set dalam matematika, lengkap dengan operasi gabungan, irisan, dan selisihnya.</p>
     <!-- bahan:start -->
     <nav class="bahan" aria-label="Bahan minggu ini">
       <span class="bahan-label">Bahan minggu ini</span>
@@ -201,7 +201,7 @@ print({'foo'})</code></pre>
   <h3>Catatan: cara 2 tidak bisa membuat set kosong</h3>
   <div class="compare-grid">
     <div class="compare-col yes">
-      <span class="tag">Set kosong &mdash; benar</span>
+      <span class="tag">Set kosong: benar</span>
       <pre><code>x = set()
 print(type(x))
 print(x)</code></pre>
@@ -270,7 +270,7 @@ x[0]</code></pre>
   </div>
 
   <h2 id="operasi">Operasi pada set</h2>
-  <p>Operasi pada set dalam Python secara umum sama seperti set dalam matematika. Setiap operasi tersedia dalam dua bentuk: sebagai <strong>metode</strong> dan sebagai <strong>operator</strong>, keduanya ekivalen.</p>
+  <p>Operasi pada set dalam Python mengikuti operasi set dalam matematika. Setiap operasi tersedia dalam dua bentuk: sebagai <strong>metode</strong> dan sebagai <strong>operator</strong>, keduanya ekivalen.</p>
 
   <h3>1. Gabungan (union)</h3>
   <div class="snippet">
@@ -423,7 +423,7 @@ print(x1 &amp; x2)</code></pre>
 ['quux', 'qux']
 True
 {'baz'}</code></pre></div>
-      <p class="reveal-note"><code>x1</code> dan <code>x2</code> berbagi <code>'baz'</code>, jadi tidak disjoint. Begitu <code>'baz'</code> dibuang dari <code>x2</code>, keduanya jadi tidak beririsan sama sekali.</p>
+      <p class="reveal-note"><code>x1</code> dan <code>x2</code> berbagi <code>'baz'</code>, jadi tidak disjoint. Begitu <code>'baz'</code> dibuang dari <code>x2</code>, keduanya jadi tidak beririsan.</p>
     </details>
   </div>
   <div class="snippet">
@@ -490,7 +490,7 @@ True</code></pre></div>
     </details>
   </div>
   <div class="snippet">
-    <p class="snippet-label">Proper superset (<code>&gt;</code>) &mdash; tidak boleh identik</p>
+    <p class="snippet-label">Proper superset (<code>&gt;</code>): tidak boleh identik</p>
     <pre><code>x1 = {'foo', 'bar', 'baz'}
 x2 = {'foo', 'bar'}
 print(x1 &gt; x2)
@@ -630,7 +630,7 @@ x.add('corge', 'garply')</code></pre>
   <p><code>remove()</code> dan <code>discard()</code> sama-sama menghapus satu elemen, tapi berbeda sikap saat elemen itu ternyata tidak ada:</p>
   <div class="compare-grid">
     <div class="compare-col no">
-      <span class="tag"><code>remove()</code> &mdash; error jika elemen tidak ada</span>
+      <span class="tag"><code>remove()</code>: error jika elemen tidak ada</span>
       <pre><code>x = {'foo', 'bar', 'baz'}
 x.remove('baz')
 x.remove('qux')</code></pre>
@@ -684,7 +684,7 @@ print(x)</code></pre>
   </div>
 
   <h2 id="frozenset">Frozenset</h2>
-  <p><code>frozenset</code> memiliki karakteristik yang serupa dengan set biasa, hanya saja bersifat <em>immutable</em>. Kita bisa melakukan operasi pada frozenset (gabungan, irisan, dsb.), tetapi tidak bisa memodifikasinya.</p>
+  <p><code>frozenset</code> memiliki karakteristik yang serupa dengan set biasa, tetapi bersifat <em>immutable</em>. Kita bisa melakukan operasi pada frozenset (gabungan, irisan, dsb.), tetapi tidak bisa memodifikasinya.</p>
   <div class="snippet">
     <pre><code>x = frozenset(['foo', 'bar', 'baz'])
 print(sorted(x))
@@ -706,10 +706,10 @@ frozenset({'baz'})</code></pre></div>
 x.add('qux')
 x.pop()
 x.clear()</code></pre>
-    <p class="reveal-note">Masing-masing dijalankan sendiri (baris pertama sudah menghentikan skrip kalau dijalankan berurutan): <code>x.add('qux')</code> &rarr; <code>AttributeError: 'frozenset' object has no attribute 'add'</code>; <code>x.pop()</code> &rarr; <code>AttributeError: 'frozenset' object has no attribute 'pop'</code>; <code>x.clear()</code> &rarr; <code>AttributeError: 'frozenset' object has no attribute 'clear'</code>. Frozenset memang tidak memiliki metode-metode itu sama sekali.</p>
+    <p class="reveal-note">Masing-masing dijalankan sendiri (baris pertama sudah menghentikan skrip kalau dijalankan berurutan): <code>x.add('qux')</code> &rarr; <code>AttributeError: 'frozenset' object has no attribute 'add'</code>; <code>x.pop()</code> &rarr; <code>AttributeError: 'frozenset' object has no attribute 'pop'</code>; <code>x.clear()</code> &rarr; <code>AttributeError: 'frozenset' object has no attribute 'clear'</code>. Frozenset tidak memiliki metode-metode itu.</p>
   </div>
 
-  <p>Augmented operator tetap bisa dipakai pada frozenset, tapi bukan memodifikasi, melainkan mengganti variabelnya dengan objek frozenset baru:</p>
+  <p>Augmented operator tetap bisa dipakai pada frozenset; operator itu mengganti variabelnya dengan objek frozenset baru:</p>
   <div class="snippet">
     <pre><code>f = frozenset(['foo', 'bar', 'baz'])
 s = {'baz', 'qux', 'quux'}
@@ -736,7 +736,7 @@ x = {x1, x2, x3}</code></pre>
       <p class="reveal-note"><code>TypeError: unhashable type: 'set'</code></p>
     </div>
     <div class="compare-col yes">
-      <span class="tag">Frozenset sebagai elemen set lain &mdash; berhasil</span>
+      <span class="tag">Frozenset sebagai elemen set lain: berhasil</span>
       <pre><code>x1 = frozenset(['foo'])
 x2 = frozenset(['bar'])
 x3 = frozenset(['baz'])
@@ -763,7 +763,7 @@ print(d)</code></pre>
   </div>
 
   <h2 id="latihan-mandiri">Latihan mandiri (acak per NRP)</h2>
-  <p>Lima soal singkat dibuat otomatis memakai NRP kamu sebagai kunci acak: NRP yang sama akan selalu mendapat soal yang sama persis (jadi bisa dicoba ulang kapan saja), sementara NRP yang berbeda mendapat soal yang berbeda. Ini murni untuk mengecek pemahaman sendiri &mdash; tidak dikumpulkan ke mana pun, dan Minggu 4 belum punya Tugas resmi yang dikumpulkan.</p>
+  <p>Lima soal singkat dibuat otomatis memakai NRP kamu sebagai kunci acak: NRP yang sama akan selalu mendapat soal yang sama persis (jadi bisa dicoba ulang kapan saja), sementara NRP yang berbeda mendapat soal yang berbeda. Latihan ini untuk mengecek pemahaman sendiri: tidak dikumpulkan, dan Minggu 4 belum punya Tugas resmi yang dikumpulkan.</p>
   <div class="practice-widget" data-topic="sets" data-q-label="Soal" data-reveal-label="Tampilkan jawaban" data-empty-msg="Masukkan NRP dulu, ya.">
     <div class="practice-form">
       <label for="nrp-input-sets">NRP</label>
@@ -790,7 +790,7 @@ print(d)</code></pre>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v2.7 &middot; 2 Desember 2026</span>
+    <span>Halaman v2.8 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

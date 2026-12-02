@@ -1,8 +1,8 @@
 <!--
   week01.html
-  Version: 2.6
+  Version: 2.7
   Date: 2026-12-02
-  Changes: v2.6 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.5 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation; no content changes.
+  Changes: v2.7 removes AI-writing patterns from the prose (filler such as benar-benar/sama sekali/sebenarnya, em dashes, decorative contrasts, Perhatikan bahwa); code and examples unchanged (Flo's request). v2.6 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.5 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation; no content changes.
   Earlier: v2.1 reduces em-dash usage in prose per Flo's request (17 of 20
   em-dashes replaced with commas, periods, colons, semicolons, or connector
   words as natural substitutes); no changes to code, reveal-output text, or
@@ -112,8 +112,8 @@
 
   <h2 id="pemrograman">Apa itu pemrograman?</h2>
   <p>Programming adalah usaha membuat komputer melakukan dan menyelesaikan sebuah tugas spesifik tanpa melakukan kesalahan. Komputer sendiri tidak pintar. Ia menjadi berguna karena diprogram oleh manusia.</p>
-  <p>Komputer hanya benar-benar mengerti kode mesin: rangkaian angka 1 dan 0 (biner). Bahasa pemrograman seperti Python berperan sebagai penerjemah antara cara berpikir manusia dan bahasa yang dimengerti komputer, sehingga menulis program jauh lebih praktis daripada menulis biner langsung.</p>
-  <p>Setiap bahasa punya aturan penulisannya sendiri (<em>syntax</em>). Melanggar aturan ini menghasilkan error &mdash; sama seperti kalimat &ldquo;Let&rsquo;s eat, Grandma!&rdquo; berubah makna total tanpa tanda koma.</p>
+  <p>Komputer hanya mengerti kode mesin: rangkaian angka 1 dan 0 (biner). Bahasa pemrograman seperti Python berperan sebagai penerjemah antara cara berpikir manusia dan bahasa yang dimengerti komputer, sehingga menulis program jauh lebih praktis daripada menulis biner langsung.</p>
+  <p>Setiap bahasa punya aturan penulisannya sendiri (<em>syntax</em>). Melanggar aturan ini menghasilkan error, sama seperti kalimat &ldquo;Let&rsquo;s eat, Grandma!&rdquo; berubah makna total tanpa tanda koma.</p>
 
   <h2 id="python">Kenapa Python?</h2>
   <p>Python dipilih karena mudah dipelajari, high-level (tidak perlu mengelola memori secara manual), gratis dan open source, portable ke berbagai platform, serta punya <em>standard library</em> yang luas (filosofi &ldquo;batteries included&rdquo;).</p>
@@ -149,7 +149,7 @@
 
   <h2 id="notebook">Jupyter Notebook &amp; Google Colab</h2>
   <p>Jupyter Notebook adalah <em>interactive computing environment</em>: kode, teks naratif, dan hasil (termasuk plot) berdampingan dalam satu dokumen <code>.ipynb</code>. Sebuah notebook terdiri dari sel-sel: <strong>code cells</strong> untuk kode, dan <strong>markdown cells</strong> untuk teks berformat (Markdown adalah superset dari HTML yang ditulis lebih ringkas, misalnya <code>## Judul</code> untuk heading level 2).</p>
-  <p>Jalankan dari terminal dengan <code>python -m notebook</code>, atau gunakan <strong>Google Colab</strong> (<a href="https://colab.research.google.com" rel="noopener">colab.research.google.com</a>) &mdash; versi Jupyter Notebook gratis yang berjalan sepenuhnya di cloud Google, tanpa setup, dan menyediakan GPU gratis. File Colab tersimpan di Google Drive, folder <code>Colab Notebooks</code>.</p>
+  <p>Jalankan dari terminal dengan <code>python -m notebook</code>, atau gunakan <strong>Google Colab</strong> (<a href="https://colab.research.google.com" rel="noopener">colab.research.google.com</a>), versi Jupyter Notebook gratis yang berjalan sepenuhnya di cloud Google, tanpa setup, dan menyediakan GPU gratis. File Colab tersimpan di Google Drive, folder <code>Colab Notebooks</code>.</p>
   <p>Di Colab, perintah shell apa pun bisa dijalankan dengan awalan <code>!</code> (misalnya <code>!pip install namapaket</code> atau <code>!ls</code>), dan Google Drive dihubungkan dengan:</p>
   <div class="snippet">
     <pre><code>from google.colab import drive
@@ -278,7 +278,7 @@ foo\nbar</code></pre></div>
       <tr><td><code>x and y</code></td><td>Jika <code>x</code> salah, hasilnya <code>x</code>; jika tidak, hasilnya <code>y</code></td></tr>
       <tr><td><code>not x</code></td><td>Jika <code>x</code> salah, hasilnya <code>True</code>; jika tidak, <code>False</code></td></tr>
       <tr><td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> <code>==</code> <code>!=</code></td><td>Perbandingan nilai</td></tr>
-      <tr><td><code>is</code> / <code>is not</code></td><td>Identitas objek (bukan hanya nilai)</td></tr>
+      <tr><td><code>is</code> / <code>is not</code></td><td>Identitas objek</td></tr>
     </tbody>
   </table>
   <div class="snippet">
@@ -564,7 +564,7 @@ x , y = y , x</code></pre>
   <ul>
     <li>Konsisten memilih <code>'</code> atau <code>"</code> di seluruh file.</li>
     <li>Gunakan <code>.format()</code> (atau f-string) untuk memformat string, terutama saat menggabungkan banyak nilai; <code>+</code> cukup untuk penggabungan sederhana.</li>
-    <li>Hindari mengakumulasi string dengan <code>+=</code> di dalam loop &mdash; string bersifat immutable, sehingga tiap <code>+=</code> membuat objek sementara baru. Kumpulkan potongan dalam list, lalu <code>''.join(...)</code> sekali di akhir.</li>
+    <li>Hindari mengakumulasi string dengan <code>+=</code> di dalam loop. String bersifat immutable, sehingga tiap <code>+=</code> membuat objek sementara baru. Kumpulkan potongan dalam list, lalu <code>''.join(...)</code> sekali di akhir.</li>
   </ul>
 
   <h3>Import, pernyataan, dan nama</h3>
@@ -612,7 +612,7 @@ if __name__ == '__main__':
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v2.6 &middot; 2 Desember 2026</span>
+    <span>Halaman v2.7 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

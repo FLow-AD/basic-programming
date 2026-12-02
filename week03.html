@@ -1,8 +1,8 @@
 <!--
   week03.html
-  Version: 3.5
+  Version: 3.6
   Date: 2026-12-02
-  Changes: v3.5 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v3.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v3.3 adds the Proyek Akhir link to the top navigation (no other change). v3.2 adds the Minggu 8 link to the top navigation; no content changes.
+  Changes: v3.6 removes AI-writing patterns from the prose (filler such as benar-benar/sama sekali/sebenarnya, em dashes, decorative contrasts, Perhatikan bahwa); code and examples unchanged (Flo's request). v3.5 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v3.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v3.3 adds the Proyek Akhir link to the top navigation (no other change). v3.2 adds the Minggu 8 link to the top navigation; no content changes.
   Earlier: v3.1 replaces "NIM" with "NRP" everywhere it is shown to the student (the practice
   section title and table-of-contents entry, the input label and its empty-input
   message, the practice intro paragraph, and the "Tugas" callout); no other content,
@@ -154,7 +154,7 @@
   </div>
 
   <h3>Dictionary vs. list, sekilas</h3>
-  <p>Keduanya <em>mutable</em>, ukurannya dinamis, dan keduanya bisa bersarang: list bisa berisi sub-list dan dictionary bisa berisi dictionary lain; keduanya juga bisa saling menampung, dictionary bisa berisi list dan list bisa berisi dictionary. Perbedaan sebenarnya ada pada <strong>cara mengakses elemen</strong>: list memakai <strong>index</strong> yang menandai posisi, dictionary memakai <strong>key</strong> yang menandai asosiasi. Sisa halaman ini sebagian besar membahas akibat dari satu perbedaan itu.</p>
+  <p>Keduanya <em>mutable</em>, ukurannya dinamis, dan keduanya bisa bersarang: list bisa berisi sub-list dan dictionary bisa berisi dictionary lain; keduanya juga bisa saling menampung, dictionary bisa berisi list dan list bisa berisi dictionary. Bedanya ada pada <strong>cara mengakses elemen</strong>: list memakai <strong>index</strong> yang menandai posisi, dictionary memakai <strong>key</strong> yang menandai asosiasi. Sisa halaman ini sebagian besar membahas akibat dari satu perbedaan itu.</p>
 
   <h2 id="membuat">Membuat dictionary</h2>
   <p>Selain menulis literal langsung, <code>dict()</code> membuat dictionary dari urutan pasangan key&ndash;value:</p>
@@ -193,12 +193,12 @@ print(type(MLB_team))</code></pre>
   <p>Entri muncul sesuai urutan penulisannya (dictionary menyimpan urutan penyisipan sejak Python 3.7), tetapi kamu tetap tidak bisa mengakses item lewat index posisi seperti pada list:</p>
   <div class="compare-grid cols-3">
     <div class="compare-col no">
-      <span class="tag">Salah &mdash; diperlakukan seperti list</span>
+      <span class="tag">Salah: diperlakukan seperti list</span>
       <pre><code>&gt;&gt;&gt; MLB_team[1]</code></pre>
       <p class="reveal-note"><code>KeyError: 1</code>. Tidak ada key <code>1</code> di dictionary ini.</p>
     </div>
     <div class="compare-col yes">
-      <span class="tag">Benar &mdash; key yang ada</span>
+      <span class="tag">Benar: key yang ada</span>
       <pre><code>&gt;&gt;&gt; MLB_team['Minnesota']
 'Twins'
 &gt;&gt;&gt; MLB_team['Colorado']
@@ -207,10 +207,10 @@ print(type(MLB_team))</code></pre>
     <div class="compare-col warn">
       <span class="tag">Syntax benar, key tidak terdefinisi</span>
       <pre><code>&gt;&gt;&gt; MLB_team['Toronto']</code></pre>
-      <p class="reveal-note"><code>KeyError: 'Toronto'</code>. Caranya sudah benar, hanya saja key ini memang tidak ada.</p>
+      <p class="reveal-note"><code>KeyError: 'Toronto'</code>. Caranya sudah benar, tetapi key ini tidak ada.</p>
     </div>
   </div>
-  <p>Kotak pink dan kotak amber sama-sama memunculkan <code>KeyError</code>, tetapi dengan alasan berbeda: contoh pink memakai pendekatan yang salah sama sekali (mengindeks seperti list), sedangkan contoh amber memakai pendekatan yang benar pada key yang memang tidak ada. Perbedaan ini penting dipegang karena perbaikannya berbeda tiap kali (pakai key, atau periksa dulu bahwa key itu ada).</p>
+  <p>Kotak pink dan kotak amber sama-sama memunculkan <code>KeyError</code>, tetapi dengan alasan berbeda: contoh pink memakai pendekatan yang salah (mengindeks seperti list), sedangkan contoh amber memakai pendekatan yang benar pada key yang memang tidak ada. Perbedaan ini penting dipegang karena perbaikannya berbeda tiap kali (pakai key, atau periksa dulu bahwa key itu ada).</p>
 
   <h2 id="ubah">Menambah, mengubah, menghapus</h2>
   <p>Isi key baru untuk menambah entri, isi key yang sudah ada untuk mengubahnya:</p>
@@ -247,10 +247,10 @@ print(MLB_team)</code></pre>
   <p>Value pada dictionary boleh bertipe apa saja dan boleh berulang; untuk key, ceritanya berbeda.</p>
 
   <h3>1. Sebuah key hanya boleh muncul sekali</h3>
-  <p>Kedua kotak ini tidak menyebabkan crash, tetapi memperlihatkan jebakan yang sama dengan dua cara: menulis key yang sama lagi tidak pernah membuat entri kedua, melainkan diam-diam menimpa yang pertama.</p>
+  <p>Kedua kotak ini tidak menyebabkan crash, tetapi memperlihatkan jebakan yang sama dengan dua cara: menulis key yang sama lagi menimpa entri pertama tanpa peringatan.</p>
   <div class="compare-grid">
     <div class="compare-col no">
-      <span class="tag">Hati-hati &mdash; menimpa setelah dibuat</span>
+      <span class="tag">Hati-hati: menimpa setelah dibuat</span>
       <pre><code>MLB_team = {'Colorado': 'Rockies', 'Boston': 'Red Sox',
             'Minnesota': 'Twins', 'Milwaukee': 'Brewers',
             'Seattle': 'Mariners'}
@@ -259,7 +259,7 @@ MLB_team</code></pre>
       <p class="reveal-note"><code>'Minnesota'</code> kini dipetakan ke <code>'Timberwolves'</code>, tetap satu entri.</p>
     </div>
     <div class="compare-col no">
-      <span class="tag">Hati-hati &mdash; terduplikasi di dalam satu literal</span>
+      <span class="tag">Hati-hati: terduplikasi di dalam satu literal</span>
       <pre><code>MLB_team = {'Colorado': 'Rockies', 'Boston': 'Red Sox',
             'Minnesota': 'Twins', 'Milwaukee': 'Brewers',
             'Seattle': 'Mariners', 'Minnesota': 'Twins'}
@@ -300,7 +300,7 @@ True</code></pre></div>
   <h3>Key yang kebetulan berupa integer tetaplah key, bukan posisi</h3>
   <div class="compare-grid">
     <div class="compare-col no">
-      <span class="tag">Salah &mdash; diperlakukan seperti list</span>
+      <span class="tag">Salah: diperlakukan seperti list</span>
       <pre><code>MLB_team['Toronto']
 MLB_team[1]</code></pre>
       <p class="reveal-note">Keduanya memunculkan <code>KeyError</code>: masing-masing karena key tidak terdefinisi dan karena index numerik.</p>
@@ -311,7 +311,7 @@ MLB_team[1]</code></pre>
 d
 d[0]
 d[2]</code></pre>
-      <p class="reveal-note">Bisa jalan, tapi hanya karena <code>0</code> dan <code>2</code> memang benar-benar key di <code>d</code>.</p>
+      <p class="reveal-note">Bisa jalan, tapi hanya karena <code>0</code> dan <code>2</code> adalah key di <code>d</code>.</p>
     </div>
   </div>
   <p>Membalik urutan penulisan pasangan tidak mengubah hasil pencarian; posisi sebuah key tidak pernah menentukan, hanya pasangan key&ndash;value-nya:</p>
@@ -623,7 +623,7 @@ print(dict(sorted(people.items(), key=lambda item: item[1])))</code></pre>
   </div>
 
   <h2 id="latihan-mandiri">Latihan mandiri (acak per NRP)</h2>
-  <p>Lima soal singkat dibuat otomatis memakai NRP kamu sebagai kunci acak: NRP yang sama akan selalu mendapat soal yang sama persis (jadi bisa dicoba ulang kapan saja), sementara NRP yang berbeda mendapat soal yang berbeda. Ini murni untuk mengecek pemahaman sendiri: tidak ada yang dikumpulkan ke mana pun dan ini tidak menggantikan Tugas resmi di atas.</p>
+  <p>Lima soal singkat dibuat otomatis memakai NRP kamu sebagai kunci acak: NRP yang sama akan selalu mendapat soal yang sama persis (jadi bisa dicoba ulang kapan saja), sementara NRP yang berbeda mendapat soal yang berbeda. Latihan ini untuk mengecek pemahaman sendiri: tidak ada yang dikumpulkan dan latihan ini tidak menggantikan Tugas resmi di atas.</p>
   <div class="practice-widget" data-topic="dicts" data-q-label="Soal" data-reveal-label="Tampilkan jawaban" data-empty-msg="Masukkan NRP dulu, ya.">
     <div class="practice-form">
       <label for="nrp-input-dicts">NRP</label>
@@ -645,7 +645,7 @@ print(dict(sorted(people.items(), key=lambda item: item[1])))</code></pre>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v3.5 &middot; 2 Desember 2026</span>
+    <span>Halaman v3.6 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

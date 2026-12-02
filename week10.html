@@ -1,8 +1,8 @@
 <!--
   week10.html
-  Version: 1.4
+  Version: 1.7
   Date: 2026-12-02
-  Changes: v1.4 adds a Final project: Tahap 3 section (due before the 15-16 Desember session) and the Tahap 4-5 due date (together, before the Minggu 13 session); calendar shifted one week. v1.3 adds the Bahan minggu ini row, objectives with RPS Sub-CPMK, the Download link and English terms, and replaces Minggu lalu. v1.2 links the EOQ case sheet v1.3 and the Colab notebook v1.1, and the draft code renamed from app_draf.py to app_eoq.py (Flo's request); version labels removed from student download links; keluaran replaced by output. v1.1 uses the English terms download/upload instead of unduh/unggah (Flo's request). v1.0 first version. Built from the Build UI with Streamlit deck v2.1 (Flo's 2025 deck plus new material): bridge from flowcharts, running on a laptop and in Colab via a Cloudflare quick tunnel (replaces localtunnel), text/chart/table elements, widgets and their return types, the rerun model and session_state, the duplicate-widget error, sidebar/columns/metric, option_menu (sidebar_.py), cache_data, media, the drink-promo app, common errors, the EOQ discussion case (student sheet and draft code only) and Stage 4-5. Streamlit results come from streamlit.testing AppTest runs and real screenshots (Streamlit 1.67.0); the plain-Python snippet is run in Python 3.13.
+  Changes: v1.7 renames download files to lowercase kebab-case (e.g. kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf); Flo's request. v1.6 drops version numbers from download file names (stable links, e.g. kasus/Lembar_Kasus_Streamlit_Aplikasi_EOQ.pdf); Flo's request. v1.5 removes AI-writing patterns from the prose; code unchanged (Flo's request). v1.4 adds a Final project: Tahap 3 section (due before the 15-16 Desember session) and the Tahap 4-5 due date (together, before the Minggu 13 session); calendar shifted one week. v1.3 adds the Bahan minggu ini row, objectives with RPS Sub-CPMK, the Download link and English terms, and replaces Minggu lalu. v1.2 links the EOQ case sheet v1.3 and the Colab notebook v1.1, and the draft code renamed from app_draf.py to app_eoq.py (Flo's request); version labels removed from student download links; keluaran replaced by output. v1.1 uses the English terms download/upload instead of unduh/unggah (Flo's request). v1.0 first version. Built from the Build UI with Streamlit deck v2.1 (Flo's 2025 deck plus new material): bridge from flowcharts, running on a laptop and in Colab via a Cloudflare quick tunnel (replaces localtunnel), text/chart/table elements, widgets and their return types, the rerun model and session_state, the duplicate-widget error, sidebar/columns/metric, option_menu (sidebar_.py), cache_data, media, the drink-promo app, common errors, the EOQ discussion case (student sheet and draft code only) and Stage 4-5. Streamlit results come from streamlit.testing AppTest runs and real screenshots (Streamlit 1.67.0); the plain-Python snippet is run in Python 3.13.
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -53,8 +53,8 @@
       <a href="#kasus">Kasus diskusi</a>
       <a href="#tahap3">Final project: Tahap 3</a>
       <a href="#tahap45">Tahap 4 dan 5</a>
-      <a href="streamlit/Run Streamlit Colab.ipynb">Notebook Jalankan Streamlit di Colab<span class="ext">IPYNB</span></a>
-      <a href="kasus/Lembar Kasus Streamlit.pdf">Lembar kasus aplikasi EOQ<span class="ext">PDF</span></a>
+      <a href="streamlit/jalankan-streamlit-di-colab.ipynb">Notebook Jalankan Streamlit di Colab<span class="ext">IPYNB</span></a>
+      <a href="kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf">Lembar kasus aplikasi EOQ<span class="ext">PDF</span></a>
       <a href="kasus/app_eoq.py">app_eoq.py<span class="ext">PY</span></a>
       <a href="streamlit/layout_app.py">layout_app.py<span class="ext">PY</span></a>
       <a href="streamlit/sidebar_.py">sidebar_.py<span class="ext">PY</span></a>
@@ -159,7 +159,7 @@ url = "https://github.com/cloudflare/cloudflared/releases/latest/download/"
   </ul>
   <div class="callout">
     <p class="callout-title">Notebook siap pakai</p>
-    <p>Download <a href="streamlit/Run Streamlit Colab.ipynb">notebook Jalankan Streamlit di Colab</a>, buka di Colab, lalu jalankan sel dari atas ke bawah. Cadangannya (localtunnel) ada di sel terakhir notebook.</p>
+    <p>Download <a href="streamlit/jalankan-streamlit-di-colab.ipynb">notebook Jalankan Streamlit di Colab</a>, buka di Colab, lalu jalankan sel dari atas ke bawah. Cadangannya (localtunnel) ada di sel terakhir notebook.</p>
   </div>
 
   <h2 id="dasar">Teks, grafik, dan tabel</h2>
@@ -313,7 +313,7 @@ biaya_b = st.number_input("Biaya")</code></pre>
     <div class="reveal-output is-error"><pre><code>StreamlitDuplicateElementId: There are multiple `number_input` elements
 with the same auto-generated ID.</code></pre></div>
   </div>
-  <p>Perbaikan: beri <code>key</code> yang berbeda, atau lebih baik lagi, label yang berbeda dan jelas:</p>
+  <p>Perbaikan: beri <code>key</code> yang berbeda, atau (lebih disarankan) label yang berbeda dan jelas:</p>
   <div class="snippet">
     <pre><code>biaya_a = st.number_input("Biaya", key="biaya_pesan")
 biaya_b = st.number_input("Biaya", key="biaya_simpan")</code></pre>
@@ -458,7 +458,7 @@ else:
   </div>
   <div class="callout">
     <p class="callout-title">Download bahan kasus</p>
-    <p><a href="kasus/Lembar Kasus Streamlit.pdf">Lembar kasus (PDF)</a> dan <a href="kasus/app_eoq.py">app_eoq.py</a> (kode draf yang ditinjau).</p>
+    <p><a href="kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf">Lembar kasus (PDF)</a> dan <a href="kasus/app_eoq.py">app_eoq.py</a> (kode draf yang ditinjau).</p>
   </div>
 
   <h2 id="tahap3">Final project: Tahap 3</h2>
@@ -511,7 +511,7 @@ else:
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v1.4 &middot; 2 Desember 2026</span>
+    <span>Halaman v1.7 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

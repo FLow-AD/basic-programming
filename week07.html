@@ -1,8 +1,8 @@
 <!--
   week07.html
-  Version: 2.6
+  Version: 2.7
   Date: 2026-12-02
-  Changes: v2.6 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.5 replaces the term keluaran with output (Flo's request); no other change. v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation and a "Berikutnya" link to week08.html at the bottom; no content changes.
+  Changes: v2.7 removes AI-writing patterns from the prose (filler such as benar-benar/sama sekali/sebenarnya, em dashes, decorative contrasts, Perhatikan bahwa); code and examples unchanged (Flo's request). v2.6 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.5 replaces the term keluaran with output (Flo's request); no other change. v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation and a "Berikutnya" link to week08.html at the bottom; no content changes.
   Earlier: v2.1 reduces em-dash usage in prose per Flo's request (24 of 29 em-dashes replaced with commas, periods, colons, parentheses, or connector words as natural substitutes); no changes to code, reveal-output text, or HTML structure/classes; re-validated with check_pages.py (0 mismatches) and a tag-balance check (no mismatches).
   v2.0 applies the site's redesign: wraps the existing table
   of contents in a sticky left section rail ("aside class=sidenav")
@@ -70,7 +70,7 @@
   <div class="page-head">
     <p class="eyebrow">Minggu 7 &middot; 27 &amp; 28 Oktober 2026</p>
     <h1>Teknik Memformat String</h1>
-    <p class="subtitle">Dua cara menyisipkan nilai ke dalam string: metode <code>.format()</code> dan <em>formatted string literal</em> (f-string) &mdash; beserta mini-language <code>format_spec</code> yang dipakai keduanya untuk mengatur lebar, perataan, dan presisi tampilan.</p>
+    <p class="subtitle">Dua cara menyisipkan nilai ke dalam string: metode <code>.format()</code> dan <em>formatted string literal</em> (f-string), beserta mini-language <code>format_spec</code> yang dipakai keduanya untuk mengatur lebar, perataan, dan presisi tampilan.</p>
     <!-- bahan:start -->
     <nav class="bahan" aria-label="Bahan minggu ini">
       <span class="bahan-label">Bahan minggu ini</span>
@@ -163,7 +163,7 @@ baz.bar.foo/foofoo.barbar.bazbaz</code></pre></div>
     </details>
   </div>
   <div class="snippet">
-    <p class="snippet-label">Index yang tidak ada &mdash; tebak dulu, lalu klik untuk lihat hasil</p>
+    <p class="snippet-label">Index yang tidak ada: tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>'{3}'.format('foo', 'bar', 'baz')</code></pre>
     <details class="reveal">
       <summary class="reveal-btn">Lihat hasil</summary>
@@ -399,7 +399,7 @@ print('{:#b}'.format(10))</code></pre>
   </div>
 
   <h3 id="nested-replacement">Nested replacement fields</h3>
-  <p><code>&lt;name&gt;</code> mengindikasikan argumen yang disisipkan, dapat berupa angka (index) untuk positional arguments atau keyword untuk keyword argument. Kalau argumen itu sendiri berupa list, elemennya bisa diakses langsung di dalam replacement field dengan menuliskan index-nya; inilah yang disebut <em>nested replacement</em>:</p>
+  <p><code>&lt;name&gt;</code> mengindikasikan argumen yang disisipkan, dapat berupa angka (index) untuk positional arguments atau keyword untuk keyword argument. Kalau argumen itu sendiri berupa list, elemennya bisa diakses langsung di dalam replacement field dengan menuliskan index-nya. Cara ini disebut <em>nested replacement</em>:</p>
   <div class="snippet">
     <pre><code>x, y, z = 1, 2, 3
 a = ['foo', 'bar', 'baz']
@@ -486,12 +486,12 @@ x=5, y=3, x + y = 8</code></pre></div>
     <div class="compare-col no">
       <span class="tag">Kutip yang sama dengan pembatas f-string</span>
       <pre><code>print(f'{'hello'}')</code></pre>
-      <p class="reveal-note"><code>SyntaxError: f-string: expecting '}'</code> &mdash; Python mengira <code>{</code> sudah ditutup begitu bertemu tanda kutip tunggal, karena f-string-nya sendiri juga dibatasi tanda kutip tunggal. Solusinya (sebelum 3.12): pakai tanda kutip yang berbeda, misalnya <code>f"{'hello'}"</code>.</p>
+      <p class="reveal-note"><code>SyntaxError: f-string: expecting '}'</code>. Python mengira <code>{</code> sudah ditutup begitu bertemu tanda kutip tunggal, karena f-string-nya sendiri juga dibatasi tanda kutip tunggal. Solusinya (sebelum 3.12): pakai tanda kutip yang berbeda, misalnya <code>f"{'hello'}"</code>.</p>
     </div>
   </div>
   <div class="callout">
     <p class="callout-title">Diverifikasi untuk versi Python ini</p>
-    <p>Kedua contoh di atas benar-benar menghasilkan <code>SyntaxError</code> pada Python 3.11 (versi yang dipakai untuk menjalankan dan memvalidasi seluruh kode di situs ini). Sejak <strong>Python 3.12</strong> (PEP 701), kedua batasan ini dihapus: backslash dan tanda kutip yang sama boleh dipakai bebas di dalam ekspresi f-string. Ini dicek langsung dengan menjalankan kode yang sama di interpreter Python 3.12: keduanya berhasil dan tidak lagi menghasilkan error.</p>
+    <p>Kedua contoh di atas menghasilkan <code>SyntaxError</code> pada Python 3.11 (versi yang dipakai untuk menjalankan dan memvalidasi seluruh kode di situs ini). Sejak <strong>Python 3.12</strong> (PEP 701), kedua batasan ini dihapus: backslash dan tanda kutip yang sama boleh dipakai bebas di dalam ekspresi f-string. Ini dicek langsung dengan menjalankan kode yang sama di interpreter Python 3.12: keduanya berhasil dan tidak lagi menghasilkan error.</p>
   </div>
 
   <div class="callout">
@@ -510,7 +510,7 @@ x=5, y=3, x + y = 8</code></pre></div>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v2.6 &middot; 2 Desember 2026</span>
+    <span>Halaman v2.7 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

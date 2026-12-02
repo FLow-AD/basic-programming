@@ -1,8 +1,8 @@
 <!--
   week05.html
-  Version: 2.5
+  Version: 2.6
   Date: 2026-12-02
-  Changes: v2.5 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation; no content changes.
+  Changes: v2.6 removes AI-writing patterns from the prose (filler such as benar-benar/sama sekali/sebenarnya, em dashes, decorative contrasts, Perhatikan bahwa); code and examples unchanged (Flo's request). v2.5 adds the 'Bahan minggu ini' link row, learning objectives with the matching RPS Sub-CPMK, and a Download link in the top navigation (Flo's request, ideas from two course sites she liked); common Indonesian terms switched to English in the prose (e.g. perulangan to looping, berkas to file, uji meja to desk check; code unchanged). v2.4 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v2.3 adds the Proyek Akhir link to the top navigation (no other change). v2.2 adds the Minggu 8 link to the top navigation; no content changes.
   Earlier: v2.1 reduces em-dash usage in prose per Flo's request (18 of 21 em-dashes replaced with commas, periods, colons, semicolons, parentheses, or connector words as natural substitutes); no changes to code, reveal-output text, or HTML structure/classes; re-validated with check_pages.py (0 mismatches) and a tag-balance check (no mismatches).
   v2.0 applies the site's redesign: wraps the existing table
   of contents in a sticky left section rail ("aside class=sidenav")
@@ -272,7 +272,7 @@ else:
     </details>
   </div>
   <div class="snippet">
-    <p class="snippet-label">Kode sama, tanpa klausul else &mdash; kali ini tidak ada yang cocok, tebak dulu lalu klik</p>
+    <p class="snippet-label">Kode sama, tanpa klausul else: kali ini tidak ada yang cocok. Tebak dulu, lalu klik</p>
     <pre><code>name = 'Mike'
 if name == 'Fred':
     print('Hello Fred')
@@ -290,7 +290,7 @@ print('Program selesai.')</code></pre>
     </details>
   </div>
 
-  <p>Pernyataan <code>if</code> dan <code>elif</code> menggunakan evaluasi yang mirip <em>short-circuit evaluation</em> pada operator <code>and</code> dan <code>or</code>: begitu satu <code>&lt;expr&gt;</code> ditemukan bernilai <code>True</code>, blok tersebut dieksekusi dan <code>&lt;expr&gt;</code> berikutnya tidak diuji sama sekali, bahkan tidak dievaluasi.</p>
+  <p>Pernyataan <code>if</code> dan <code>elif</code> menggunakan evaluasi yang mirip <em>short-circuit evaluation</em> pada operator <code>and</code> dan <code>or</code>: begitu satu <code>&lt;expr&gt;</code> ditemukan bernilai <code>True</code>, blok tersebut dieksekusi dan <code>&lt;expr&gt;</code> berikutnya tidak diuji, bahkan tidak dievaluasi.</p>
   <div class="snippet">
     <p class="snippet-label">Tebak dulu apakah ini error, lalu klik untuk lihat hasil</p>
     <pre><code>if 'a' in 'bar':
@@ -374,7 +374,7 @@ grault</code></pre></div>
   <h2 id="ekspresi-bersyarat">Ekspresi bersyarat (ternary operator)</h2>
   <p>Dalam bentuk paling sederhana, syntax untuk ekspresi bersyarat dituliskan sebagai berikut. Syntax ini juga dikenal sebagai <strong>ternary operator</strong>:</p>
   <pre><code>&lt;expr1&gt; if &lt;conditional_expr&gt; else &lt;expr2&gt;</code></pre>
-  <p><code>&lt;conditional_expr&gt;</code> dievaluasi terlebih dahulu. Jika benar, <code>&lt;expr1&gt;</code> dieksekusi dan <code>&lt;expr2&gt;</code> <strong>tidak dievaluasi sama sekali</strong>. Jika salah, <code>&lt;expr2&gt;</code> dieksekusi dan <code>&lt;expr1&gt;</code> tidak dievaluasi.</p>
+  <p><code>&lt;conditional_expr&gt;</code> dievaluasi terlebih dahulu. Jika benar, <code>&lt;expr1&gt;</code> dieksekusi dan <code>&lt;expr2&gt;</code> <strong>tidak dievaluasi</strong>. Jika salah, <code>&lt;expr2&gt;</code> dieksekusi dan <code>&lt;expr1&gt;</code> tidak dievaluasi.</p>
   <div class="snippet">
     <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>raining = False
@@ -397,7 +397,7 @@ no</code></pre></div>
     </details>
   </div>
 
-  <p>Salah satu kegunaan ekspresi bersyarat yang paling umum adalah untuk penugasan variabel &mdash; sebagai contoh, mencari nilai maksimum dari dua angka. Kedua cara berikut setara:</p>
+  <p>Salah satu kegunaan ekspresi bersyarat yang paling umum adalah untuk penugasan variabel, misalnya mencari nilai maksimum dari dua angka. Kedua cara berikut setara:</p>
   <div class="snippet">
     <p class="snippet-label">Tebak dulu, lalu klik untuk lihat hasil</p>
     <pre><code>a = 3
@@ -452,7 +452,7 @@ print(1/0 if False else 'bar')</code></pre>
       <summary class="reveal-btn">Lihat hasil</summary>
       <div class="reveal-output"><pre><code>foo
 bar</code></pre></div>
-      <p class="reveal-note">Tidak ada <code>ZeroDivisionError</code> sama sekali: pada baris pertama <code>1/0</code> berada di cabang <code>else</code> yang tidak diambil, dan pada baris kedua <code>1/0</code> berada di cabang <code>if</code> yang juga tidak diambil.</p>
+      <p class="reveal-note">Tidak ada <code>ZeroDivisionError</code>: pada baris pertama <code>1/0</code> berada di cabang <code>else</code> yang tidak diambil, dan pada baris kedua <code>1/0</code> berada di cabang <code>if</code> yang juga tidak diambil.</p>
     </details>
   </div>
 
@@ -474,17 +474,17 @@ print(s)</code></pre>
   </div>
 
   <h2 id="pass">Pernyataan pass</h2>
-  <p>Ada kalanya ketika suatu syarat dipenuhi, kita menginginkan Python untuk tidak melakukan apa-apa, atau dengan kata lain, blok tersebut memang harus kosong. Karena Python mendefinisikan blok lewat indentasi (bukan tanda kurung kurawal), sebuah <code>if</code> tanpa isi sama sekali bukan syntax yang valid. Untuk kasus ini, gunakan pernyataan <code>pass</code>: sebuah <em>no-op</em> (tidak melakukan apa-apa) yang hanya berfungsi sebagai placeholder sintaksis agar blok tetap valid secara syntax.</p>
+  <p>Ada kalanya ketika suatu syarat dipenuhi, kita ingin Python tidak melakukan apa-apa: bloknya harus kosong. Karena Python mendefinisikan blok lewat indentasi (bukan tanda kurung kurawal), sebuah <code>if</code> tanpa isi bukan syntax yang valid. Untuk kasus ini, gunakan pernyataan <code>pass</code>: sebuah <em>no-op</em> (tidak melakukan apa-apa) yang hanya berfungsi sebagai placeholder sintaksis agar blok tetap valid secara syntax.</p>
   <div class="compare-grid">
     <div class="compare-col no">
-      <span class="tag">Salah &mdash; blok if kosong</span>
+      <span class="tag">Salah: blok if kosong</span>
       <pre><code>if True:
 
 print('foo')</code></pre>
       <p class="reveal-note"><code>IndentationError: expected an indented block after 'if' statement on line 1</code>. Setelah baris kosong, <code>print('foo')</code> berada pada level indent yang sama dengan <code>if</code>, jadi Python tidak menemukan satu pun pernyataan berindentasi untuk mengisi blok <code>if</code>.</p>
     </div>
     <div class="compare-col yes">
-      <span class="tag">Benar &mdash; diisi pass</span>
+      <span class="tag">Benar: diisi pass</span>
       <pre><code>if True:
     pass
 
@@ -510,7 +510,7 @@ print('foo')</code></pre>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v2.5 &middot; 2 Desember 2026</span>
+    <span>Halaman v2.6 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 
