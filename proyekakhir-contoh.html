@@ -1,8 +1,8 @@
 <!--
   proyekakhir-contoh.html
-  Version: 1.4
-  Date: 2026-12-01
-  Changes: v1.4 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v1.3 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v1.2 version bump only (kept in step with proyekakhir.html). v1.1 renames "syarat minimal" to "syarat minimum". v1.0 first version. Corrected worked example for the final project: algorithm, flowchart (square area is s*s, validation is u > 0), code, Streamlit app (tested with Streamlit AppTest), test table and change log from really running the code, and a table of minimum requirements the example does not yet meet. Replaces the 2025 sample, which had r*r*r for the square area, `return print()`, and `r != 0`.
+  Version: 1.6
+  Date: 2026-12-02
+  Changes: v1.6 adds a Download link in the top navigation (new download.html); common Indonesian terms switched to English in the prose (code unchanged). v1.5 replaces the term keluaran with output (Flo's request); no other change. v1.4 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v1.3 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v1.2 version bump only (kept in step with proyekakhir.html). v1.1 renames "syarat minimal" to "syarat minimum". v1.0 first version. Corrected worked example for the final project: algorithm, flowchart (square area is s*s, validation is u > 0), code, Streamlit app (tested with Streamlit AppTest), test table and change log from really running the code, and a table of minimum requirements the example does not yet meet. Replaces the 2025 sample, which had r*r*r for the square area, `return print()`, and `r != 0`.
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -10,7 +10,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contoh Lengkap Proyek Akhir &middot; Pemrograman Komputer</title>
-<meta name="description" content="Contoh proyek kecil (luas dan keliling bidang dua dimensi) dari Tahap 1 sampai 7, dengan kode, flowchart, tabel pengujian, dan tampilan Streamlit yang sudah dijalankan.">
+<meta name="description" content="Contoh proyek kecil (luas dan keliling bidang dua dimensi) dari Tahap 1 sampai 7, dengan kode, flowchart, tabel testing, dan tampilan Streamlit yang sudah dijalankan.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -36,6 +36,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html" aria-current="page">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -45,7 +46,7 @@
   <div class="page-head">
     <p class="eyebrow">Proyek Akhir &middot; Contoh</p>
     <h1>Contoh lengkap: luas dan keliling</h1>
-    <p class="subtitle">Satu proyek kecil dikerjakan melalui tujuh tahap. Semua kode sudah dijalankan; tombol &ldquo;Lihat hasil&rdquo; menampilkan keluaran sebenarnya.</p>
+    <p class="subtitle">Satu proyek kecil dikerjakan melalui tujuh tahap. Semua kode sudah dijalankan; tombol &ldquo;Lihat hasil&rdquo; menampilkan output sebenarnya.</p>
   </div>
 
   <div class="cols">
@@ -68,7 +69,7 @@
   <div class="content">
 
   <h2 id="ringkasan">Tentang contoh ini</h2>
-  <p>Contoh ini mengikuti satu proyek kecil dari Tahap 1 sampai 7: <strong>program menghitung luas dan keliling bidang dua dimensi</strong> sebagai alat bantu belajar siswa SD. Seluruh kode di halaman ini sudah dijalankan; tombol &ldquo;Lihat hasil&rdquo; menampilkan keluaran yang sebenarnya. Berkas lengkapnya dapat di-download: <a href="proyek/contoh/bidang.py">bidang.py</a>, <a href="proyek/contoh/main_terminal.py">main_terminal.py</a>, <a href="proyek/contoh/app.py">app.py</a>, dan <a href="proyek/contoh/test_bidang.py">test_bidang.py</a>.</p>
+  <p>Contoh ini mengikuti satu proyek kecil dari Tahap 1 sampai 7: <strong>program menghitung luas dan keliling bidang dua dimensi</strong> sebagai alat bantu belajar siswa SD. Seluruh kode di halaman ini sudah dijalankan; tombol &ldquo;Lihat hasil&rdquo; menampilkan output yang sebenarnya. File lengkapnya dapat di-download: <a href="proyek/contoh/bidang.py">bidang.py</a>, <a href="proyek/contoh/main_terminal.py">main_terminal.py</a>, <a href="proyek/contoh/app.py">app.py</a>, dan <a href="proyek/contoh/test_bidang.py">test_bidang.py</a>.</p>
   <div class="callout">
     <p class="callout-title">Contoh ini sengaja kecil</p>
     <p>Proyek Anda harus memenuhi <a href="proyekakhir.html#syarat">syarat minimum</a> dan lebih kaya dari ini. Di bagian akhir ada daftar syarat yang belum dipenuhi contoh ini.</p>
@@ -83,7 +84,7 @@
       <tr><td>Latar belakang</td><td>Siswa SD sering salah memakai rumus luas dan keliling, misalnya tertukar antara r &times; r dan 2 &times; r. Alat bantu yang langsung memberi hasil dan menunjukkan rumusnya dapat membantu mereka memeriksa pekerjaan sendiri.</td></tr>
       <tr><td>Tujuan</td><td>(1) Menghitung luas dan keliling lingkaran dari jari-jari. (2) Menghitung luas dan keliling persegi dari panjang sisi. (3) Menolak ukuran yang bukan angka positif dengan pesan yang jelas.</td></tr>
       <tr><td>Batasan dan asumsi</td><td>Hanya dua bentuk (lingkaran dan persegi). Satu ukuran per perhitungan. Nilai &pi; memakai <code>math.pi</code>.</td></tr>
-      <tr><td>Data/input dan output</td><td>Input: bentuk (str) dan ukuran (float). Output: luas dan keliling (float, dua desimal) atau pesan kesalahan.</td></tr>
+      <tr><td>Data/input dan output</td><td>Input: bentuk (str) dan ukuran (float). Output: luas dan keliling (float, dua desimal) atau pesan error.</td></tr>
     </tbody>
   </table>
   </div>
@@ -117,7 +118,7 @@ Output: luas, keliling</code></pre>
   </figure>
   <div class="table-wrap">
   <table>
-    <thead><tr><th>Langkah</th><th>Simbol</th><th>Tipe data</th><th>Fungsi (argumen)</th></tr></thead>
+    <thead><tr><th>Langkah</th><th>Simbol</th><th>Data type</th><th>Fungsi (argumen)</th></tr></thead>
     <tbody>
       <tr><td>Input bentuk dan ukuran</td><td>Jajargenjang</td><td>str, float</td><td><code>input()</code>, <code>float()</code></td></tr>
       <tr><td>Ukuran &gt; 0?</td><td>Belah ketupat</td><td>bool</td><td><code>valid_positif(ukuran)</code></td></tr>
@@ -131,7 +132,7 @@ Output: luas, keliling</code></pre>
   <div class="fixed-note"><strong>Dibanding contoh versi 2025:</strong> luas persegi memakai s &times; s (bukan r &times; r &times; r), dan syarat validasi memakai <code>u &gt; 0</code> (bukan <code>u != 0</code>). Alasannya terlihat di <a href="#tahap6">Tahap 6</a>.</div>
 
   <h2 id="tahap3">Tahap 3: Syntax writing</h2>
-  <p>Fungsi disimpan di <code>bidang.py</code>. Program utama (versi terminal) ada di <code>main_terminal.py</code>. Pembagian tugas ditulis di komentar atas berkas: misalnya Andi menulis fungsi, Budi menulis program utama.</p>
+  <p>Fungsi disimpan di <code>bidang.py</code>. Program utama (versi terminal) ada di <code>main_terminal.py</code>. Pembagian tugas ditulis di komentar atas file: misalnya Andi menulis fungsi, Budi menulis program utama.</p>
   <div class="snippet">
     <p class="snippet-label">bidang.py</p>
     <pre><code># bidang.py
@@ -306,7 +307,7 @@ Keliling = 20.00 cm</code></pre></div>
   </div>
 
   <h2 id="tahap5">Tahap 5: Kode untuk UI</h2>
-  <p>Antarmuka ditulis dengan Streamlit di <code>app.py</code>. Perhatikan bahwa logika perhitungan <strong>tidak disalin</strong>: UI memanggil <code>hitung()</code> dari <code>bidang.py</code>.</p>
+  <p>Interface ditulis dengan Streamlit di <code>app.py</code>. Perhatikan bahwa logika perhitungan <strong>tidak disalin</strong>: UI memanggil <code>hitung()</code> dari <code>bidang.py</code>.</p>
   <div class="snippet">
     <p class="snippet-label">app.py</p>
     <pre><code># app.py
@@ -364,7 +365,7 @@ r = -3 -&gt; (28.274333882308138, -18.84955592153876)</code></pre></div>
       <p class="reveal-note"><code>r = -3</code> lolos validasi dan menghasilkan keliling <em>negatif</em>. Pada <code>r = 0</code> fungsi hanya mencetak pesan dan mengembalikan <code>None</code>, sehingga program yang memakai <code>luas, keliling = hitung_lingkaran(r)</code> akan error.</p>
     </details>
   </div>
-  <p>Tabel pengujian dari versi akhir (<code>test_bidang.py</code> dijalankan sungguhan):</p>
+  <p>Tabel testing dari versi akhir (<code>test_bidang.py</code> dijalankan sungguhan):</p>
   <div class="snippet">
     <p class="snippet-label">test_bidang.py</p>
     <pre><code># test_bidang.py : uji otomatis (Tahap 6)
@@ -459,9 +460,9 @@ Silakan masukkan bentuk dan ukuran yang valid</code></pre></div>
   <p>Kerangka presentasi ±10 menit demo dan ±5 menit tanya jawab:</p>
   <ol>
     <li><strong>Masalah dan solusi</strong> (1 menit): siswa SD kesulitan memeriksa hitungan luas dan keliling.</li>
-    <li><strong>Demo langsung</strong> (5 menit): lingkaran r = 7, persegi s = 5, lalu ukuran 0 dan negatif untuk menunjukkan pesan kesalahan.</li>
+    <li><strong>Demo langsung</strong> (5 menit): lingkaran r = 7, persegi s = 5, lalu ukuran 0 dan negatif untuk menunjukkan pesan error.</li>
     <li><strong>Fitur utama dan UI</strong> (2 menit): dropdown bentuk, label yang berubah, pilihan satuan.</li>
-    <li><strong>Tantangan</strong> (2 menit): bug <code>r != 0</code> yang ditemukan lewat pengujian dan cara memperbaikinya.</li>
+    <li><strong>Tantangan</strong> (2 menit): bug <code>r != 0</code> yang ditemukan lewat testing dan cara memperbaikinya.</li>
   </ol>
   <p>Contoh pertanyaan yang bisa diberikan kepada anggota mana pun: &ldquo;Mengapa <code>hitung_lingkaran</code> memakai <code>return</code> dan bukan <code>print</code>?&rdquo; atau &ldquo;Apa yang terjadi jika <code>valid_positif</code> dihapus?&rdquo;</p>
 
@@ -471,14 +472,14 @@ Silakan masukkan bentuk dan ukuran yang valid</code></pre></div>
     <thead><tr><th>Syarat minimum</th><th>Contoh ini</th><th>Keterangan</th></tr></thead>
     <tbody>
       <tr><td>Tiga fungsi buatan sendiri dengan parameter dan return</td><td>Ya</td><td>Empat fungsi: <code>hitung_lingkaran</code>, <code>hitung_persegi</code>, <code>valid_positif</code>, <code>hitung</code></td></tr>
-      <tr><td>Percabangan dan perulangan</td><td>Sebagian</td><td>Ada <code>if</code>/<code>elif</code>; <strong>belum ada perulangan</strong></td></tr>
-      <tr><td>Minimal satu struktur data</td><td>Ya</td><td>List <code>SATUAN</code> di <code>app.py</code></td></tr>
+      <tr><td>Conditional statement dan looping</td><td>Sebagian</td><td>Ada <code>if</code>/<code>elif</code>; <strong>belum ada looping</strong></td></tr>
+      <tr><td>Minimal satu data structure</td><td>Ya</td><td>List <code>SATUAN</code> di <code>app.py</code></td></tr>
       <tr><td>Validasi input</td><td>Ya</td><td><code>valid_positif()</code> dan <code>try</code>/<code>except</code></td></tr>
-      <tr><td>Antarmuka sederhana</td><td>Ya</td><td>Streamlit</td></tr>
+      <tr><td>Interface sederhana</td><td>Ya</td><td>Streamlit</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Contoh ini hanya memenuhi sebagian syarat. Proyek Anda perlu melengkapinya, misalnya dengan perulangan untuk menghitung banyak bentuk sekaligus dari sebuah daftar, atau menu yang kembali ke awal setelah satu perhitungan.</p>
+  <p>Contoh ini hanya memenuhi sebagian syarat. Proyek Anda perlu melengkapinya, misalnya dengan looping untuk menghitung banyak bentuk sekaligus dari sebuah daftar, atau menu yang kembali ke awal setelah satu perhitungan.</p>
 
   <div class="prevnext">
     <a href="proyekakhir.html"><span class="dir">Sebelumnya</span>&larr; Proyek Akhir: panduan</a>
@@ -491,7 +492,7 @@ Silakan masukkan bentuk dan ukuran yang valid</code></pre></div>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v1.4 &middot; 1 Desember 2026</span>
+    <span>Halaman v1.6 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 

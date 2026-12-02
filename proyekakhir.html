@@ -1,8 +1,8 @@
 <!--
   proyekakhir.html
-  Version: 1.4
-  Date: 2026-12-01
-  Changes: v1.4 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v1.3 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v1.2 points the download link to the panduan with the updated title (Ph.D.). v1.1 renames "syarat minimal" to "syarat minimum" and points to the revised panduan PDF (no version line, Fira Sans). v1.0 first version. Final project briefing based on the revised 2025 briefing and the kickoff deck (v1.0): overview, groups, calendar, minimum requirements, seven stage sections with checklists and common mistakes, Gen-AI policy, assessment, downloads and FAQ. Group-formation deadline, topic registry, minimum requirements, pitch/demo timings and the Streamlit hosting option are proposals pending the lecturer's confirmation.
+  Version: 1.6
+  Date: 2026-12-02
+  Changes: v1.6 shifts the project calendar one week because the 24-25 November class did not take place: Tahap 1 pitch done 1-2 Desember, Tahap 2 due 8-9 Des, Tahap 3 due 15-16 Des, Tahap 4 and 5 due together at the Minggu 13 session, Tahap 6 and 7 unchanged; group callout updated; optional libraries now Pandas or Matplotlib (Minggu 11-13, NumPy is no longer taught); links the Panduan v1.3. v1.5 adds a Download link in the top navigation (new download.html); common Indonesian terms switched to English in the prose (code unchanged). v1.4 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v1.3 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v1.2 points the download link to the panduan with the updated title (Ph.D.). v1.1 renames "syarat minimal" to "syarat minimum" and points to the revised panduan PDF (no version line, Fira Sans). v1.0 first version. Final project briefing based on the revised 2025 briefing and the kickoff deck (v1.0): overview, groups, calendar, minimum requirements, seven stage sections with checklists and common mistakes, Gen-AI policy, assessment, downloads and FAQ. Group-formation deadline, topic registry, minimum requirements, pitch/demo timings and the Streamlit hosting option are proposals pending the lecturer's confirmation.
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -10,7 +10,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proyek Akhir &middot; Pemrograman Komputer</title>
-<meta name="description" content="Panduan final project Pemrograman Komputer: kelompok, kalender tujuh tahap, syarat minimum program, isi dan daftar periksa tiap tahap, aturan penggunaan Gen-AI, dan download.">
+<meta name="description" content="Panduan final project Pemrograman Komputer: kelompok, kalender tujuh tahap, syarat minimum program, isi dan checklist tiap tahap, aturan penggunaan Gen-AI, dan download.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -36,6 +36,7 @@
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a href="proyekakhir.html" aria-current="page">Proyek Akhir</a>
+      <a href="download.html">Download</a>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
   </div>
@@ -86,14 +87,14 @@
       <tr><td>1</td><td>Proposal</td><td>Proposal dan pitch singkat</td><td>Dosen</td></tr>
       <tr><td>2</td><td>Algoritma</td><td>Algoritma dan flowchart (dengan anotasi)</td><td>Asisten</td></tr>
       <tr><td>3</td><td>Syntax</td><td>Kode Python berkomentar dan laporan kesesuaian</td><td>Asisten</td></tr>
-      <tr><td>4</td><td>Desain UI</td><td>Rancangan (prototype) antarmuka</td><td>Asisten</td></tr>
+      <tr><td>4</td><td>Desain UI</td><td>Rancangan (prototype) interface</td><td>Asisten</td></tr>
       <tr><td>5</td><td>Kode UI</td><td>Kode program dengan UI dan screenshot</td><td>Asisten</td></tr>
-      <tr><td>6</td><td>Testing</td><td>Tabel pengujian, daftar perubahan, kode final</td><td>Asisten</td></tr>
+      <tr><td>6</td><td>Testing</td><td>Tabel testing, daftar perubahan, kode final</td><td>Asisten</td></tr>
       <tr><td>7</td><td>Presentasi</td><td>Demo dan presentasi, lalu laporan akhir</td><td>Dosen</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Setelah proyek ini Anda mampu merancang dan mengimplementasikan program Python untuk masalah nyata, membuat antarmuka sederhana yang mudah dipakai, menerapkan testing dan debugging yang sistematis, berkolaborasi dalam tim, dan menyampaikan hasil lewat laporan tertulis dan demonstrasi langsung.</p>
+  <p>Setelah proyek ini Anda mampu merancang dan mengimplementasikan program Python untuk masalah nyata, membuat interface sederhana yang mudah dipakai, menerapkan testing dan debugging yang sistematis, berkolaborasi dalam tim, dan menyampaikan hasil lewat laporan tertulis dan demonstrasi langsung.</p>
 
   <h2 id="kelompok">Kelompok dan asisten</h2>
   <ul>
@@ -103,22 +104,22 @@
     <li>Ada kendala dalam kelompok atau anggota yang mundur? Sampaikan segera kepada asisten atau dosen pengampu.</li>
   </ul>
   <div class="callout">
-    <p class="callout-title">Tenggat membentuk kelompok</p>
-    <p>Sebelum sesi Minggu 9 (24&ndash;25 November 2026). Daftarkan juga topik Anda kepada asisten supaya tidak kembar dengan kelompok lain.</p>
+    <p class="callout-title">Kelompok</p>
+    <p>Kelompok dan topik sudah ditetapkan saat pitch Tahap 1 (1&ndash;2 Desember 2026).</p>
   </div>
 
   <h2 id="kalender">Kalender proyek</h2>
-  <p>Setiap tahap dikerjakan dalam satu minggu dan dikumpulkan sebelum sesi minggu berikutnya.</p>
+  <p>Kelas 24&ndash;25 November tidak berlangsung, jadi kalender digeser satu minggu. Tahap 4 dan 5 dikumpulkan bersama; tenggat Tahap 6 dan presentasi tidak berubah.</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Tahap</th><th>Dikerjakan</th><th>Dikumpulkan sebelum sesi</th><th>Catatan</th></tr></thead>
     <tbody>
-      <tr><td>1 Proposal</td><td>Minggu 8 (17&ndash;18 Nov)</td><td>Minggu 9 (24&ndash;25 Nov)</td><td>Pitch dan persetujuan dosen di sesi ini</td></tr>
-      <tr><td>2 Algoritma</td><td>Minggu 9</td><td>Minggu 10 (1&ndash;2 Des)</td><td>Perlu approval asisten</td></tr>
-      <tr><td>3 Syntax</td><td>Minggu 10</td><td>Minggu 11 (8&ndash;9 Des)</td><td>Colab atau komputer pribadi</td></tr>
-      <tr><td>4 Desain UI</td><td>Minggu 11</td><td>Minggu 12 (15&ndash;16 Des)</td><td>Sketsa, Figma, atau PowerPoint</td></tr>
-      <tr><td>5 Kode UI</td><td>Minggu 12</td><td>Minggu 13 (22 Des atau 6 Jan)</td><td>Di komputer pribadi</td></tr>
-      <tr><td>6 Testing</td><td>Minggu 13</td><td>Minggu 14 (12&ndash;13 Jan)</td><td>Tabel pengujian dan kode final</td></tr>
+      <tr><td>1 Proposal</td><td>Minggu 8 (17&ndash;18 Nov)</td><td>Pitch 1&ndash;2 Des (Minggu 9&ndash;10)</td><td>Selesai: pitch dan persetujuan dosen</td></tr>
+      <tr><td>2 Algoritma</td><td>Minggu 9&ndash;10</td><td>Minggu 11 (8&ndash;9 Des)</td><td>Perlu approval asisten sebelum Tahap 3</td></tr>
+      <tr><td>3 Syntax</td><td>Minggu 11</td><td>Minggu 12 (15&ndash;16 Des)</td><td>Colab atau komputer pribadi</td></tr>
+      <tr><td>4 Desain UI</td><td>Minggu 12</td><td>Minggu 13 (22 Des atau 6 Jan)</td><td>Bersama Tahap 5; kirim rancangan ke asisten lebih awal untuk umpan balik</td></tr>
+      <tr><td>5 Kode UI</td><td>Minggu 12&ndash;13</td><td>Minggu 13 (22 Des atau 6 Jan)</td><td>Bersama Tahap 4; di komputer pribadi</td></tr>
+      <tr><td>6 Testing</td><td>Minggu 13</td><td>Minggu 14 (12&ndash;13 Jan)</td><td>Tabel testing dan kode final</td></tr>
       <tr><td>7 Presentasi</td><td>Minggu 14</td><td>Sesi presentasi (12&ndash;13 Jan)</td><td>Laporan akhir setelah presentasi (tenggat menyusul)</td></tr>
     </tbody>
   </table>
@@ -129,14 +130,14 @@
   <p>Agar proyek tidak berhenti di tingkat latihan, program setiap kelompok harus memuat, minimal:</p>
   <ul>
     <li><strong>Tiga fungsi</strong> buatan sendiri dengan parameter dan <code>return</code>.</li>
-    <li><strong>Percabangan</strong> (<code>if</code>/<code>elif</code>/<code>else</code>) dan <strong>perulangan</strong>.</li>
-    <li>Minimal satu <strong>struktur data</strong> (list atau dictionary).</li>
+    <li><strong>Conditional statement</strong> (<code>if</code>/<code>elif</code>/<code>else</code>) dan <strong>looping</strong>.</li>
+    <li>Minimal satu <strong>data structure</strong> (list atau dictionary).</li>
     <li><strong>Validasi input</strong>: input yang salah ditolak dengan pesan yang jelas.</li>
-    <li><strong>Antarmuka (UI)</strong> sederhana yang menampilkan semua input dan output.</li>
+    <li><strong>Interface (UI)</strong> sederhana yang menampilkan semua input dan output.</li>
   </ul>
   <div class="callout">
     <p class="callout-title">Nilai tambah dan kelompok 3 orang</p>
-    <p>Opsional: membaca atau menulis file CSV, atau memakai NumPy, Pandas, atau Matplotlib (dipelajari di Minggu 9&ndash;13). Kelompok yang beranggota 3 orang menambahkan satu fitur ekstensi dari daftar di atas, supaya beban kerja seimbang dengan kelompok 2 orang.</p>
+    <p>Opsional: membaca atau menulis file CSV, atau memakai Pandas atau Matplotlib (dipelajari di Minggu 11&ndash;13). Kelompok yang beranggota 3 orang menambahkan satu fitur ekstensi dari daftar di atas, supaya beban kerja seimbang dengan kelompok 2 orang.</p>
   </div>
   <p>Pilih masalah nyata di bidang Teknik Industri. Empat tema beserta contohnya:</p>
   <div class="table-wrap">
@@ -160,7 +161,7 @@
   </ul>
 
   <h2 id="tahap1">Tahap 1: Proposal</h2>
-  <p class="meta-line">Dikerjakan Minggu 8, pitch di sesi Minggu 9 &middot; Disetujui oleh: Dosen</p>
+  <p class="meta-line">Dikerjakan Minggu 8, pitch 1&ndash;2 Desember (sesi Minggu 9&ndash;10) &middot; Disetujui oleh: Dosen</p>
   <p><strong>Tujuan.</strong> Mendefinisikan proyek yang jelas, layak, dan cakupannya baik. Proposal ini menjadi acuan semua tahap berikutnya.</p>
   <p><strong>Isi dokumen</strong></p>
   <ul>
@@ -170,9 +171,9 @@
     <li><strong>Batasan dan asumsi</strong>: batas proyek, ditentukan secara kritis.</li>
     <li><strong>Data/input</strong> (primer atau sekunder) dan <strong>output</strong> yang diterima pengguna.</li>
   </ul>
-  <p><strong>Dikumpulkan di MORNING.</strong> Dokumen proposal, lalu pitch ±5 menit dan tanya jawab ±3 menit di sesi Minggu 9. Proposal harus disetujui dosen sebelum lanjut ke Tahap 2.</p>
+  <p><strong>Dikumpulkan di MORNING.</strong> Dokumen proposal, lalu pitch ±5 menit dan tanya jawab ±3 menit di sesi 1&ndash;2 Desember. Proposal harus disetujui dosen sebelum lanjut ke Tahap 2.</p>
   <details class="ref-block">
-    <summary>Daftar periksa sebelum mengumpulkan</summary>
+    <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
       <ul>
         <li>Judul menyebut objek dan konteks (siapa/di mana), bukan hanya jenis program.</li>
@@ -207,21 +208,21 @@
   </div>
 
   <h2 id="tahap2">Tahap 2: Algoritma</h2>
-  <p class="meta-line">Dikerjakan Minggu 9 &middot; Disetujui oleh: Asisten</p>
+  <p class="meta-line">Dikerjakan Minggu 9&ndash;10 &middot; Dikumpulkan sebelum 8&ndash;9 Desember &middot; Disetujui oleh: Asisten</p>
   <p><strong>Tujuan.</strong> Membuat <em>blueprint</em> logika program sebelum menulis kode.</p>
   <p><strong>Isi dokumen</strong></p>
   <ul>
     <li><strong>Algoritma</strong> bernomor untuk setiap bagian program (misalnya Algoritma 1 untuk alur utama, Algoritma 2 dan seterusnya untuk perhitungan), lengkap dengan input dan output.</li>
     <li><strong>Flowchart standar</strong>: terminator (mulai/selesai), jajargenjang (input/output), persegi (proses), belah ketupat (keputusan).</li>
-    <li><strong>Anotasi</strong> pada setiap langkah: simbol yang dipakai, tipe data, dan fungsi beserta argumennya.</li>
+    <li><strong>Anotasi</strong> pada setiap langkah: simbol yang dipakai, data type, dan fungsi beserta argumennya.</li>
   </ul>
   <p><strong>Dikumpulkan di MORNING.</strong> Flowchart dan tabel anotasi. Keduanya harus disetujui asisten sebelum Anda mulai menulis kode.</p>
   <details class="ref-block">
-    <summary>Daftar periksa sebelum mengumpulkan</summary>
+    <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
       <ul>
         <li>Setiap keputusan punya dua cabang yang jelas (Ya dan Tidak).</li>
-        <li>Setiap simbol input/output menyebut tipe datanya.</li>
+        <li>Setiap simbol input/output menyebut data type-nya.</li>
         <li>Setiap proses atau keputusan menyebut fungsi dan argumen yang akan dipakai.</li>
         <li>Kasus input tidak valid sudah punya jalur sendiri di flowchart.</li>
       </ul>
@@ -240,7 +241,7 @@
   <p>Contoh tabel anotasi untuk potongan flowchart sederhana:</p>
   <div class="table-wrap">
   <table>
-    <thead><tr><th>Langkah</th><th>Simbol</th><th>Tipe data</th><th>Fungsi (argumen)</th></tr></thead>
+    <thead><tr><th>Langkah</th><th>Simbol</th><th>Data type</th><th>Fungsi (argumen)</th></tr></thead>
     <tbody>
       <tr><td>Input bentuk bidang</td><td>Jajargenjang</td><td>str</td><td><code>input('Pilih bentuk: ')</code></td></tr>
       <tr><td>Bentuk = lingkaran?</td><td>Belah ketupat</td><td>bool</td><td>operator <code>==</code>, dengan bentuk dan <code>'lingkaran'</code></td></tr>
@@ -251,7 +252,7 @@
   </div>
 
   <h2 id="tahap3">Tahap 3: Syntax writing</h2>
-  <p class="meta-line">Dikerjakan Minggu 10 &middot; Disetujui oleh: Asisten</p>
+  <p class="meta-line">Dikerjakan Minggu 11 &middot; Dikumpulkan sebelum 15&ndash;16 Desember &middot; Disetujui oleh: Asisten</p>
   <p><strong>Tujuan.</strong> Menerjemahkan algoritma menjadi kode Python yang terdokumentasi dan berfungsi. Boleh memakai Google Colab atau komputer pribadi.</p>
   <p><strong>Isi dokumen</strong></p>
   <ul>
@@ -261,7 +262,7 @@
   </ul>
   <p><strong>Dikumpulkan di MORNING.</strong> Laporan berisi tiga hal di atas, beserta surat pernyataan penggunaan Gen-AI di halaman terakhir.</p>
   <details class="ref-block">
-    <summary>Daftar periksa sebelum mengumpulkan</summary>
+    <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
       <ul>
         <li>Kode dijalankan dari awal sampai akhir tanpa error sebelum dikumpulkan.</li>
@@ -283,8 +284,8 @@
   </details>
 
   <h2 id="tahap4">Tahap 4: Rancangan UI</h2>
-  <p class="meta-line">Dikerjakan Minggu 11 &middot; Disetujui oleh: Asisten</p>
-  <p><strong>Tujuan.</strong> Merencanakan antarmuka yang mudah dipakai <em>sebelum</em> ditulis menjadi kode. Cukup berupa <em>prototype</em> (gambar tangan, Figma, atau PowerPoint), bukan program.</p>
+  <p class="meta-line">Dikerjakan Minggu 12 &middot; Dikumpulkan bersama Tahap 5 sebelum sesi Minggu 13 &middot; Disetujui oleh: Asisten</p>
+  <p><strong>Tujuan.</strong> Merencanakan interface yang mudah dipakai <em>sebelum</em> ditulis menjadi kode. Cukup berupa <em>prototype</em> (gambar tangan, Figma, atau PowerPoint), bukan program.</p>
   <p><strong>Isi dokumen</strong></p>
   <ul>
     <li>Gambar tiap layar/halaman dengan semua menu, input, tombol, dan area hasil.</li>
@@ -293,7 +294,7 @@
   </ul>
   <p><strong>Dikumpulkan di MORNING.</strong> Gambar rancangan beserta penjelasannya.</p>
   <details class="ref-block">
-    <summary>Daftar periksa sebelum mengumpulkan</summary>
+    <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
       <ul>
         <li>Tidak ada input atau output Tahap 1&ndash;2 yang terlewat.</li>
@@ -324,7 +325,7 @@
   </div>
 
   <h2 id="tahap5">Tahap 5: Kode untuk UI</h2>
-  <p class="meta-line">Dikerjakan Minggu 12 &middot; Disetujui oleh: Asisten</p>
+  <p class="meta-line">Dikerjakan Minggu 12&ndash;13 &middot; Dikumpulkan sebelum sesi Minggu 13 (22 Desember atau 6 Januari) &middot; Disetujui oleh: Asisten</p>
   <p><strong>Tujuan.</strong> Menghubungkan rancangan UI dengan kode Tahap 3 menjadi aplikasi yang berfungsi penuh. Disarankan memasang Python dan library di komputer pribadi, bukan Google Colab.</p>
   <p><strong>Isi dokumen</strong></p>
   <ul>
@@ -334,7 +335,7 @@
   </ul>
   <p><strong>Dikumpulkan di MORNING.</strong> Kode, screenshot, dan pernyataan kontribusi.</p>
   <details class="ref-block">
-    <summary>Daftar periksa sebelum mengumpulkan</summary>
+    <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
       <ul>
         <li>Fungsi dari Tahap 3 dipanggil dari UI (di-<code>import</code>), tidak disalin ulang.</li>
@@ -352,7 +353,7 @@
       </ul>
     </div>
   </details>
-  <p>Cuplikan paling dasar sebuah antarmuka Streamlit:</p>
+  <p>Cuplikan paling dasar sebuah interface Streamlit:</p>
   <div class="snippet">
     <pre><code>import streamlit as st
 
@@ -362,17 +363,17 @@ st.write('Anda memilih:', bentuk)</code></pre>
   <p>Simpan sebagai <code>app.py</code>, lalu jalankan <code>streamlit run app.py</code> di terminal. Contoh lengkap yang memanggil fungsi Tahap 3 ada di <a href="proyekakhir-contoh.html#tahap5">halaman contoh</a>.</p>
 
   <h2 id="tahap6">Tahap 6: Testing</h2>
-  <p class="meta-line">Dikerjakan Minggu 13 &middot; Disetujui oleh: Asisten</p>
+  <p class="meta-line">Dikerjakan Minggu 13 &middot; Dikumpulkan sebelum 12&ndash;13 Januari &middot; Disetujui oleh: Asisten</p>
   <p><strong>Tujuan.</strong> Menemukan dan memperbaiki error secara sistematis, dan menangani input yang tidak diharapkan. Minta teman atau kelompok lain mencoba program Anda, lalu catat temuannya.</p>
   <p><strong>Isi dokumen</strong></p>
   <ul>
-    <li><strong>Tabel pengujian</strong>: nomor, input, hasil yang diharapkan, hasil sebenarnya, status.</li>
+    <li><strong>Tabel testing</strong>: nomor, input, hasil yang diharapkan, hasil sebenarnya, status.</li>
     <li><strong>Tabel perubahan</strong>: apa yang diubah dan alasannya.</li>
     <li><strong>Kode final</strong> setelah perbaikan.</li>
   </ul>
-  <p><strong>Dikumpulkan di MORNING.</strong> Tabel pengujian, tabel perubahan beserta alasannya, dan kode final.</p>
+  <p><strong>Dikumpulkan di MORNING.</strong> Tabel testing, tabel perubahan beserta alasannya, dan kode final.</p>
   <details class="ref-block">
-    <summary>Daftar periksa sebelum mengumpulkan</summary>
+    <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
       <ul>
         <li>Ada kasus normal, kasus batas (misalnya 0), dan kasus tidak valid (negatif, teks, kosong).</li>
@@ -411,7 +412,7 @@ st.write('Anda memilih:', bentuk)</code></pre>
   </div>
 
   <h2 id="tahap7">Tahap 7: Presentasi</h2>
-  <p class="meta-line">Dikerjakan Minggu 14 &middot; Disetujui oleh: Dosen</p>
+  <p class="meta-line">Minggu 14 (12&ndash;13 Januari) &middot; Disetujui oleh: Dosen</p>
   <p><strong>Tujuan.</strong> Mempresentasikan proyek dan mendemonstrasikan program kepada kelas.</p>
   <p><strong>Isi dokumen</strong></p>
   <ul>
@@ -422,7 +423,7 @@ st.write('Anda memilih:', bentuk)</code></pre>
   </ul>
   <p><strong>Dikumpulkan di MORNING.</strong> Setiap kelompok: demo ±10 menit dan tanya jawab ±5 menit. Setelah presentasi, kumpulkan <strong>laporan akhir</strong> (Tahap 1&ndash;6) beserta revisi dari masukan presentasi.</p>
   <details class="ref-block">
-    <summary>Daftar periksa sebelum mengumpulkan</summary>
+    <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
       <ul>
         <li>Demo dilatih dan programnya sudah diuji di komputer yang akan dipakai.</li>
@@ -472,7 +473,7 @@ st.write('Anda memilih:', bentuk)</code></pre>
     <li>Kelengkapan dan ketepatan waktu setiap tahap.</li>
     <li>Konsistensi antartahap: flowchart, kode, dan UI saling sesuai.</li>
     <li>Kualitas program: benar, input divalidasi, kode rapi dan berkomentar.</li>
-    <li>Kemudahan pakai antarmuka.</li>
+    <li>Kemudahan pakai interface.</li>
     <li>Demo dan jawaban pada presentasi, termasuk pertanyaan per anggota.</li>
     <li>Keaktifan dan progress di MORNING, serta kontribusi tiap anggota.</li>
   </ul>
@@ -481,13 +482,13 @@ st.write('Anda memilih:', bentuk)</code></pre>
   <h2 id="unduhan">Download</h2>
   <div class="table-wrap">
   <table>
-    <thead><tr><th>Berkas</th><th>Isi</th></tr></thead>
+    <thead><tr><th>File</th><th>Isi</th></tr></thead>
     <tbody>
-      <tr><td><a href="proyek/Panduan_Final_Project_v1.2_2026-11-17.pdf">Panduan_Final_Project_v1.2_2026-11-17.pdf</a></td><td>Panduan lengkap untuk dibaca dan dicetak: aturan, kalender, lembar kerja tiap tahap, dan contoh</td></tr>
+      <tr><td><a href="proyek/Panduan_Final_Project_v1.3_2026-12-02.pdf">Panduan_Final_Project_v1.3_2026-12-02.pdf</a></td><td>Panduan lengkap untuk dibaca dan dicetak: aturan, kalender, lembar kerja tiap tahap, dan contoh</td></tr>
       <tr><td><a href="proyek/Pernyataan_Penggunaan_Gen-AI_v2.0_2026-11-15.docx">Pernyataan_Penggunaan_Gen-AI_v2.0_2026-11-15.docx</a></td><td>Formulir pernyataan Gen-AI untuk dilampirkan pada setiap laporan</td></tr>
       <tr><td><a href="proyek/contoh/bidang.py">bidang.py</a></td><td>Contoh: fungsi perhitungan luas dan keliling (Tahap 3)</td></tr>
       <tr><td><a href="proyek/contoh/main_terminal.py">main_terminal.py</a></td><td>Contoh: program utama versi terminal (Tahap 3 dan 6)</td></tr>
-      <tr><td><a href="proyek/contoh/app.py">app.py</a></td><td>Contoh: antarmuka Streamlit (Tahap 5)</td></tr>
+      <tr><td><a href="proyek/contoh/app.py">app.py</a></td><td>Contoh: interface Streamlit (Tahap 5)</td></tr>
       <tr><td><a href="proyek/contoh/test_bidang.py">test_bidang.py</a></td><td>Contoh: uji otomatis (Tahap 6)</td></tr>
     </tbody>
   </table>
@@ -522,7 +523,7 @@ st.write('Anda memilih:', bentuk)</code></pre>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v1.4 &middot; 1 Desember 2026</span>
+    <span>Halaman v1.6 &middot; 2 Desember 2026</span>
   </div>
 </footer>
 
