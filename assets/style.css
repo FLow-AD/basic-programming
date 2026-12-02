@@ -1,8 +1,9 @@
 /*
   style.css
-  Version: 2.9
-  Date: 2026-11-30
-  Changes: v2.9 makes the week links compact so twelve destinations (Silabus, Minggu 1-10, Proyek Akhir) fit on one row: a small muted "Minggu" label (.nav-label) followed by numbered links (a.wk, min-width 22px, centred), and nav items vertically centred. No other rule changed.
+  Version: 3.0
+  Date: 2026-12-02
+  Changes: v3.0 adds `.bahan` (the "Bahan minggu ini" row of pill links at the top of each week page, with a small file-type tag `.ext` and a final "Semua download" link `.all`) and `.tujuan` (learning-objectives box with a collapsible Sub-CPMK note); both use existing colour tokens, so dark mode follows automatically. No existing rule changed.
+  v2.9 makes the week links compact so twelve destinations (Silabus, Minggu 1-10, Proyek Akhir) fit on one row: a small muted "Minggu" label (.nav-label) followed by numbered links (a.wk, min-width 22px, centred), and nav items vertically centred. No other rule changed.
   v2.8 tightens the top navigation again (header gap 20px to 12px, link padding 8px to 5px, font 13.5px to 13px) so ten links (Silabus, Minggu 1-8, Proyek Akhir) still fit on one row at desktop widths; adds `.figure` (a white, thin-bordered frame for images such as flowcharts and screenshots, with a small caption) used by proyekakhir-contoh.html; the white background keeps dark-text flowcharts readable in dark mode. No existing rule changed.
   v2.7 tightens the top navigation (link padding 10px to 8px, gap
   4px to 0, font 14px to 13.5px) so the nine links (Silabus + Minggu 1-8)
@@ -907,3 +908,64 @@ details.ref-block .ref-body { padding: 0 16px 15px; }
   .cols { display: block; }
   .snippet, .compare-col, .callout, details.ref-block { break-inside: avoid; }
 }
+
+
+/* ---------- Week page: "Bahan minggu ini" links and learning objectives (v3.0) ---------- */
+.bahan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+.bahan-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.bahan a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.bahan a:hover, .bahan a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.bahan .ext {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+.bahan a.all { border-style: dashed; color: var(--accent); }
+
+.tujuan {
+  margin: 16px 0 6px;
+  padding: 14px 18px 12px;
+  background: var(--bg-raised);
+  border: 1px solid var(--hair);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.tujuan-title {
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 6px;
+  font-size: 15.5px;
+}
+.tujuan ul { margin: 0; padding-left: 1.2em; }
+.tujuan li { margin: 2px 0; font-size: 15px; }
+.tujuan details { margin-top: 10px; font-size: 13.5px; color: var(--text-muted); }
+.tujuan summary { cursor: pointer; color: var(--accent); }
+.tujuan details ul { margin-top: 6px; }
+.tujuan details li { font-size: 13.5px; }
