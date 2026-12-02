@@ -1,7 +1,3 @@
-# app_eoq.py
-# Version: 1.1
-# Date: 2026-12-02
-# Changes: v1.1 nama file app_draf.py diganti app_eoq.py. v1.0 draf aplikasi EOQ buatan "mahasiswa magang" untuk bahan diskusi kelas (sengaja bermasalah).
 import streamlit as st
 import math
 
