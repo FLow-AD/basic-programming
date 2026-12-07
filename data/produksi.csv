@@ -1,0 +1,121 @@
+tanggal,shift,mesin,produk,jumlah_produksi,jumlah_cacat,downtime_menit
+2026-11-02,Pagi,M1,Donat,430,12,5
+2026-11-02,Pagi,M2,Roti Manis,410,9,5
+2026-11-02,Pagi,M3,Donat,560,32,24
+2026-11-02,Siang,M1,Donat,530,16,0
+2026-11-02,Siang,M2,Donat,550,21,30
+2026-11-02,Siang,M3,Roti Manis,550,26,6
+2026-11-03,Pagi,M1,Roti Tawar,440,11,0
+2026-11-03,Pagi,M2,Roti Manis,450,5,15
+2026-11-03,Pagi,M3,Roti Manis,490,20,4
+2026-11-03,Siang,M1,Roti Manis,520,17,15
+2026-11-03,Siang,M2,Roti Tawar,600,26,0
+2026-11-03,Siang,M3,Donat,560,40,25
+2026-11-04,Pagi,M1,Roti Manis,580,13,5
+2026-11-04,Pagi,M2,Donat,480,10,5
+2026-11-04,Pagi,M3,Roti Tawar,540,21,22
+2026-11-04,Siang,M1,Roti Manis,520,14,0
+2026-11-04,Siang,M2,Donat,600,22,10
+2026-11-04,Siang,M3,Roti Tawar,470,25,-
+2026-11-05,Pagi,M1,Donat,490,14,20
+2026-11-05,Pagi,M2,Roti Manis,590,5,5
+2026-11-05,Pagi,M3,Roti Tawar,560,25,28
+2026-11-05,Siang,M1,Donat,500,12,0
+2026-11-05,Siang,M2,Donat,490,11,30
+2026-11-05,Siang,M3,Roti Tawar,470,29,27
+2026-11-06,Pagi,M1,Roti Manis,510,12,0
+2026-11-06,Pagi,M2,Donat,500,17,30
+2026-11-06,Pagi,M3,Donat,530,19,23
+2026-11-06,Siang,M1,Roti Tawar,400,12,30
+2026-11-06,Siang,M2,Roti Tawar,420,14,15
+2026-11-06,Siang,M3,Roti Tawar,410,13,35
+2026-11-09,Pagi,M1,Donat,500,13,10
+2026-11-09,Pagi,M2,Roti Manis,520,18,30
+2026-11-09,Pagi,M3,Roti Tawar,430,26,19
+2026-11-09,Siang,M1,Roti Manis,530,20,0
+2026-11-09,Siang,M2,Roti Manis,560,16,30
+2026-11-09,Siang,M3,Donat,520,33,13
+2026-11-10,Pagi,M1,Donat,520,12,0
+2026-11-10,Pagi,M2,Donat,470,13,0
+2026-11-10,Pagi,M3,Roti Manis,570,27,38
+2026-11-10,Siang,M1,Roti Tawar,530,17,10
+2026-11-10,Siang,M2,Donat,570,17,0
+2026-11-10,Siang,M3,Roti Manis,400,,43
+2026-11-11,Pagi,M1,Roti Manis,440,11,30
+2026-11-11,Pagi,M2,Roti Manis,600,13,30
+2026-11-11,Pagi,M3,Donat,460,18,2
+2026-11-11,Siang,M1,Roti Manis,530,22,0
+2026-11-11,Siang,M2,Roti Manis,470,24,10
+2026-11-11,Siang,M3,Donat,540,33,32
+2026-11-12,Pagi,M1,Roti Tawar,440,12,15
+2026-11-12,Pagi,M2,Donat,590,13,20
+2026-11-12,Pagi,M3,Donat,540,25,20
+2026-11-12,Siang,M1,Roti Tawar,420,13,5
+2026-11-12,Siang,M2,Donat,450,11,0
+2026-11-12,Siang,M3,Roti Manis,470,20,26
+2026-11-13,Pagi,M1,Roti Tawar,590,13,0
+2026-11-13,Pagi,M2,Roti Manis,450,13,0
+2026-11-13,Pagi,M3,Roti Tawar,420,22,10
+2026-11-13,Siang,M1,Roti Tawar,430,18,30
+2026-11-13,Siang,M2,Roti Manis,450,13,10
+2026-11-13,Siang,M3,Roti Manis,560,23,34
+2026-11-16,Pagi,M1,Roti Manis,400,6,15
+2026-11-16,Pagi,M2,Roti Manis,470,10,0
+2026-11-16,Pagi,M3,Roti Manis,510,31,23
+2026-11-16,Siang,M1,Roti Manis,410,18,5
+2026-11-16,Siang,M2,Roti Tawar,460,14,-
+2026-11-16,Siang,M3,Roti Manis,550,27,13
+2026-11-17,Pagi,M1,Roti Manis,430,11,0
+2026-11-17,Pagi,M2,Roti Manis,550,15,15
+2026-11-17,Pagi,M3,Roti Tawar,500,29,19
+2026-11-17,Siang,M1,Donat,460,15,20
+2026-11-17,Siang,M2,Donat,550,16,15
+2026-11-17,Siang,M3,Donat,550,30,52
+2026-11-18,Pagi,M1,Roti Tawar,580,11,0
+2026-11-18,Pagi,M2,Roti Manis,450,10,0
+2026-11-18,Pagi,M3,Donat,400,16,11
+2026-11-18,Siang,M1,Roti Manis,590,21,20
+2026-11-18,Siang,M2,Roti Tawar,430,15,5
+2026-11-18,Siang,M3,Roti Tawar,530,29,40
+2026-11-19,Pagi,M1,Roti Manis,460,12,0
+2026-11-19,Pagi,M2,Donat,430,15,10
+2026-11-19,Pagi,M3,Roti Manis,400,15,41
+2026-11-19,Siang,M1,Roti Manis,510,18,10
+2026-11-19,Siang,M2,Roti Manis,500,19,5
+2026-11-19,Siang,M3,Donat,470,25,34
+2026-11-20,Pagi,M1,Roti Tawar,590,25,0
+2026-11-20,Pagi,M2,Roti Manis,510,6,0
+2026-11-20,Pagi,M3,Roti Tawar,500,16,22
+2026-11-20,Siang,M1,Roti Tawar,440,25,0
+2026-11-20,Siang,M2,Roti Tawar,460,22,0
+2026-11-20,Siang,M3,Roti Tawar,530,32,8
+2026-11-23,Pagi,M1,Roti Tawar,590,23,5
+2026-11-23,Pagi,M2,Roti Manis,410,10,30
+2026-11-23,Pagi,M3,Roti Tawar,490,26,21
+2026-11-23,Siang,M1,Donat,440,15,0
+2026-11-23,Siang,M2,Roti Tawar,580,21,30
+2026-11-23,Siang,M3,Roti Tawar,400,29,34
+2026-11-24,Pagi,M1,Donat,550,13,10
+2026-11-24,Pagi,M2,Roti Manis,420,7,0
+2026-11-24,Pagi,M3,Donat,460,20,23
+2026-11-24,Siang,M1,Donat,430,11,15
+2026-11-24,Siang,M2,Donat,420,19,30
+2026-11-24,Siang,M3,Donat,550,37,18
+2026-11-25,Pagi,M1,Roti Tawar,590,14,0
+2026-11-25,Pagi,M2,Donat,560,10,10
+2026-11-25,Pagi,M3,Roti Tawar,420,19,32
+2026-11-25,Siang,M1,Donat,550,17,30
+2026-11-25,Siang,M2,Roti Tawar,550,15,10
+2026-11-25,Siang,M3,Roti Tawar,460,26,19
+2026-11-26,Pagi,M1,Donat,490,7,5
+2026-11-26,Pagi,M2,Roti Tawar,580,14,20
+2026-11-26,Pagi,M3,Roti Manis,580,31,4
+2026-11-26,Siang,M1,Roti Tawar,480,17,10
+2026-11-26,Siang,M2,Roti Tawar,420,18,0
+2026-11-26,Siang,M3,Donat,570,34,22
+2026-11-27,Pagi,M1,Roti Manis,570,12,20
+2026-11-27,Pagi,M2,Donat,460,13,5
+2026-11-27,Pagi,M3,Roti Manis,540,23,40
+2026-11-27,Siang,M1,Donat,490,25,30
+2026-11-27,Siang,M2,Donat,480,22,30
+2026-11-27,Siang,M3,Donat,430,25,18
