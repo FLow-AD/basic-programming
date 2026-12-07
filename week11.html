@@ -1,0 +1,631 @@
+<!--
+  week11.html
+  Version: 1.0
+  Date: 2026-12-07
+  Changes: v1.0 first version. Built from the deck 11_Analisis_Data_dengan_Pandas v2.0 (Flo's 2025 decks Data Manipulation and Analisis Data dengan Pandas, merged for Minggu 11): Series and DataFrame, the bakery production case (data/produksi.csv, data/produk.csv), read_csv, info and describe, selecting columns and rows (loc, iloc, conditions, isin), cleaning (to_numeric, NaN, dropna, astype), new columns, rename and sort, groupby/agg/value_counts/crosstab, merge/concat/to_csv, common errors, Pandas in the final project, and the Latihan Pandas notebook (deliveries data). Snippets run in Python 3.13 with pandas 3.0.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minggu 11: Analisis Data dengan Pandas &middot; Pemrograman Komputer</title>
+<meta name="description" content="Pandas untuk data tabel: Series dan DataFrame, read_csv, memilih dan membersihkan data, groupby, merge, dan latihan data pengiriman.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#konten">Langsung ke konten</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="course-code">IEC304202223</span>
+      <a href="index.html">Pemrograman Komputer</a>
+    </div>
+    <nav class="top-nav" aria-label="Navigasi utama">
+      <a href="index.html">Silabus</a>
+      <span class="nav-label">Minggu</span>
+      <a class="wk" href="week01.html" aria-label="Minggu 1" title="Minggu 1">1</a>
+      <a class="wk" href="week02.html" aria-label="Minggu 2" title="Minggu 2">2</a>
+      <a class="wk" href="week03.html" aria-label="Minggu 3" title="Minggu 3">3</a>
+      <a class="wk" href="week04.html" aria-label="Minggu 4" title="Minggu 4">4</a>
+      <a class="wk" href="week05.html" aria-label="Minggu 5" title="Minggu 5">5</a>
+      <a class="wk" href="week06.html" aria-label="Minggu 6" title="Minggu 6">6</a>
+      <a class="wk" href="week07.html" aria-label="Minggu 7" title="Minggu 7">7</a>
+      <a class="wk" href="week08.html" aria-label="Minggu 8" title="Minggu 8">8</a>
+      <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
+      <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
+      <a class="wk" href="week11.html" aria-current="page" aria-label="Minggu 11" title="Minggu 11">11</a>
+      <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
+  </div>
+</header>
+
+<main id="konten">
+  <div class="page-head">
+    <p class="eyebrow">Minggu 11 &middot; 8 &amp; 9 Desember 2026</p>
+    <h1>Analisis Data dengan Pandas</h1>
+    <p class="subtitle">Membaca, memeriksa, membersihkan, mengelompokkan, dan menggabungkan data tabel dengan Pandas, memakai data produksi sebuah pabrik roti.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a href="#latihan">Latihan</a>
+      <a href="#final-project">Pandas di final project</a>
+      <a href="latihan/latihan-pandas-pengiriman-mahasiswa.ipynb">Latihan Pandas<span class="ext">IPYNB</span></a>
+      <a href="data/produksi.csv">produksi.csv<span class="ext">CSV</span></a>
+      <a href="data/produk.csv">produk.csv<span class="ext">CSV</span></a>
+      <a href="data/pengiriman.csv">pengiriman.csv<span class="ext">CSV</span></a>
+      <a href="data/kurir.csv">kurir.csv<span class="ext">CSV</span></a>
+      <a class="all" href="download.html#minggu-11">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>membaca file CSV ke DataFrame dan memeriksa ukuran, kolom, dan data type-nya;</li>
+      <li>memilih kolom dan baris dengan <code>loc</code>, <code>iloc</code>, dan kondisi;</li>
+      <li>membersihkan data: mengubah data type dan menangani sel kosong;</li>
+      <li>meringkas data dengan <code>groupby</code> dan menggabungkan tabel dengan <code>merge</code>.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 06, 08</summary>
+        <ul>
+        <li><strong>Sub-CPMK 06</strong>: Mahasiswa mampu secara aktif berdiskusi dalam melakukan tugas kelompok dan menunjukkan kontribusinya dalam kelompok.</li>
+        <li><strong>Sub-CPMK 08</strong>: Mahasiswa mampu mendemonstrasikan operasi matematika, struktur data, pernyataan kondisi, pengulangan, dan fungsi dengan membuat program aplikasi berbasis web.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
+  </div>
+
+  <div class="cols">
+  <aside class="sidenav">
+  <nav class="toc" aria-label="Daftar isi">
+    <p class="toc-title">Daftar isi</p>
+    <ol>
+      <li><a href="#sesi">Sesi ini</a></li>
+      <li><a href="#pandas">Series dan DataFrame</a></li>
+      <li><a href="#data">Data kasus: produksi roti</a></li>
+      <li><a href="#membaca">Membaca dan memeriksa data</a></li>
+      <li><a href="#memilih">Memilih kolom dan baris</a></li>
+      <li><a href="#membersihkan">Membersihkan data</a></li>
+      <li><a href="#kolom">Kolom baru, rename, dan sort</a></li>
+      <li><a href="#groupby">groupby, agg, dan crosstab</a></li>
+      <li><a href="#merge">merge, concat, dan menyimpan hasil</a></li>
+      <li><a href="#kesalahan">Kesalahan yang sering terjadi</a></li>
+      <li><a href="#final-project">Pandas di final project</a></li>
+      <li><a href="#latihan">Latihan</a></li>
+      <li><a href="#rangkuman">Summary</a></li>
+    </ol>
+  </nav>
+  </aside>
+  <div class="content">
+
+  <h2 id="sesi">Sesi ini</h2>
+  <ol>
+    <li><strong>Tugas 2</strong> (kertas, 40 menit): Looping dan Conditional Statement, di awal sesi.</li>
+    <li><strong>Pandas</strong>: membaca, memilih, membersihkan, mengelompokkan, dan menggabungkan data tabel.</li>
+    <li><strong>Latihan</strong> di Colab dengan data pengiriman barang.</li>
+  </ol>
+  <div class="callout">
+    <p class="callout-title">Final project</p>
+    <p>Tahap 2 (Algoritma) dikumpulkan di dokumen kelompok sebelum sesi ini. Tahap 3 (Syntax) dikumpulkan sebelum sesi 15&ndash;16 Desember.</p>
+  </div>
+
+  <h2 id="pandas">Series dan DataFrame</h2>
+  <p>Pandas adalah library Python untuk data berbentuk tabel. Dua objek utamanya: <strong>Series</strong> (satu kolom berlabel) dan <strong>DataFrame</strong> (tabel; setiap kolomnya Series). Rujukan: McKinney, W. (2022), <em>Python for Data Analysis</em> (3rd ed.), <a href="https://wesmckinney.com/book/">wesmckinney.com/book</a>.</p>
+  <div class="snippet">
+    <pre><code>import pandas as pd
+
+harga = pd.Series([15000, 8000, 6000],
+                  index=["Roti Tawar", "Roti Manis", "Donat"])
+print(harga)
+print(harga["Donat"])</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Roti Tawar    15000
+Roti Manis     8000
+Donat          6000
+dtype: int64
+6000</code></pre></div>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>df = pd.DataFrame({"produk": ["Roti Tawar", "Donat"],
+                   "jumlah": [450, 520]})
+print(df)
+print(df["jumlah"].sum())</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>       produk  jumlah
+0  Roti Tawar     450
+1       Donat     520
+970</code></pre></div>
+    </details>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Versi pandas</p>
+    <p>Output di halaman ini berasal dari pandas 3.0. Colab bisa memakai versi lain; cek dengan <code>print(pd.__version__)</code>. Di pandas 2.x kolom teks tertulis <code>object</code>, di pandas 3.0 tertulis <code>str</code>.</p>
+  </div>
+
+  <h2 id="data">Data kasus: produksi roti</h2>
+  <p>Sebuah pabrik roti kecil mencatat produksi setiap shift selama November 2026: 20 hari kerja, 2 shift, 3 mesin, jadi 120 baris. Download <a href="data/produksi.csv">produksi.csv</a> dan <a href="data/produk.csv">produk.csv</a>, lalu upload ke panel <strong>Files</strong> di Colab.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kolom</th><th>Isi</th><th>Contoh</th></tr></thead>
+    <tbody>
+      <tr><td><code>tanggal</code></td><td>tanggal produksi</td><td><code>2026-11-02</code></td></tr>
+      <tr><td><code>shift</code></td><td>Pagi atau Siang</td><td><code>Pagi</code></td></tr>
+      <tr><td><code>mesin</code></td><td>M1, M2, M3</td><td><code>M3</code></td></tr>
+      <tr><td><code>produk</code></td><td>Roti Tawar, Roti Manis, Donat</td><td><code>Donat</code></td></tr>
+      <tr><td><code>jumlah_produksi</code></td><td>unit yang dibuat</td><td><code>560</code></td></tr>
+      <tr><td><code>jumlah_cacat</code></td><td>unit cacat (tidak bisa dijual)</td><td><code>32</code></td></tr>
+      <tr><td><code>downtime_menit</code></td><td>lama mesin berhenti</td><td><code>24</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Pertanyaan manajer</p>
+    <p>Mesin dan shift mana yang paling banyak menghasilkan produk cacat, dan produk mana yang paling menguntungkan?</p>
+  </div>
+
+  <h2 id="membaca">Membaca dan memeriksa data</h2>
+  <div class="snippet">
+    <pre><code>df = pd.read_csv("produksi.csv")
+print(df.head(3))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>      tanggal shift mesin      produk  jumlah_produksi  jumlah_cacat downtime_menit
+0  2026-11-02  Pagi    M1       Donat              430          12.0              5
+1  2026-11-02  Pagi    M2  Roti Manis              410           9.0              5
+2  2026-11-02  Pagi    M3       Donat              560          32.0             24</code></pre></div>
+    </details>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Parameter</th><th>Kegunaan</th><th>Contoh</th></tr></thead>
+    <tbody>
+      <tr><td><code>sep</code></td><td>pemisah kolom</td><td><code>sep=";"</code></td></tr>
+      <tr><td><code>decimal</code></td><td>tanda desimal</td><td><code>decimal=","</code></td></tr>
+      <tr><td><code>usecols</code></td><td>hanya kolom tertentu</td><td><code>usecols=["tanggal", "mesin"]</code></td></tr>
+      <tr><td><code>na_values</code></td><td>isian yang dianggap kosong</td><td><code>na_values=["-"]</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>CSV yang disimpan Excel dengan pengaturan bahasa Indonesia biasanya memakai <code>;</code> sebagai pemisah dan koma sebagai tanda desimal.</p>
+  <div class="snippet">
+    <pre><code>print(df.shape)
+df.info()</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>(120, 7)
+&lt;class 'pandas.DataFrame'&gt;
+RangeIndex: 120 entries, 0 to 119
+Data columns (total 7 columns):
+ #   Column           Non-Null Count  Dtype  
+---  ------           --------------  -----  
+ 0   tanggal          120 non-null    str    
+ 1   shift            120 non-null    str    
+ 2   mesin            120 non-null    str    
+ 3   produk           120 non-null    str    
+ 4   jumlah_produksi  120 non-null    int64  
+ 5   jumlah_cacat     119 non-null    float64
+ 6   downtime_menit   120 non-null    str    
+dtypes: float64(1), int64(1), str(5)
+memory usage: 9.8 KB</code></pre></div>
+      <p class="reveal-note">downtime_menit terbaca sebagai teks karena ada isian "-"; jumlah_cacat punya 119 isian dari 120 baris (satu sel kosong).</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>print(df.describe().round(1))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>       jumlah_produksi  jumlah_cacat
+count            120.0         119.0
+mean             497.5          18.3
+std               59.9           7.4
+min              400.0           5.0
+25%              447.5          13.0
+50%              500.0          17.0
+75%              550.0          23.5
+max              600.0          40.0</code></pre></div>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>df.mean()</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>TypeError: Cannot perform reduction 'mean' with string dtype</code></pre></div>
+      <p class="reveal-note">Sejak pandas 2.0, rata-rata seluruh tabel yang memuat kolom teks menghasilkan error. Pakai df.mean(numeric_only=True) atau pilih kolom angka dulu.</p>
+    </details>
+  </div>
+
+  <h2 id="memilih">Memilih kolom dan baris</h2>
+  <div class="snippet">
+    <pre><code>print(df["produk"].head(3))
+print(df[["tanggal", "mesin", "jumlah_cacat"]].head(3))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>0         Donat
+1    Roti Manis
+2         Donat
+Name: produk, dtype: str
+      tanggal mesin  jumlah_cacat
+0  2026-11-02    M1          12.0
+1  2026-11-02    M2           9.0
+2  2026-11-02    M3          32.0</code></pre></div>
+      <p class="reveal-note">Satu kurung siku: Series. Dua kurung siku (list nama kolom): DataFrame.</p>
+    </details>
+  </div>
+
+  <h3 id="loc-iloc">loc dan iloc</h3>
+  <div class="snippet">
+    <pre><code>df = pd.DataFrame([[1, 2], [4, 5], [7, 8]],
+                  index=["cobra", "viper", "sidewinder"],
+                  columns=["max_speed", "shield"])
+print(df.loc["cobra", "shield"])
+print(df.loc["cobra":"viper"])
+print(df.iloc[0, 1])
+print(df.iloc[0:2])</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>2
+       max_speed  shield
+cobra          1       2
+viper          4       5
+2
+       max_speed  shield
+cobra          1       2
+viper          4       5</code></pre></div>
+    </details>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>loc</th><th>iloc</th></tr></thead>
+    <tbody>
+      <tr><td>Memakai</td><td>label (nama index dan kolom)</td><td>posisi integer (0, 1, 2, ...)</td></tr>
+      <tr><td>Potongan a:b</td><td>b ikut</td><td>b tidak ikut</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="filter">Filter dengan kondisi</h3>
+  <div class="snippet">
+    <pre><code>tinggi = df[df["jumlah_cacat"] &gt; 25]
+print(len(tinggi))
+m3_siang = df[(df["mesin"] == "M3") &amp; (df["shift"] == "Siang")]
+print(m3_siang[["tanggal", "mesin", "shift", "jumlah_cacat"]].head(3))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>21
+       tanggal mesin  shift  jumlah_cacat
+5   2026-11-02    M3  Siang          26.0
+11  2026-11-03    M3  Siang          40.0
+17  2026-11-04    M3  Siang          25.0</code></pre></div>
+    </details>
+  </div>
+  <p>Gabungkan kondisi dengan <code>&amp;</code> (dan), <code>|</code> (atau), <code>~</code> (bukan). <strong>Setiap kondisi diberi kurung.</strong> Tanpa kurung:</p>
+  <div class="snippet">
+    <pre><code>df[df["mesin"] == "M3" &amp; df["shift"] == "Siang"]</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>TypeError: operation 'rand_' not supported for dtype 'str' with object of type &lt;class 'str'&gt;</code></pre></div>
+      <p class="reveal-note">Tanpa kurung, &amp; dihitung lebih dulu daripada ==. Kalimat errornya sedikit berbeda di pandas 2.x.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>roti = df[df["produk"].isin(["Roti Tawar", "Roti Manis"])]
+bukan_roti = df[~df["produk"].isin(["Roti Tawar", "Roti Manis"])]
+print(len(roti), len(bukan_roti))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>78 42</code></pre></div>
+    </details>
+  </div>
+
+  <h2 id="membersihkan">Membersihkan data</h2>
+  <div class="snippet">
+    <pre><code>df["downtime_menit"].astype(int)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>ValueError: invalid literal for int() with base 10: '-'</code></pre></div>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>df["downtime_menit"] = pd.to_numeric(df["downtime_menit"], errors="coerce")
+df["tanggal"] = pd.to_datetime(df["tanggal"])
+print(df.dtypes)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>tanggal            datetime64[us]
+shift                         str
+mesin                         str
+produk                        str
+jumlah_produksi             int64
+jumlah_cacat              float64
+downtime_menit            float64
+dtype: object</code></pre></div>
+      <p class="reveal-note">errors="coerce": isian yang tidak bisa dibaca menjadi NaN (kosong).</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>print(df.isna().sum())
+kosong = df[df.isna().any(axis=1)]
+print(kosong[["tanggal", "mesin", "jumlah_cacat", "downtime_menit"]])</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>tanggal            0
+shift              0
+mesin              0
+produk             0
+jumlah_produksi    0
+jumlah_cacat       1
+downtime_menit     2
+dtype: int64
+      tanggal mesin  jumlah_cacat  downtime_menit
+17 2026-11-04    M3          25.0             NaN
+41 2026-11-10    M3           NaN            43.0
+64 2026-11-16    M2          14.0             NaN</code></pre></div>
+      <p class="reveal-note">any(axis=1): baris yang punya minimal satu sel kosong. Menulis any(1) tanpa axis= sudah error sejak pandas 2.0.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>df = df.dropna()
+df["jumlah_cacat"] = df["jumlah_cacat"].astype(int)
+print(len(df), df["jumlah_cacat"].dtype)</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>117 int64</code></pre></div>
+    </details>
+  </div>
+  <p><code>dropna()</code> menghapus baris kosong. <code>fillna(0)</code> dipakai hanya jika kosong memang berarti nol; tanyakan dulu ke pencatat data, misalnya apakah <code>-</code> berarti 0 menit atau lupa dicatat.</p>
+
+  <h2 id="kolom">Kolom baru, rename, dan sort</h2>
+  <div class="snippet">
+    <pre><code>df["persen_cacat"] = df["jumlah_cacat"] / df["jumlah_produksi"] * 100
+df = df.assign(hari=df["tanggal"].dt.day_name())
+print(df[["tanggal", "hari", "mesin", "persen_cacat"]].head(4).round(2))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>     tanggal    hari mesin  persen_cacat
+0 2026-11-02  Monday    M1          2.79
+1 2026-11-02  Monday    M2          2.20
+2 2026-11-02  Monday    M3          5.71
+3 2026-11-02  Monday    M1          3.02</code></pre></div>
+      <p class="reveal-note">Satu baris kode menghitung semua baris sekaligus, tanpa looping.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>df = df.rename(columns={"jumlah_produksi": "produksi",
+                        "jumlah_cacat": "cacat"})
+terburuk = df.sort_values("persen_cacat", ascending=False)
+kolom = ["tanggal", "shift", "mesin", "persen_cacat"]
+print(terburuk[kolom].head(5).round(2))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>       tanggal  shift mesin  persen_cacat
+95  2026-11-23  Siang    M3          7.25
+11  2026-11-03  Siang    M3          7.14
+101 2026-11-24  Siang    M3          6.73
+35  2026-11-09  Siang    M3          6.35
+23  2026-11-05  Siang    M3          6.17</code></pre></div>
+    </details>
+  </div>
+
+  <h2 id="groupby">groupby, agg, dan crosstab</h2>
+  <div class="snippet">
+    <pre><code>print(df.groupby("mesin")["cacat"].sum())
+print(df.groupby(["mesin", "shift"])["persen_cacat"].mean().round(2))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>mesin
+M1    600
+M2    568
+M3    972
+Name: cacat, dtype: int64
+mesin  shift
+M1     Pagi     2.50
+       Siang    3.55
+M2     Pagi     2.30
+       Siang    3.60
+M3     Pagi     4.65
+       Siang    5.59
+Name: persen_cacat, dtype: float64</code></pre></div>
+      <p class="reveal-note">Pisahkan baris per kelompok, hitung di tiap kelompok, gabungkan hasilnya.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>ringkas = df.groupby("mesin").agg(
+    total_produksi=("produksi", "sum"),
+    total_cacat=("cacat", "sum"),
+    rata_downtime=("downtime_menit", "mean"))
+ringkas["persen_cacat"] = (ringkas["total_cacat"]
+                           / ringkas["total_produksi"] * 100)
+print(ringkas.round(1))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>       total_produksi  total_cacat  rata_downtime  persen_cacat
+mesin                                                          
+M1              19900          600            9.2           3.0
+M2              19450          568           12.6           2.9
+M3              19020          972           23.2           5.1</code></pre></div>
+    </details>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Jawaban untuk manajer</p>
+    <p>M3 menghasilkan cacat terbanyak dan paling lama berhenti. Shift Siang lebih tinggi cacatnya di ketiga mesin. Prioritas perawatan: M3.</p>
+  </div>
+  <div class="snippet">
+    <pre><code>print(df["produk"].value_counts())
+print(pd.crosstab(df["mesin"], df["produk"], margins=True))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>produk
+Donat         42
+Roti Manis    40
+Roti Tawar    35
+Name: count, dtype: int64
+produk  Donat  Roti Manis  Roti Tawar  All
+mesin                                     
+M1         13          14          13   40
+M2         15          16           8   39
+M3         14          10          14   38
+All        42          40          35  117</code></pre></div>
+      <p class="reveal-note">value_counts untuk satu kolom, crosstab untuk kombinasi dua kolom. pd.value_counts(...) sudah dihapus di pandas 3.0.</p>
+    </details>
+  </div>
+
+  <h2 id="merge">merge, concat, dan menyimpan hasil</h2>
+  <div class="snippet">
+    <pre><code>produk = pd.read_csv("produk.csv")
+print(produk)
+gabung = pd.merge(df, produk, on="produk", how="left")
+gabung["laba"] = ((gabung["produksi"] - gabung["cacat"]) * gabung["harga_jual"]
+                  - gabung["produksi"] * gabung["biaya_per_unit"])
+print(gabung.groupby("produk")["laba"].sum().sort_values(ascending=False))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>       produk  harga_jual  biaya_per_unit
+0  Roti Tawar       15000            9000
+1  Roti Manis        8000            4500
+2       Donat        6000            3500
+3        Bolu       25000           14000
+produk
+Roti Tawar    92850000
+Roti Manis    64961000
+Donat         48006000
+Name: laba, dtype: int64</code></pre></div>
+      <p class="reveal-note">Laba = unit baik x harga jual, dikurangi biaya semua unit. Bolu tidak diproduksi, jadi tidak muncul dengan how="left".</p>
+    </details>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>how</th><th>Baris yang dipertahankan</th></tr></thead>
+    <tbody>
+      <tr><td><code>"inner"</code></td><td>kunci yang ada di kedua tabel (default)</td></tr>
+      <tr><td><code>"left"</code></td><td>semua baris tabel kiri</td></tr>
+      <tr><td><code>"outer"</code></td><td>semua kunci dari kedua tabel; yang tidak cocok diisi NaN</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="snippet">
+    <pre><code>df1 = pd.DataFrame([["a", 1], ["b", 2]], columns=["letter", "number"])
+df2 = pd.DataFrame([["c", 3], ["d", 4]], columns=["letter", "number"])
+df3 = pd.DataFrame([["bird", "polly"], ["monkey", "george"]],
+                   columns=["animal", "name"])
+print(pd.concat([df1, df2], ignore_index=True))
+print(pd.concat([df1, df3], axis=1))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>  letter  number
+0      a       1
+1      b       2
+2      c       3
+3      d       4
+  letter  number  animal    name
+0      a       1    bird   polly
+1      b       2  monkey  george</code></pre></div>
+      <p class="reveal-note">merge menggabungkan menurut kolom kunci; concat menyambung tabel ke bawah atau ke samping.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>ringkas = df.groupby("mesin").agg(total_produksi=("produksi", "sum"),
+                                  total_cacat=("cacat", "sum"))
+ringkas.to_csv("ringkasan_mesin.csv")
+print(open("ringkasan_mesin.csv").read())</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>mesin,total_produksi,total_cacat
+M1,19900,600
+M2,19450,568
+M3,19020,972</code></pre></div>
+      <p class="reveal-note">to_csv adalah method DataFrame. Index (mesin) ikut disimpan; pakai index=False jika index hanya 0, 1, 2, ...</p>
+    </details>
+  </div>
+
+  <h2 id="kesalahan">Kesalahan yang sering terjadi</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pesan</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>df["Mesin"]</code></td><td>KeyError: 'Mesin'</td><td>cek ejaan di <code>df.columns</code></td></tr>
+      <tr><td><code>df[a == 1 &amp; b == 2]</code></td><td>TypeError</td><td>beri kurung: <code>(a == 1) &amp; (b == 2)</code></td></tr>
+      <tr><td><code>df["x"].astype(int)</code></td><td>ValueError: invalid literal for int()</td><td><code>pd.to_numeric(..., errors="coerce")</code></td></tr>
+      <tr><td><code>df.mean()</code></td><td>TypeError (ada kolom teks)</td><td><code>df.mean(numeric_only=True)</code></td></tr>
+      <tr><td><code>df.isna().any(1)</code></td><td>TypeError: ... takes 1 positional argument</td><td><code>df.isna().any(axis=1)</code></td></tr>
+      <tr><td><code>pd.merge([a, b], axis=1)</code></td><td>TypeError: unexpected keyword 'axis'</td><td><code>pd.concat([a, b], axis=1)</code></td></tr>
+      <tr><td><code>df["b"][df["a"] &gt; 1] = 0</code></td><td>ChainedAssignmentError; nilai tidak berubah</td><td><code>df.loc[df["a"] &gt; 1, "b"] = 0</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="final-project">Pandas di final project</h2>
+  <p>Panduan Final Project menyebut membaca atau menulis file CSV, atau memakai Pandas, sebagai nilai tambah. Contoh: pilih mesin di Streamlit, lalu tampilkan datanya.</p>
+  <div class="snippet">
+    <p class="snippet-label">app_produksi.py (diuji dengan Streamlit 1.67)</p>
+    <pre><code>import pandas as pd
+import streamlit as st
+
+df = pd.read_csv("produksi.csv")
+mesin = st.selectbox("Mesin", sorted(df["mesin"].unique()))
+pilih = df[df["mesin"] == mesin]
+st.metric("Total cacat", int(pilih["jumlah_cacat"].sum()))
+st.dataframe(pilih)</code></pre>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Tahap 3</p>
+    <p>Tahap 3 (Syntax) dikumpulkan di dokumen kelompok sebelum sesi 15&ndash;16 Desember. Pertanyaan ke asisten: komentar dengan @nama di dokumen kelompok.</p>
+  </div>
+
+  <h2 id="latihan">Latihan</h2>
+  <p>Data 150 pengiriman barang dari gudang (Oktober&ndash;November 2026). Buka <a href="latihan/latihan-pandas-pengiriman-mahasiswa.ipynb">Latihan Pandas</a> di Google Colab (File &rsaquo; Upload notebook). Sel persiapan di notebook membuat file datanya; file yang sama juga ada di <a href="data/pengiriman.csv">pengiriman.csv</a> dan <a href="data/kurir.csv">kurir.csv</a>.</p>
+  <ol>
+    <li>Baca data, periksa shape, <code>info()</code>, dan data type.</li>
+    <li>Bersihkan <code>berat_kg</code> (ada isian <code>?</code>) dan <code>lama_hari</code> (ada yang kosong).</li>
+    <li>Kolom baru <code>terlambat</code>: <code>lama_hari</code> lebih dari <code>janji_hari</code>.</li>
+    <li>Filter: pengiriman ke Medan atau Makassar dengan kurir Hemat; 5 kiriman terberat.</li>
+    <li>groupby kurir: jumlah kiriman, persen terlambat, rata-rata <code>lama_hari</code>; crosstab kota x kurir.</li>
+    <li>merge dengan <code>kurir.csv</code>: ongkir = <code>berat_kg</code> x <code>tarif_per_kg</code>.</li>
+    <li>Rekomendasi: kurir mana untuk kiriman ke luar Jawa? Sebutkan angkanya.</li>
+  </ol>
+
+  <h2 id="rangkuman">Summary</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Tugas</th><th>Kode</th></tr></thead>
+    <tbody>
+      <tr><td>Membaca CSV</td><td><code>pd.read_csv("file.csv")</code></td></tr>
+      <tr><td>Memeriksa</td><td><code>df.shape, df.info(), df.describe()</code></td></tr>
+      <tr><td>Memilih</td><td><code>df["kolom"], df.loc[...], df.iloc[...], df[kondisi]</code></td></tr>
+      <tr><td>Membersihkan</td><td><code>pd.to_numeric(..., errors="coerce"), df.dropna(), astype()</code></td></tr>
+      <tr><td>Kolom baru</td><td><code>df["baru"] = df["a"] / df["b"]</code></td></tr>
+      <tr><td>Mengelompokkan</td><td><code>df.groupby("kolom").agg(...)</code></td></tr>
+      <tr><td>Menggabungkan</td><td><code>pd.merge(a, b, on="kunci"), pd.concat([a, b])</code></td></tr>
+      <tr><td>Menyimpan</td><td><code>df.to_csv("hasil.csv", index=False)</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Selanjutnya</p>
+    <p>Minggu 12 (15&ndash;16 Desember): Matplotlib. Grafik dibuat langsung dari DataFrame.</p>
+  </div>
+
+  <div class="prevnext">
+    <a href="week10.html"><span class="dir">Sebelumnya</span>&larr; Minggu 10: Build UI with Streamlit</a>
+    <a href="proyekakhir.html"><span class="dir">Terkait</span>Proyek Akhir: panduan &rarr;</a>
+  </div>
+  </div>
+  </div>
+</main>
+
+<footer class="page-footer">
+  <div class="footer-inner">
+    <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
+    <span>Halaman v1.0 &middot; 7 Desember 2026</span>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
