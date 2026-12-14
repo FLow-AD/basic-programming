@@ -1,0 +1,552 @@
+<!--
+  week12.html
+  Version: 1.0
+  Date: 2026-12-14
+  Changes: v1.0 first version. Built from the deck 12_Time_Series_dan_Visualisasi v2.0 (Flo's 2025 deck Visualisasi Data plus the time-series part of Data Manipulation; time series first because one final-project group works on forecasting): Matplotlib anatomy, the water-gallon demand case (data/permintaan_galon.csv), parse_dates, plots, date parts, missing dates and asfreq, histogram, resample and the pandas 3.0 frequency codes, shift/rolling/ewm, forecasting with naive, seasonal naive, moving average and ewm, MAE and MAPE, next-week forecast, common errors, tips for the forecasting group, and the Latihan Time Series notebook (factory electricity per hour). Snippets run in Python 3.13 with pandas 3.0; charts rendered with Matplotlib 3.11 from the same code.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minggu 12: Time Series &amp; Visualisasi &middot; Pemrograman Komputer</title>
+<meta name="description" content="Time series dengan pandas dan Matplotlib: tanggal, resample, shift, rolling, forecasting sederhana (naive, seasonal naive, rata-rata bergerak), MAE dan MAPE, dan latihan data listrik pabrik.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#konten">Langsung ke konten</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="course-code">IEC304202223</span>
+      <a href="index.html">Pemrograman Komputer</a>
+    </div>
+    <nav class="top-nav" aria-label="Navigasi utama">
+      <a href="index.html">Silabus</a>
+      <span class="nav-label">Minggu</span>
+      <a class="wk" href="week01.html" aria-label="Minggu 1" title="Minggu 1">1</a>
+      <a class="wk" href="week02.html" aria-label="Minggu 2" title="Minggu 2">2</a>
+      <a class="wk" href="week03.html" aria-label="Minggu 3" title="Minggu 3">3</a>
+      <a class="wk" href="week04.html" aria-label="Minggu 4" title="Minggu 4">4</a>
+      <a class="wk" href="week05.html" aria-label="Minggu 5" title="Minggu 5">5</a>
+      <a class="wk" href="week06.html" aria-label="Minggu 6" title="Minggu 6">6</a>
+      <a class="wk" href="week07.html" aria-label="Minggu 7" title="Minggu 7">7</a>
+      <a class="wk" href="week08.html" aria-label="Minggu 8" title="Minggu 8">8</a>
+      <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
+      <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
+      <a class="wk" href="week11.html" aria-label="Minggu 11" title="Minggu 11">11</a>
+      <a class="wk" href="week12.html" aria-current="page" aria-label="Minggu 12" title="Minggu 12">12</a>
+      <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
+  </div>
+</header>
+
+<main id="konten">
+  <div class="page-head">
+    <p class="eyebrow">Minggu 12 &middot; 15 &amp; 16 Desember 2026</p>
+    <h1>Time Series &amp; Visualisasi</h1>
+    <p class="subtitle">Mengolah dan meramal data deret waktu dengan pandas, dan membuat grafiknya dengan Matplotlib, memakai data permintaan galon harian.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a href="#forecasting">Forecasting</a>
+      <a href="#latihan">Latihan</a>
+      <a href="#final-project">Kelompok forecasting</a>
+      <a href="latihan/latihan-time-series-listrik-mahasiswa.ipynb">Latihan Time Series<span class="ext">IPYNB</span></a>
+      <a href="data/permintaan_galon.csv">permintaan_galon.csv<span class="ext">CSV</span></a>
+      <a href="data/listrik_pabrik.csv">listrik_pabrik.csv<span class="ext">CSV</span></a>
+      <a class="all" href="download.html#minggu-12">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>membaca data bertanggal dan memastikan satu baris per periode;</li>
+      <li>membuat grafik garis, batang, histogram, dan scatter dengan Matplotlib;</li>
+      <li>meringkas time series dengan <code>resample</code>, <code>shift</code>, dan <code>rolling</code>;</li>
+      <li>membuat ramalan sederhana dan mengukur error-nya dengan MAE dan MAPE.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 06, 08</summary>
+        <ul>
+        <li><strong>Sub-CPMK 06</strong>: Mahasiswa mampu secara aktif berdiskusi dalam melakukan tugas kelompok dan menunjukkan kontribusinya dalam kelompok.</li>
+        <li><strong>Sub-CPMK 08</strong>: Mahasiswa mampu mendemonstrasikan operasi matematika, struktur data, pernyataan kondisi, pengulangan, dan fungsi dengan membuat program aplikasi berbasis web.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
+  </div>
+
+  <div class="cols">
+  <aside class="sidenav">
+  <nav class="toc" aria-label="Daftar isi">
+    <p class="toc-title">Daftar isi</p>
+    <ol>
+      <li><a href="#sesi">Sesi ini</a></li>
+      <li><a href="#matplotlib">Anatomi grafik Matplotlib</a></li>
+      <li><a href="#data">Data kasus: permintaan galon</a></li>
+      <li><a href="#plot">Melihat data</a></li>
+      <li><a href="#tanggal">Komponen tanggal dan rentang waktu</a></li>
+      <li><a href="#hilang">Tanggal yang hilang</a></li>
+      <li><a href="#resample">resample dan kode frekuensi</a></li>
+      <li><a href="#shift">shift, rolling, ewm</a></li>
+      <li><a href="#forecasting">Forecasting sederhana</a></li>
+      <li><a href="#kesalahan">Kesalahan yang sering terjadi</a></li>
+      <li><a href="#final-project">Untuk kelompok forecasting</a></li>
+      <li><a href="#latihan">Latihan</a></li>
+      <li><a href="#rangkuman">Summary</a></li>
+    </ol>
+  </nav>
+  </aside>
+  <div class="content">
+
+  <h2 id="sesi">Sesi ini</h2>
+  <p>Minggu ini time series menjadi fokus, karena satu kelompok final project mengerjakan forecasting. Matplotlib dipakai untuk grafik yang dibutuhkan time series: garis, batang, histogram, dan scatter.</p>
+  <ol>
+    <li><strong>Matplotlib</strong>: anatomi grafik.</li>
+    <li><strong>Time series</strong> di pandas: tanggal, tanggal yang hilang, resample, shift, rolling.</li>
+    <li><strong>Forecasting sederhana</strong>: naive, seasonal naive, rata-rata bergerak, MAE dan MAPE.</li>
+    <li><strong>Latihan</strong> di Colab: pemakaian listrik pabrik per jam.</li>
+  </ol>
+  <div class="callout">
+    <p class="callout-title">Final project</p>
+    <p>Tahap 3 (Syntax) dikumpulkan sebelum sesi ini. Tahap 4 dan 5 dikumpulkan bersama sebelum sesi Minggu 13 (Selasa 22 Desember, Rabu 6 Januari).</p>
+  </div>
+
+  <h2 id="matplotlib">Anatomi grafik Matplotlib</h2>
+  <div class="snippet">
+    <pre><code>import matplotlib.pyplot as plt
+
+hari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
+galon = [146, 140, 138, 140, 150, 159, 97]
+
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.plot(hari, galon, marker="o", label="rata-rata")
+ax.set_title("Permintaan galon per hari")
+ax.set_xlabel("Hari")
+ax.set_ylabel("Galon")
+ax.grid(True)
+ax.legend()
+fig.savefig("grafik.png", dpi=150)
+plt.show()</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="img/week12/anatomi.png" alt="Grafik garis rata-rata permintaan galon per hari: Senin sampai Sabtu sekitar 140 sampai 160, Minggu turun ke 97" width="540" loading="lazy">
+    <figcaption>fig adalah kanvas, ax adalah area grafik di dalamnya.</figcaption>
+  </figure>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Bagian</th><th>Kode</th></tr></thead>
+    <tbody>
+      <tr><td>Kanvas dan area grafik</td><td><code>fig, ax = plt.subplots()</code></td></tr>
+      <tr><td>Jenis grafik</td><td><code>ax.plot(), ax.bar(), ax.scatter(), ax.hist()</code></td></tr>
+      <tr><td>Judul dan label sumbu</td><td><code>ax.set_title(), ax.set_xlabel(), ax.set_ylabel()</code></td></tr>
+      <tr><td>Simpan ke file</td><td><code>fig.savefig("grafik.png", dpi=150)</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Untuk memeriksa versi: <code>import matplotlib</code> lalu <code>print(matplotlib.__version__)</code>. Mengimpor <code>matplotlib.pyplot as plt</code> saja tidak membuat nama <code>matplotlib</code> tersedia.</p>
+
+  <h2 id="data">Data kasus: permintaan galon</h2>
+  <p>Distributor air minum galon 19 L di Bandung mencatat permintaan setiap hari, 1 Desember 2024 sampai 30 November 2026. Download <a href="data/permintaan_galon.csv">permintaan_galon.csv</a> dan upload ke panel <strong>Files</strong> di Colab.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kolom</th><th>Isi</th><th>Contoh</th></tr></thead>
+    <tbody>
+      <tr><td><code>tanggal</code></td><td>tanggal (satu baris per hari)</td><td><code>2024-12-01</code></td></tr>
+      <tr><td><code>permintaan</code></td><td>galon yang dipesan pelanggan</td><td><code>78</code></td></tr>
+      <tr><td><code>stok_akhir</code></td><td>stok di gudang pada akhir hari</td><td><code>622</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Pertanyaan manajer</p>
+    <p>Berapa galon yang perlu disiapkan setiap hari minggu depan?</p>
+  </div>
+  <div class="snippet">
+    <pre><code>df = pd.read_csv("permintaan_galon.csv", parse_dates=["tanggal"],
+                 index_col="tanggal")
+print(df.head(3))
+print(df.index.dtype, len(df))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>            permintaan  stok_akhir
+tanggal                           
+2024-12-01        78.0         622
+2024-12-02       117.0         505
+2024-12-03       133.0         372
+datetime64[us] 723</code></pre></div>
+      <p class="reveal-note">parse_dates mengubah teks menjadi tanggal; index_col menjadikannya index (DatetimeIndex).</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>df2 = pd.read_csv("permintaan_galon.csv", index_col="tanggal")
+df2.resample("ME").sum()</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>TypeError: Only valid with DatetimeIndex, TimedeltaIndex or PeriodIndex, but got an instance of 'Index'</code></pre></div>
+      <p class="reveal-note">Tanpa parse_dates, tanggal hanya teks dan resample tidak bisa dipakai.</p>
+    </details>
+  </div>
+
+  <h2 id="plot">Melihat data</h2>
+  <div class="snippet">
+    <pre><code>import matplotlib.pyplot as plt
+
+ax = df["permintaan"].plot(figsize=(8, 3), linewidth=0.8)
+ax.set_ylabel("Galon per hari")
+plt.show()</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="img/week12/plot1.png" alt="Grafik garis permintaan harian 2 tahun: tren naik pelan, bergerigi mingguan, lonjakan dan penurunan tajam di sekitar Lebaran" width="760" loading="lazy">
+    <figcaption>Terlihat tren naik, pola mingguan, lonjakan sebelum Lebaran lalu turun saat Lebaran, dan musim kemarau sedikit lebih tinggi.</figcaption>
+  </figure>
+  <div class="snippet">
+    <pre><code>akhir = df.loc["2026-09":]
+fig, axes = plt.subplots(2, 1, figsize=(8, 4), sharex=True)
+akhir["permintaan"].plot(ax=axes[0])
+akhir["stok_akhir"].plot(ax=axes[1], color="tab:orange")
+axes[0].set_ylabel("Permintaan")
+axes[1].set_ylabel("Stok akhir")
+plt.show()</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="img/week12/subplots.png" alt="Dua grafik bertumpuk September sampai November 2026: permintaan harian di atas, stok akhir berbentuk gigi gergaji di bawah" width="760" loading="lazy">
+    <figcaption>Stok turun setiap hari dan naik saat kiriman dari pabrik datang.</figcaption>
+  </figure>
+
+  <h2 id="tanggal">Komponen tanggal dan rentang waktu</h2>
+  <div class="snippet">
+    <pre><code>df["hari"] = df.index.dayofweek        # 0 = Senin, 6 = Minggu
+print(df.groupby("hari")["permintaan"].mean().round(1))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>hari
+0    146.3
+1    139.7
+2    137.9
+3    139.5
+4    149.5
+5    159.2
+6     97.4
+Name: permintaan, dtype: float64</code></pre></div>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>print(df.loc["2026-03-16":"2026-03-25", "permintaan"])
+print(df.loc["2026-03", "permintaan"].sum())</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>tanggal
+2026-03-16    225.0
+2026-03-17    186.0
+2026-03-18    199.0
+2026-03-19    196.0
+2026-03-20    169.0
+2026-03-21     64.0
+2026-03-22     44.0
+2026-03-23     59.0
+2026-03-24     46.0
+2026-03-25    156.0
+Name: permintaan, dtype: float64
+4285.0</code></pre></div>
+      <p class="reveal-note">Lebaran 21 Maret 2026: permintaan naik di minggu sebelumnya, lalu turun saat libur.</p>
+    </details>
+  </div>
+
+  <h2 id="hilang">Tanggal yang hilang</h2>
+  <div class="snippet">
+    <pre><code>print(len(df))          # 2 tahun = 730 hari
+harian = df["permintaan"].asfreq("D")
+print(len(harian), harian.isna().sum())
+harian = harian.interpolate()
+print(harian.isna().sum())</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>723
+730 9
+0</code></pre></div>
+      <p class="reveal-note">asfreq("D") membuat satu baris per hari; hari yang tidak tercatat menjadi NaN, lalu diisi interpolate().</p>
+    </details>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Penting</p>
+    <p>Sebelum shift dan forecasting, pastikan satu baris per periode. Jika ada tanggal hilang, <code>shift(7)</code> bergeser 7 baris, belum tentu 7 hari.</p>
+  </div>
+  <div class="snippet">
+    <pre><code>ax = harian.plot(kind="hist", bins=30, figsize=(5, 3))
+ax.set_xlabel("Galon per hari")
+plt.show()</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="img/week12/hist.png" alt="Histogram permintaan harian: puncak sekitar 140 sampai 150 galon, kelompok kecil di kiri" width="480" loading="lazy">
+    <figcaption>Kelompok kecil di kiri: hari Minggu dan hari libur.</figcaption>
+  </figure>
+
+  <h2 id="resample">resample dan kode frekuensi</h2>
+  <div class="snippet">
+    <pre><code>bulanan = harian.resample("ME").sum()
+print(bulanan.tail(3))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>tanggal
+2026-09-30    4750.5
+2026-10-31    4988.0
+2026-11-30    4557.0
+Freq: ME, Name: permintaan, dtype: float64</code></pre></div>
+    </details>
+  </div>
+  <figure class="figure">
+    <img src="img/week12/bulanan.png" alt="Bar chart total permintaan per bulan, Desember 2024 sampai November 2026" width="760" loading="lazy">
+    <figcaption>Total bulanan dengan resample("ME").sum().</figcaption>
+  </figure>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Arti</th><th>Kode lama (tidak berlaku di pandas 3.0)</th></tr></thead>
+    <tbody>
+      <tr><td><code>D</code></td><td>harian</td><td><code>D</code></td></tr>
+      <tr><td><code>W</code></td><td>mingguan (berakhir hari Minggu)</td><td><code>W</code></td></tr>
+      <tr><td><code>ME / MS</code></td><td>akhir / awal bulan</td><td><code>M / MS</code></td></tr>
+      <tr><td><code>QE</code></td><td>akhir kuartal</td><td><code>Q</code></td></tr>
+      <tr><td><code>YE</code></td><td>akhir tahun</td><td><code>A, Y</code></td></tr>
+      <tr><td><code>h, min, s</code></td><td>jam, menit, detik</td><td><code>H, T, S</code></td></tr>
+      <tr><td><code>B</code></td><td>hari kerja (Senin–Jumat)</td><td><code>B</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="snippet">
+    <pre><code>harian.resample("M").sum()</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>ValueError: Invalid frequency: M. Failed to parse with error message: ValueError("'M' is no longer supported for offsets. Please use 'ME' instead.")</code></pre></div>
+      <p class="reveal-note">Kode lama masih jalan dengan peringatan di pandas 2.2–2.3, tetapi error di pandas 3.0.</p>
+    </details>
+  </div>
+
+  <h2 id="shift">shift, rolling, ewm</h2>
+  <div class="snippet">
+    <pre><code>lag = pd.DataFrame({"hari_ini": harian,
+                    "kemarin": harian.shift(1),
+                    "minggu_lalu": harian.shift(7)})
+print(lag.tail(3))
+print(harian.corr(harian.shift(1)).round(2), harian.corr(harian.shift(7)).round(2))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>            hari_ini  kemarin  minggu_lalu
+tanggal                                   
+2026-11-28     180.0    179.0        192.0
+2026-11-29     103.0    180.0        118.0
+2026-11-30     153.0    103.0        156.0
+0.11 0.6</code></pre></div>
+      <p class="reveal-note">Korelasi dengan 7 hari lalu jauh lebih tinggi daripada dengan kemarin: pola mingguan.</p>
+    </details>
+  </div>
+  <figure class="figure">
+    <img src="img/week12/scatterlag.png" alt="Scatter permintaan hari ini terhadap 7 hari lalu: titik membentuk awan miring ke kanan atas" width="420" loading="lazy">
+    <figcaption>Hari ini vs 7 hari lalu.</figcaption>
+  </figure>
+  <div class="snippet">
+    <pre><code>ma7 = harian.rolling(7).mean()
+ma30 = harian.rolling(30).mean()
+ax = harian["2026-01":].plot(figsize=(8, 3), alpha=0.4, label="harian")
+ma7["2026-01":].plot(ax=ax, label="rata-rata 7 hari")
+ma30["2026-01":].plot(ax=ax, label="rata-rata 30 hari")
+ax.legend()
+plt.show()</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="img/week12/rolling.png" alt="Grafik permintaan 2026 dengan rata-rata bergerak 7 hari dan 30 hari yang lebih halus" width="760" loading="lazy">
+    <figcaption>rolling(7) meratakan pola mingguan; rolling(30) memperlihatkan tren.</figcaption>
+  </figure>
+  <div class="snippet">
+    <pre><code>df = pd.DataFrame({"Sales": [200, 220, 250, 270, 300,
+                             320, 350, 370, 400, 420]})
+df["MA3"] = df["Sales"].rolling(3).mean()
+df["EWM3"] = df["Sales"].ewm(span=3).mean()
+df["Kumulatif"] = df["Sales"].expanding().sum()
+print(df.round(1).head(6))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>   Sales    MA3   EWM3  Kumulatif
+0    200    NaN  200.0      200.0
+1    220    NaN  213.3      420.0
+2    250  223.3  234.3      670.0
+3    270  246.7  253.3      940.0
+4    300  273.3  277.4     1240.0
+5    320  296.7  299.0     1560.0</code></pre></div>
+      <p class="reveal-note">ewm memberi bobot lebih besar pada data terbaru; expanding menghitung dari awal (kumulatif).</p>
+    </details>
+  </div>
+
+  <h2 id="forecasting">Forecasting sederhana</h2>
+  <div class="snippet">
+    <pre><code>train = harian[:"2026-09-30"]
+test = harian["2026-10-01":]
+print(len(train), len(test))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>669 61</code></pre></div>
+      <p class="reveal-note">Bagi menurut tanggal, bukan acak.</p>
+    </details>
+  </div>
+  <figure class="figure">
+    <img src="img/week12/split.png" alt="Grafik train (Juni sampai September 2026) dan test (Oktober sampai November 2026) dengan warna berbeda" width="760" loading="lazy">
+    <figcaption>Test adalah dua bulan terakhir yang pura-pura belum terjadi.</figcaption>
+  </figure>
+  <div class="snippet">
+    <pre><code>ramalan = pd.DataFrame({
+    "naive": harian.shift(1),                      # = kemarin
+    "seasonal_naive": harian.shift(7),             # = 7 hari lalu
+    "ma7": harian.rolling(7).mean().shift(1),      # rata-rata 7 hari
+    "ewm": harian.ewm(alpha=0.3).mean().shift(1),  # data baru lebih berat
+})
+print(ramalan.loc["2026-10-05":"2026-10-07"].round(1))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>            naive  seasonal_naive    ma7    ewm
+tanggal                                        
+2026-10-05  102.0           164.0  159.7  150.7
+2026-10-06  168.0           174.0  160.3  155.9
+2026-10-07  139.0           149.0  155.3  150.8</code></pre></div>
+      <p class="reveal-note">shift(1) wajib pada rolling dan ewm: ramalan untuk hari t hanya memakai data sampai hari t-1.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>def mae(aktual, ramalan):
+    return (aktual - ramalan).abs().mean()
+
+
+def mape(aktual, ramalan):
+    return ((aktual - ramalan).abs() / aktual).mean() * 100
+
+
+hasil = pd.DataFrame({
+    "MAE": [mae(test, ramalan.loc[test.index, m]) for m in ramalan],
+    "MAPE": [mape(test, ramalan.loc[test.index, m]) for m in ramalan],
+}, index=ramalan.columns)
+print(hasil.round(1).sort_values("MAE"))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>                 MAE  MAPE
+seasonal_naive  13.1   8.7
+ma7             18.6  13.1
+ewm             19.7  14.2
+naive           25.8  18.7</code></pre></div>
+      <p class="reveal-note">MAE dalam galon; MAPE dalam persen. Seasonal naive paling akurat karena pola mingguan kuat.</p>
+    </details>
+  </div>
+  <figure class="figure">
+    <img src="img/week12/aktual.png" alt="Grafik November 2026: aktual, ramalan seasonal naive yang mengikuti pola mingguan, dan ma7 yang hampir datar" width="760" loading="lazy">
+    <figcaption>ma7 hampir datar, jadi meleset setiap hari Minggu; seasonal naive mengikuti pola mingguan.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="img/week12/errhist.png" alt="Histogram error seasonal naive di periode test, berpusat dekat nol" width="480" loading="lazy">
+    <figcaption>Rata-rata error dekat 0: ramalan tidak bias. Error terbesar membantu menentukan stok pengaman.</figcaption>
+  </figure>
+  <div class="snippet">
+    <pre><code>akhir = harian[-28:]                                   # 4 minggu terakhir
+pola = akhir.groupby(akhir.index.dayofweek).mean()     # rata-rata per hari
+tanggal = pd.date_range("2026-12-01", periods=7, freq="D")
+depan = pd.Series(pola[tanggal.dayofweek].values, index=tanggal)
+print(depan.round(0))
+print("Total minggu depan:", round(depan.sum()))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>2026-12-01    149.0
+2026-12-02    158.0
+2026-12-03    154.0
+2026-12-04    166.0
+2026-12-05    180.0
+2026-12-06    110.0
+2026-12-07    161.0
+Freq: D, dtype: float64
+Total minggu depan: 1078</code></pre></div>
+      <p class="reveal-note">Hari libur (25 Desember, 1 Januari) tidak tertangkap metode ini; sesuaikan manual.</p>
+    </details>
+  </div>
+
+  <h2 id="kesalahan">Kesalahan yang sering terjadi</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kesalahan</th><th>Akibat</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td>tanggal masih teks</td><td>TypeError: Only valid with DatetimeIndex...</td><td><code>parse_dates</code> / <code>pd.to_datetime</code></td></tr>
+      <tr><td>resample("M")</td><td>ValueError di pandas 3.0</td><td><code>resample("ME")</code></td></tr>
+      <tr><td>tanggal hilang</td><td>shift(7) bukan 7 hari lalu</td><td><code>asfreq("D")</code> dulu</td></tr>
+      <tr><td>rolling tanpa shift(1)</td><td>error kecil palsu (data hari t ikut)</td><td><code>.rolling(7).mean().shift(1)</code></td></tr>
+      <tr><td>train/test acak</td><td>masa depan bocor ke train</td><td>potong menurut tanggal</td></tr>
+      <tr><td>MAPE dengan aktual 0</td><td>hasil inf</td><td>pakai MAE untuk data dengan nol</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="final-project">Untuk kelompok forecasting</h2>
+  <ol>
+    <li>Grafik data dulu: tren, pola mingguan atau bulanan, hari libur.</li>
+    <li>Satu baris per periode: <code>asfreq</code>, lalu isi yang kosong.</li>
+    <li>Simpan 4&ndash;8 minggu terakhir sebagai test.</li>
+    <li>Pembanding: seasonal naive. Laporkan MAE dan MAPE. Metode lain (misalnya statsmodels) perlu mengalahkannya.</li>
+    <li>Tampilkan aktual vs ramalan di Streamlit dengan <code>st.line_chart</code>.</li>
+  </ol>
+  <div class="snippet">
+    <p class="snippet-label">Bagian aplikasi Streamlit (diuji dengan Streamlit 1.67)</p>
+    <pre><code>import streamlit as st
+
+gabung = pd.DataFrame({"aktual": test,
+                       "ramalan": ramalan.loc[test.index, "seasonal_naive"]})
+st.line_chart(gabung)
+st.metric("MAPE", f"{mape(gabung['aktual'], gabung['ramalan']):.1f}%")</code></pre>
+  </div>
+
+  <h2 id="latihan">Latihan</h2>
+  <p>Pemakaian listrik sebuah pabrik roti per jam, September&ndash;November 2026. Buka <a href="latihan/latihan-time-series-listrik-mahasiswa.ipynb">Latihan Time Series</a> di Google Colab (File &rsaquo; Upload notebook). Sel persiapan di notebook membuat file datanya; file yang sama ada di <a href="data/listrik_pabrik.csv">listrik_pabrik.csv</a>.</p>
+  <ol>
+    <li>Baca data dengan <code>parse_dates</code>; jadikan waktu sebagai index.</li>
+    <li><code>asfreq("h")</code>: hitung jam yang hilang, lalu <code>interpolate()</code>.</li>
+    <li>Plot satu minggu dengan judul dan label sumbu.</li>
+    <li>Rata-rata kWh per jam dalam sehari: bar chart.</li>
+    <li><code>resample("D").sum()</code>: kWh harian; kapan oven baru mulai dipakai?</li>
+    <li>Forecast harian: train sampai 15 November, test 16&ndash;30 November; naive, seasonal naive, ma7; MAE dan MAPE.</li>
+    <li>Ramal 1&ndash;7 Desember dan beri rekomendasi metode.</li>
+  </ol>
+
+  <h2 id="rangkuman">Summary</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Tugas</th><th>Kode</th></tr></thead>
+    <tbody>
+      <tr><td>Membaca tanggal</td><td><code>pd.read_csv(..., parse_dates=["tanggal"], index_col="tanggal")</code></td></tr>
+      <tr><td>Satu baris per hari</td><td><code>asfreq("D"), interpolate()</code></td></tr>
+      <tr><td>Total per bulan</td><td><code>resample("ME").sum()</code></td></tr>
+      <tr><td>Nilai sebelumnya</td><td><code>shift(1), shift(7), diff()</code></td></tr>
+      <tr><td>Rata-rata bergerak</td><td><code>rolling(7).mean(), ewm(alpha=0.3).mean()</code></td></tr>
+      <tr><td>Ramalan satu hari</td><td><code>harian.shift(7), harian.rolling(7).mean().shift(1)</code></td></tr>
+      <tr><td>Error</td><td><code>MAE, MAPE pada periode test</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Selanjutnya</p>
+    <p>Minggu 13 (Selasa 22 Desember, Rabu 6 Januari): visualisasi data terstruktur (box plot, pie chart, heatmap), testing dan debugging.</p>
+  </div>
+
+  <div class="prevnext">
+    <a href="week11.html"><span class="dir">Sebelumnya</span>&larr; Minggu 11: Analisis Data dengan Pandas</a>
+    <a href="proyekakhir.html"><span class="dir">Terkait</span>Proyek Akhir: panduan &rarr;</a>
+  </div>
+  </div>
+  </div>
+</main>
+
+<footer class="page-footer">
+  <div class="footer-inner">
+    <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
+    <span>Halaman v1.0 &middot; 14 Desember 2026</span>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
