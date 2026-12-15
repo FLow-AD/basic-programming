@@ -1,8 +1,8 @@
 <!--
   proyekakhir.html
-  Version: 1.8
-  Date: 2026-12-02
-  Changes: v1.8 renames download files to lowercase kebab-case (e.g. kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf); Flo's request. v1.7 drops version numbers from download file names (stable links, e.g. kasus/Lembar_Kasus_Streamlit_Aplikasi_EOQ.pdf); Flo's request. v1.6 shifts the project calendar one week because the 24-25 November class did not take place: Tahap 1 pitch done 1-2 Desember, Tahap 2 due 8-9 Des, Tahap 3 due 15-16 Des, Tahap 4 and 5 due together at the Minggu 13 session, Tahap 6 and 7 unchanged; group callout updated; optional libraries now Pandas or Matplotlib (Minggu 11-13, NumPy is no longer taught); links the Panduan v1.3. v1.5 adds a Download link in the top navigation (new download.html); common Indonesian terms switched to English in the prose (code unchanged). v1.4 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v1.3 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v1.2 points the download link to the panduan with the updated title (Ph.D.). v1.1 renames "syarat minimal" to "syarat minimum" and points to the revised panduan PDF (no version line, Fira Sans). v1.0 first version. Final project briefing based on the revised 2025 briefing and the kickoff deck (v1.0): overview, groups, calendar, minimum requirements, seven stage sections with checklists and common mistakes, Gen-AI policy, assessment, downloads and FAQ. Group-formation deadline, topic registry, minimum requirements, pitch/demo timings and the Streamlit hosting option are proposals pending the lecturer's confirmation.
+  Version: 1.11
+  Date: 2026-12-14
+  Changes: v1.11 adds the Minggu 12 link to the top navigation (new week12.html, Time Series &amp; Visualisasi); no other change. v1.10 adds the Minggu 11 link to the top navigation (new week11.html, Analisis Data dengan Pandas); no other change. v1.9 replaces MORNING (the old LMS) with the Google Docs route: one Google Docs document and Drive folder per kelompok, questions as @-comments, class announcements in the Pusat Proyek Akhir document; Flo's request. v1.8 renames download files to lowercase kebab-case (e.g. kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf); Flo's request. v1.7 drops version numbers from download file names (stable links, e.g. kasus/Lembar_Kasus_Streamlit_Aplikasi_EOQ.pdf); Flo's request. v1.6 shifts the project calendar one week because the 24-25 November class did not take place: Tahap 1 pitch done 1-2 Desember, Tahap 2 due 8-9 Des, Tahap 3 due 15-16 Des, Tahap 4 and 5 due together at the Minggu 13 session, Tahap 6 and 7 unchanged; group callout updated; optional libraries now Pandas or Matplotlib (Minggu 11-13, NumPy is no longer taught); links the Panduan v1.3. v1.5 adds a Download link in the top navigation (new download.html); common Indonesian terms switched to English in the prose (code unchanged). v1.4 uses the English terms download/upload instead of unduh/unggah (Flo's request); no other change. v1.3 adds the Minggu 9 and Minggu 10 links to the top navigation, which now shows the weeks compactly (Minggu 1 2 ... 10, each with an aria-label) so all links fit on one row (style.css v2.9). v1.2 points the download link to the panduan with the updated title (Ph.D.). v1.1 renames "syarat minimal" to "syarat minimum" and points to the revised panduan PDF (no version line, Fira Sans). v1.0 first version. Final project briefing based on the revised 2025 briefing and the kickoff deck (v1.0): overview, groups, calendar, minimum requirements, seven stage sections with checklists and common mistakes, Gen-AI policy, assessment, downloads and FAQ. Group-formation deadline, topic registry, minimum requirements, pitch/demo timings and the Streamlit hosting option are proposals pending the lecturer's confirmation.
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -35,6 +35,8 @@
       <a class="wk" href="week08.html" aria-label="Minggu 8" title="Minggu 8">8</a>
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
+      <a class="wk" href="week11.html" aria-label="Minggu 11" title="Minggu 11">11</a>
+      <a class="wk" href="week12.html" aria-label="Minggu 12" title="Minggu 12">12</a>
       <a href="proyekakhir.html" aria-current="page">Proyek Akhir</a>
       <a href="download.html">Download</a>
     </nav>
@@ -75,7 +77,7 @@
   <div class="content">
 
   <h2 id="gambaran">Gambaran umum</h2>
-  <p>Final project adalah proyek <strong>kelompok</strong> untuk membuat program Python yang memecahkan masalah nyata di bidang Teknik Industri. Proyek dikerjakan bertahap selama tujuh minggu (Minggu 8 sampai 14), satu tahap per minggu, dan setiap tahap menghasilkan satu dokumen yang dikumpulkan di MORNING. Komponen <em>Diskusi Proyek &amp; Presentasi Akhir</em> bernilai <strong>50%</strong> dari nilai mata kuliah.</p>
+  <p>Final project adalah proyek <strong>kelompok</strong> untuk membuat program Python yang memecahkan masalah nyata di bidang Teknik Industri. Proyek dikerjakan bertahap selama tujuh minggu (Minggu 8 sampai 14), satu tahap per minggu, dan setiap tahap menghasilkan satu dokumen yang dikumpulkan di dokumen Google Docs kelompok. Komponen <em>Diskusi Proyek &amp; Presentasi Akhir</em> bernilai <strong>50%</strong> dari nilai mata kuliah.</p>
   <div class="callout">
     <p class="callout-title">Cara memakai halaman ini</p>
     <p>Baca bagian <a href="#kelompok">Kelompok</a> dan <a href="#syarat">Syarat minimum</a> dulu, lalu buka bagian tahap yang sedang Anda kerjakan. Contoh lengkap satu proyek kecil dari Tahap 1 sampai 7, dengan kode yang sudah dijalankan, ada di <a href="proyekakhir-contoh.html">halaman contoh</a>.</p>
@@ -100,7 +102,7 @@
   <ul>
     <li>Satu kelompok terdiri atas <strong>2&ndash;3 mahasiswa di shift yang sama</strong>. Tidak ada kelompok satu orang. Dengan 10 dan 13 mahasiswa per shift, hasilnya sekitar 4 dan 5 kelompok.</li>
     <li>Setiap kelompok didampingi <strong>satu asisten laboratorium</strong> sampai akhir proyek.</li>
-    <li>Setiap kelompok punya ruang <strong>MORNING</strong> sendiri. Tugas mingguan dikumpulkan di sana, dan pertanyaan kepada asisten diajukan di forum yang sama. Keaktifan dan progress di MORNING ikut dinilai.</li>
+    <li>Setiap kelompok punya satu <strong>dokumen Google Docs</strong> dan satu folder Google Drive yang dibagikan dosen. Hasil setiap tahap di-upload ke folder itu, lalu link-nya ditempel di bawah judul tahap di dokumen kelompok. Pertanyaan untuk asisten atau dosen ditulis sebagai komentar di dokumen yang sama dengan menyebut namanya (<code>@nama</code>), sehingga ia mendapat email. Pengumuman untuk semua kelompok ada di dokumen <strong>Pusat Proyek Akhir</strong>. Keaktifan dan progress di dokumen kelompok ikut dinilai.</li>
     <li>Ada kendala dalam kelompok atau anggota yang mundur? Sampaikan segera kepada asisten atau dosen pengampu.</li>
   </ul>
   <div class="callout">
@@ -171,7 +173,7 @@
     <li><strong>Batasan dan asumsi</strong>: batas proyek, ditentukan secara kritis.</li>
     <li><strong>Data/input</strong> (primer atau sekunder) dan <strong>output</strong> yang diterima pengguna.</li>
   </ul>
-  <p><strong>Dikumpulkan di MORNING.</strong> Dokumen proposal, lalu pitch ±5 menit dan tanya jawab ±3 menit di sesi 1&ndash;2 Desember. Proposal harus disetujui dosen sebelum lanjut ke Tahap 2.</p>
+  <p><strong>Dikumpulkan di dokumen kelompok.</strong> Dokumen proposal, lalu pitch ±5 menit dan tanya jawab ±3 menit di sesi 1&ndash;2 Desember. Proposal harus disetujui dosen sebelum lanjut ke Tahap 2.</p>
   <details class="ref-block">
     <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
@@ -216,7 +218,7 @@
     <li><strong>Flowchart standar</strong>: terminator (mulai/selesai), jajargenjang (input/output), persegi (proses), belah ketupat (keputusan).</li>
     <li><strong>Anotasi</strong> pada setiap langkah: simbol yang dipakai, data type, dan fungsi beserta argumennya.</li>
   </ul>
-  <p><strong>Dikumpulkan di MORNING.</strong> Flowchart dan tabel anotasi. Keduanya harus disetujui asisten sebelum Anda mulai menulis kode.</p>
+  <p><strong>Dikumpulkan di dokumen kelompok.</strong> Flowchart dan tabel anotasi. Keduanya harus disetujui asisten sebelum Anda mulai menulis kode.</p>
   <details class="ref-block">
     <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
@@ -260,7 +262,7 @@
     <li><strong>Penjelasan kesesuaian</strong> kode dengan flowchart Tahap 2 (tabel: baris/fungsi pada kode dan langkah flowchart yang diwakilinya).</li>
     <li><strong>Pernyataan kontribusi</strong> setiap anggota (siapa mengerjakan bagian mana).</li>
   </ul>
-  <p><strong>Dikumpulkan di MORNING.</strong> Laporan berisi tiga hal di atas, beserta surat pernyataan penggunaan Gen-AI di halaman terakhir.</p>
+  <p><strong>Dikumpulkan di dokumen kelompok.</strong> Laporan berisi tiga hal di atas, beserta surat pernyataan penggunaan Gen-AI di halaman terakhir.</p>
   <details class="ref-block">
     <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
@@ -292,7 +294,7 @@
     <li>Penjelasan singkat fungsi tiap elemen.</li>
     <li>Semua input dan output dari Tahap 1&ndash;2 harus muncul pada rancangan.</li>
   </ul>
-  <p><strong>Dikumpulkan di MORNING.</strong> Gambar rancangan beserta penjelasannya.</p>
+  <p><strong>Dikumpulkan di dokumen kelompok.</strong> Gambar rancangan beserta penjelasannya.</p>
   <details class="ref-block">
     <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
@@ -333,7 +335,7 @@
     <li><strong>Screenshot</strong> UI saat program berjalan.</li>
     <li>Pernyataan kontribusi setiap anggota.</li>
   </ul>
-  <p><strong>Dikumpulkan di MORNING.</strong> Kode, screenshot, dan pernyataan kontribusi.</p>
+  <p><strong>Dikumpulkan di dokumen kelompok.</strong> Kode, screenshot, dan pernyataan kontribusi.</p>
   <details class="ref-block">
     <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
@@ -371,7 +373,7 @@ st.write('Anda memilih:', bentuk)</code></pre>
     <li><strong>Tabel perubahan</strong>: apa yang diubah dan alasannya.</li>
     <li><strong>Kode final</strong> setelah perbaikan.</li>
   </ul>
-  <p><strong>Dikumpulkan di MORNING.</strong> Tabel testing, tabel perubahan beserta alasannya, dan kode final.</p>
+  <p><strong>Dikumpulkan di dokumen kelompok.</strong> Tabel testing, tabel perubahan beserta alasannya, dan kode final.</p>
   <details class="ref-block">
     <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
@@ -421,7 +423,7 @@ st.write('Anda memilih:', bentuk)</code></pre>
     <li>Fitur utama dan bagaimana UI membantu pengguna.</li>
     <li>Satu bagian tentang tantangan dan cara kelompok mengatasinya.</li>
   </ul>
-  <p><strong>Dikumpulkan di MORNING.</strong> Setiap kelompok: demo ±10 menit dan tanya jawab ±5 menit. Setelah presentasi, kumpulkan <strong>laporan akhir</strong> (Tahap 1&ndash;6) beserta revisi dari masukan presentasi.</p>
+  <p><strong>Dikumpulkan di dokumen kelompok.</strong> Setiap kelompok: demo ±10 menit dan tanya jawab ±5 menit. Setelah presentasi, kumpulkan <strong>laporan akhir</strong> (Tahap 1&ndash;6) beserta revisi dari masukan presentasi.</p>
   <details class="ref-block">
     <summary>Checklist sebelum mengumpulkan</summary>
     <div class="ref-body">
@@ -475,7 +477,7 @@ st.write('Anda memilih:', bentuk)</code></pre>
     <li>Kualitas program: benar, input divalidasi, kode rapi dan berkomentar.</li>
     <li>Kemudahan pakai interface.</li>
     <li>Demo dan jawaban pada presentasi, termasuk pertanyaan per anggota.</li>
-    <li>Keaktifan dan progress di MORNING, serta kontribusi tiap anggota.</li>
+    <li>Keaktifan dan progress di dokumen kelompok, serta kontribusi tiap anggota.</li>
   </ul>
   <p>Bobot dan rubrik rinci tiap tahap dibagikan terpisah.</p>
 
@@ -523,7 +525,7 @@ st.write('Anda memilih:', bentuk)</code></pre>
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v1.8 &middot; 2 Desember 2026</span>
+    <span>Halaman v1.11 &middot; 14 Desember 2026</span>
   </div>
 </footer>
 

@@ -1,8 +1,8 @@
 <!--
   week10.html
-  Version: 1.7
-  Date: 2026-12-02
-  Changes: v1.7 renames download files to lowercase kebab-case (e.g. kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf); Flo's request. v1.6 drops version numbers from download file names (stable links, e.g. kasus/Lembar_Kasus_Streamlit_Aplikasi_EOQ.pdf); Flo's request. v1.5 removes AI-writing patterns from the prose; code unchanged (Flo's request). v1.4 adds a Final project: Tahap 3 section (due before the 15-16 Desember session) and the Tahap 4-5 due date (together, before the Minggu 13 session); calendar shifted one week. v1.3 adds the Bahan minggu ini row, objectives with RPS Sub-CPMK, the Download link and English terms, and replaces Minggu lalu. v1.2 links the EOQ case sheet v1.3 and the Colab notebook v1.1, and the draft code renamed from app_draf.py to app_eoq.py (Flo's request); version labels removed from student download links; keluaran replaced by output. v1.1 uses the English terms download/upload instead of unduh/unggah (Flo's request). v1.0 first version. Built from the Build UI with Streamlit deck v2.1 (Flo's 2025 deck plus new material): bridge from flowcharts, running on a laptop and in Colab via a Cloudflare quick tunnel (replaces localtunnel), text/chart/table elements, widgets and their return types, the rerun model and session_state, the duplicate-widget error, sidebar/columns/metric, option_menu (sidebar_.py), cache_data, media, the drink-promo app, common errors, the EOQ discussion case (student sheet and draft code only) and Stage 4-5. Streamlit results come from streamlit.testing AppTest runs and real screenshots (Streamlit 1.67.0); the plain-Python snippet is run in Python 3.13.
+  Version: 1.10
+  Date: 2026-12-14
+  Changes: v1.10 adds the Minggu 12 link to the top navigation (new week12.html, Time Series &amp; Visualisasi); no other change. v1.9 corrects the duplicate-widget section: the error appears only when the widget type and all arguments are the same; one different argument (value, min_value, label) or placing one widget in st.sidebar is fine (re-tested in Streamlit 1.67 after Flo found duplicates that worked). v1.8 replaces MORNING (the old LMS) with the Google Docs route: one Google Docs document and Drive folder per kelompok, questions as @-comments, class announcements in the Pusat Proyek Akhir document; Flo's request. v1.7 renames download files to lowercase kebab-case (e.g. kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf); Flo's request. v1.6 drops version numbers from download file names (stable links); Flo's request. v1.5 removes AI-writing patterns from the prose; code unchanged (Flo's request). v1.4 adds a Final project: Tahap 3 section (due before the 15-16 Desember session) and the Tahap 4-5 due date (together, before the Minggu 13 session); calendar shifted one week. v1.3 adds the Bahan minggu ini row, objectives with RPS Sub-CPMK, the Download link and English terms, and replaces Minggu lalu. v1.2 links the EOQ case sheet v1.3 and the Colab notebook v1.1, and the draft code renamed from app_draf.py to app_eoq.py (Flo's request); version labels removed from student download links; keluaran replaced by output. v1.1 uses the English terms download/upload instead of unduh/unggah (Flo's request). v1.0 first version. Built from the Build UI with Streamlit deck v2.1 (Flo's 2025 deck plus new material): bridge from flowcharts, running on a laptop and in Colab via a Cloudflare quick tunnel (replaces localtunnel), text/chart/table elements, widgets and their return types, the rerun model and session_state, the duplicate-widget error, sidebar/columns/metric, option_menu (sidebar_.py), cache_data, media, the drink-promo app, common errors, the EOQ discussion case (student sheet and draft code only) and Stage 4-5. Streamlit results come from streamlit.testing AppTest runs and real screenshots (Streamlit 1.67.0); the plain-Python snippet is run in Python 3.13.
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -35,6 +35,8 @@
       <a class="wk" href="week08.html" aria-label="Minggu 8" title="Minggu 8">8</a>
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-current="page" aria-label="Minggu 10" title="Minggu 10">10</a>
+      <a class="wk" href="week11.html" aria-label="Minggu 11" title="Minggu 11">11</a>
+      <a class="wk" href="week12.html" aria-label="Minggu 12" title="Minggu 12">12</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
       <a href="download.html">Download</a>
     </nav>
@@ -313,6 +315,7 @@ biaya_b = st.number_input("Biaya")</code></pre>
     <div class="reveal-output is-error"><pre><code>StreamlitDuplicateElementId: There are multiple `number_input` elements
 with the same auto-generated ID.</code></pre></div>
   </div>
+  <p>Streamlit membuat ID widget dari jenis widget dan semua argumennya. Jika satu argumen berbeda (misalnya <code>value=10</code> dan <code>value=20</code>), jenis widget berbeda, atau satu widget di <code>st.sidebar</code>, tidak error. Dua widget yang sama di dua kolom <code>st.columns</code> atau di dalam looping tetap error.</p>
   <p>Perbaikan: beri <code>key</code> yang berbeda, atau (lebih disarankan) label yang berbeda dan jelas:</p>
   <div class="snippet">
     <pre><code>biaya_a = st.number_input("Biaya", key="biaya_pesan")
@@ -434,7 +437,7 @@ else:
     <thead><tr><th>Yang terlihat</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
     <tbody>
       <tr><td>ModuleNotFoundError: No module named 'streamlit_option_menu'</td><td>package tambahan belum dipasang</td><td><code>pip install streamlit-option-menu</code></td></tr>
-      <tr><td>StreamlitDuplicateElementId</td><td>dua widget sama persis</td><td>label berbeda, atau <code>key=</code></td></tr>
+      <tr><td>StreamlitDuplicateElementId</td><td>dua widget, jenis dan argumen sama</td><td>label berbeda, atau <code>key=</code></td></tr>
       <tr><td>ValueError: could not convert string to float: '2,5'</td><td>angka diketik di text_input</td><td>pakai <code>number_input</code></td></tr>
       <tr><td>Warning: to view this Streamlit app on a browser...</td><td>dijalankan dengan <code>python app.py</code></td><td><code>streamlit run app.py</code></td></tr>
       <tr><td>Hasil hilang setelah widget lain diubah</td><td>hasil hanya dibuat di dalam <code>if st.button</code></td><td>hitung tanpa tombol, atau <code>st.session_state</code></td></tr>
@@ -462,7 +465,7 @@ else:
   </div>
 
   <h2 id="tahap3">Final project: Tahap 3</h2>
-  <p>Tahap 3 menerjemahkan algoritma dan flowchart Tahap 2 yang sudah disetujui asisten menjadi kode Python (lihat <a href="proyekakhir.html#tahap3">Proyek Akhir, Tahap 3</a>). Dikumpulkan di MORNING <strong>sebelum sesi 15&ndash;16 Desember</strong>.</p>
+  <p>Tahap 3 menerjemahkan algoritma dan flowchart Tahap 2 yang sudah disetujui asisten menjadi kode Python (lihat <a href="proyekakhir.html#tahap3">Proyek Akhir, Tahap 3</a>). Dikumpulkan di dokumen kelompok <strong>sebelum sesi 15&ndash;16 Desember</strong>.</p>
   <ul>
     <li>Kode lengkap dengan komentar yang menjelaskan <strong>tujuan</strong> tiap bagian, bukan mengulang kodenya.</li>
     <li>Tabel kesesuaian: setiap fungsi atau bagian penting kode dan langkah flowchart Tahap 2 yang diwakilinya.</li>
@@ -502,7 +505,7 @@ else:
 
   <div class="prevnext">
     <a href="week09.html"><span class="dir">Sebelumnya</span>&larr; Minggu 9: Algoritma &amp; Flowchart</a>
-    <a href="proyekakhir.html"><span class="dir">Terkait</span>Proyek Akhir: panduan &rarr;</a>
+    <a href="week11.html"><span class="dir">Selanjutnya</span>Minggu 11: Analisis Data dengan Pandas &rarr;</a>
   </div>
   </div>
   </div>
@@ -511,7 +514,7 @@ else:
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v1.7 &middot; 2 Desember 2026</span>
+    <span>Halaman v1.10 &middot; 14 Desember 2026</span>
   </div>
 </footer>
 

@@ -1,8 +1,8 @@
 <!--
   download.html
-  Version: 1.4
-  Date: 2026-12-02
-  Changes: v1.4 renames download files to lowercase kebab-case (e.g. kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf); Flo's request. v1.3 drops version numbers from download file names (stable links, e.g. kasus/Lembar_Kasus_Streamlit_Aplikasi_EOQ.pdf); Flo's request. v1.2 links the Lembar Kasus EOQ v1.5 and Tutup Galon v1.6 (AI-writing patterns removed). v1.1 links the Panduan Final Project v1.3 (shifted calendar). v1.0 first version: one page listing every file students can download from the site, grouped by week and Proyek Akhir, with type and size (Flo's request).
+  Version: 1.7
+  Date: 2026-12-14
+  Changes: v1.7 adds a Minggu 12 section (Latihan Time Series notebook; permintaan_galon.csv, listrik_pabrik.csv) and the Minggu 12 link in the top navigation. v1.6 adds a Minggu 11 section (Latihan Pandas notebook; produksi.csv, produk.csv, pengiriman.csv, kurir.csv) and the Minggu 11 link in the top navigation. v1.5 updates file sizes after the Panduan v1.4 and Lembar Kasus EOQ v1.6 / Tutup Galon v1.7 (Google Docs route instead of MORNING). v1.4 renames download files to lowercase kebab-case (e.g. kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf); Flo's request. v1.3 drops version numbers from download file names (stable links, e.g. kasus/Lembar_Kasus_Streamlit_Aplikasi_EOQ.pdf); Flo's request. v1.2 links the Lembar Kasus EOQ v1.5 and Tutup Galon v1.6 (AI-writing patterns removed). v1.1 links the Panduan Final Project v1.3 (shifted calendar). v1.0 first version: one page listing every file students can download from the site, grouped by week and Proyek Akhir, with type and size (Flo's request).
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -35,6 +35,8 @@
       <a class="wk" href="week08.html" aria-label="Minggu 8" title="Minggu 8">8</a>
       <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
+      <a class="wk" href="week11.html" aria-label="Minggu 11" title="Minggu 11">11</a>
+      <a class="wk" href="week12.html" aria-label="Minggu 12" title="Minggu 12">12</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
       <a href="download.html" aria-current="page">Download</a>
     </nav>
@@ -95,13 +97,41 @@
   </table>
   </div>
 
+  <h2 id="minggu-11">Minggu 11: Analisis Data dengan Pandas</h2>
+  <p>Penjelasan lengkap ada di <a href="week11.html">halaman Minggu 11</a>.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>File</th><th>Jenis</th><th>Ukuran</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td><a href="latihan/latihan-pandas-pengiriman-mahasiswa.ipynb">Latihan Pandas</a></td><td>IPYNB</td><td>29 KB</td><td>Notebook latihan data pengiriman barang; buka di Google Colab</td></tr>
+      <tr><td><a href="data/produksi.csv">produksi.csv</a></td><td>CSV</td><td>5 KB</td><td>Data kasus produksi roti (120 baris) untuk contoh di halaman Minggu 11</td></tr>
+      <tr><td><a href="data/produk.csv">produk.csv</a></td><td>CSV</td><td>1 KB</td><td>Harga jual dan biaya per unit, untuk contoh merge</td></tr>
+      <tr><td><a href="data/pengiriman.csv">pengiriman.csv</a></td><td>CSV</td><td>6 KB</td><td>Data latihan: 150 pengiriman barang</td></tr>
+      <tr><td><a href="data/kurir.csv">kurir.csv</a></td><td>CSV</td><td>1 KB</td><td>Data latihan: tarif per kg tiap kurir</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="minggu-12">Minggu 12: Time Series &amp; Visualisasi</h2>
+  <p>Penjelasan lengkap ada di <a href="week12.html">halaman Minggu 12</a>.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>File</th><th>Jenis</th><th>Ukuran</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td><a href="latihan/latihan-time-series-listrik-mahasiswa.ipynb">Latihan Time Series</a></td><td>IPYNB</td><td>83 KB</td><td>Notebook latihan data listrik pabrik per jam; buka di Google Colab</td></tr>
+      <tr><td><a href="data/permintaan_galon.csv">permintaan_galon.csv</a></td><td>CSV</td><td>13 KB</td><td>Data kasus permintaan galon harian (2 tahun) untuk contoh di halaman Minggu 12</td></tr>
+      <tr><td><a href="data/listrik_pabrik.csv">listrik_pabrik.csv</a></td><td>CSV</td><td>48 KB</td><td>Data latihan: pemakaian listrik pabrik per jam</td></tr>
+    </tbody>
+  </table>
+  </div>
+
   <h2 id="proyek-akhir">Proyek Akhir</h2>
   <p>Penjelasan lengkap ada di <a href="proyekakhir.html">halaman Proyek Akhir</a>.</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th>File</th><th>Jenis</th><th>Ukuran</th><th>Isi</th></tr></thead>
     <tbody>
-      <tr><td><a href="proyek/panduan-final-project.pdf">Panduan Final Project</a></td><td>PDF</td><td>226 KB</td><td>Aturan, kalender, lembar kerja tiap tahap, dan contoh</td></tr>
+      <tr><td><a href="proyek/panduan-final-project.pdf">Panduan Final Project</a></td><td>PDF</td><td>228 KB</td><td>Aturan, kalender, lembar kerja tiap tahap, dan contoh</td></tr>
       <tr><td><a href="proyek/pernyataan-penggunaan-gen-ai.docx">Pernyataan Penggunaan Gen-AI</a></td><td>DOCX</td><td>18 KB</td><td>Formulir yang dilampirkan pada setiap laporan tahap</td></tr>
       <tr><td><a href="proyek/contoh/bidang.py">bidang.py</a></td><td>PY</td><td>1 KB</td><td>Contoh proyek: fungsi luas dan keliling (Tahap 3)</td></tr>
       <tr><td><a href="proyek/contoh/main_terminal.py">main_terminal.py</a></td><td>PY</td><td>1 KB</td><td>Contoh proyek: program utama versi terminal (Tahap 3 dan 6)</td></tr>
@@ -115,7 +145,7 @@
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v1.4 &middot; 2 Desember 2026</span>
+    <span>Halaman v1.7 &middot; 14 Desember 2026</span>
   </div>
 </footer>
 
