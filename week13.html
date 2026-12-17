@@ -1,0 +1,547 @@
+<!--
+  week13.html
+  Version: 1.0
+  Date: 2026-12-17
+  Changes: v1.0 first version. Built from the deck 13_Visualisasi_dan_Testing v2.0 (last teaching session, held twice: Jumat 18 and Selasa 22 Desember 2026 for both shifts; Minggu 14 is presentations only): choosing a chart, box plot, histogram, pie vs bar, heatmap, scatter with regression on the Minggu 11 bakery data (charts in img/week13/), common chart errors (labels= to tick_labels=, Matplotlib 3.11), testing vs debugging, test table, assert, reading a traceback, error types, try/except, debugging strategy, Tahap 6-7, remaining calendar, and the Latihan Visualisasi dan Testing notebook. Snippets run in Python 3.13 with pandas 3.0.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minggu 13: Visualisasi &amp; Testing &middot; Pemrograman Komputer</title>
+<meta name="description" content="Pertemuan terakhir: box plot, histogram, pie, heatmap, scatter dengan regresi, testing dan debugging (tabel testing, assert, traceback, try/except), dan Tahap 6-7 final project.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#konten">Langsung ke konten</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="course-code">IEC304202223</span>
+      <a href="index.html">Pemrograman Komputer</a>
+    </div>
+    <nav class="top-nav" aria-label="Navigasi utama">
+      <a href="index.html">Silabus</a>
+      <span class="nav-label">Minggu</span>
+      <a class="wk" href="week01.html" aria-label="Minggu 1" title="Minggu 1">1</a>
+      <a class="wk" href="week02.html" aria-label="Minggu 2" title="Minggu 2">2</a>
+      <a class="wk" href="week03.html" aria-label="Minggu 3" title="Minggu 3">3</a>
+      <a class="wk" href="week04.html" aria-label="Minggu 4" title="Minggu 4">4</a>
+      <a class="wk" href="week05.html" aria-label="Minggu 5" title="Minggu 5">5</a>
+      <a class="wk" href="week06.html" aria-label="Minggu 6" title="Minggu 6">6</a>
+      <a class="wk" href="week07.html" aria-label="Minggu 7" title="Minggu 7">7</a>
+      <a class="wk" href="week08.html" aria-label="Minggu 8" title="Minggu 8">8</a>
+      <a class="wk" href="week09.html" aria-label="Minggu 9" title="Minggu 9">9</a>
+      <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
+      <a class="wk" href="week11.html" aria-label="Minggu 11" title="Minggu 11">11</a>
+      <a class="wk" href="week12.html" aria-label="Minggu 12" title="Minggu 12">12</a>
+      <a class="wk" href="week13.html" aria-current="page" aria-label="Minggu 13" title="Minggu 13">13</a>
+      <a href="proyekakhir.html">Proyek Akhir</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
+  </div>
+</header>
+
+<main id="konten">
+  <div class="page-head">
+    <p class="eyebrow">Minggu 13 &middot; 18 &amp; 22 Desember 2026</p>
+    <h1>Visualisasi &amp; Testing</h1>
+    <p class="subtitle">Pertemuan terakhir: grafik untuk data terstruktur, lalu testing dan debugging untuk Tahap 6 final project.</p>
+    <!-- bahan:start -->
+    <nav class="bahan" aria-label="Bahan minggu ini">
+      <span class="bahan-label">Bahan minggu ini</span>
+      <a href="#tabel-testing">Tabel testing</a>
+      <a href="#tahap6">Tahap 6 dan 7</a>
+      <a href="#latihan">Latihan</a>
+      <a href="latihan/latihan-visualisasi-testing-mahasiswa.ipynb">Latihan Visualisasi dan Testing<span class="ext">IPYNB</span></a>
+      <a href="data/produksi.csv">produksi.csv<span class="ext">CSV</span></a>
+      <a class="all" href="download.html#minggu-13">Semua download &rarr;</a>
+    </nav>
+    <section class="tujuan" aria-label="Tujuan pembelajaran">
+      <p class="tujuan-title">Setelah pertemuan ini, Anda mampu:</p>
+      <ul>
+      <li>memilih grafik yang sesuai dengan pertanyaan tentang data;</li>
+      <li>membuat box plot, histogram, heatmap, dan scatter dengan garis regresi;</li>
+      <li>menyusun tabel testing dengan kasus normal, batas, nol, dan salah, lalu menulis <code>assert</code>;</li>
+      <li>membaca traceback dan memperbaiki error serta bug logika.</li>
+      </ul>
+      <details>
+        <summary>Kaitan dengan RPS: Sub-CPMK 06, 08, 12</summary>
+        <ul>
+        <li><strong>Sub-CPMK 06</strong>: Mahasiswa mampu secara aktif berdiskusi dalam melakukan tugas kelompok dan menunjukkan kontribusinya dalam kelompok.</li>
+        <li><strong>Sub-CPMK 08</strong>: Mahasiswa mampu mendemonstrasikan operasi matematika, struktur data, pernyataan kondisi, pengulangan, dan fungsi dengan membuat program aplikasi berbasis web.</li>
+        <li><strong>Sub-CPMK 12</strong>: Mahasiswa mampu mendeteksi, menyimpulkan, merumuskan, dan memecahkan permasalahan dengan bantuan bahasa pemrograman Python, serta menggunakan ilmu yang telah dipelajari.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- bahan:end -->
+  </div>
+
+  <div class="cols">
+  <aside class="sidenav">
+  <nav class="toc" aria-label="Daftar isi">
+    <p class="toc-title">Daftar isi</p>
+    <ol>
+      <li><a href="#sesi">Sesi ini</a></li>
+      <li><a href="#memilih">Memilih grafik</a></li>
+      <li><a href="#boxplot">Box plot</a></li>
+      <li><a href="#histogram">Histogram</a></li>
+      <li><a href="#pie">Pie atau bar?</a></li>
+      <li><a href="#heatmap">Heatmap</a></li>
+      <li><a href="#scatter">Scatter dan regresi</a></li>
+      <li><a href="#kesalahan-grafik">Kesalahan umum grafik</a></li>
+      <li><a href="#testing">Testing dan debugging</a></li>
+      <li><a href="#tabel-testing">Tabel testing</a></li>
+      <li><a href="#assert">assert: test otomatis</a></li>
+      <li><a href="#traceback">Membaca traceback</a></li>
+      <li><a href="#jenis-error">Jenis error</a></li>
+      <li><a href="#validasi">Validasi input: try/except</a></li>
+      <li><a href="#strategi">Strategi debugging</a></li>
+      <li><a href="#tahap6">Final project: Tahap 6 dan 7</a></li>
+      <li><a href="#kalender">Kalender sisa</a></li>
+      <li><a href="#latihan">Latihan</a></li>
+      <li><a href="#rangkuman">Summary</a></li>
+    </ol>
+  </nav>
+  </aside>
+  <div class="content">
+
+  <h2 id="sesi">Sesi ini</h2>
+  <p>Pertemuan kuliah terakhir. Materi yang sama diberikan <strong>dua kali</strong>: <strong>Jumat 18 Desember</strong> dan <strong>Selasa 22 Desember 2026</strong>. Mahasiswa kedua shift cukup mengikuti salah satu.</p>
+  <ol>
+    <li><strong>Visualisasi data terstruktur</strong>: box plot, histogram, pie dan bar, heatmap, scatter dengan regresi.</li>
+    <li><strong>Testing dan debugging</strong>: tabel testing, <code>assert</code>, membaca traceback, <code>try/except</code>.</li>
+    <li><strong>Final project</strong>: Tahap 6 (Testing) dan Tahap 7 (Presentasi).</li>
+    <li><strong>Latihan</strong> di Colab.</li>
+  </ol>
+  <div class="callout">
+    <p class="callout-title">Final project</p>
+    <p>Tahap 4 dan 5 dikumpulkan di dokumen kelompok <strong>sebelum sesi 22 Desember</strong> (semua kelompok). Minggu 14 (12&ndash;13 Januari 2027) hanya presentasi final project.</p>
+  </div>
+
+  <h2 id="memilih">Memilih grafik</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Pertanyaan</th><th>Grafik</th><th>Matplotlib</th></tr></thead>
+    <tbody>
+      <tr><td>Bagaimana sebaran nilai dan outlier per kelompok?</td><td>Box plot</td><td><code>ax.boxplot()</code></td></tr>
+      <tr><td>Bagaimana bentuk distribusi satu variabel?</td><td>Histogram</td><td><code>ax.hist()</code></td></tr>
+      <tr><td>Berapa bagian dari keseluruhan?</td><td>Pie (sedikit kategori) atau bar</td><td><code>ax.pie(), ax.bar()</code></td></tr>
+      <tr><td>Bagaimana nilai di setiap kombinasi dua kategori?</td><td>Heatmap</td><td><code>ax.imshow()</code></td></tr>
+      <tr><td>Apakah dua variabel angka berhubungan?</td><td>Scatter (+ regresi)</td><td><code>ax.scatter()</code></td></tr>
+      <tr><td>Bagaimana nilai berubah dari waktu ke waktu?</td><td>Line</td><td><code>ax.plot()</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Data: <a href="data/produksi.csv">produksi.csv</a> dari Minggu 11 (pabrik roti, 3 mesin, 2 shift), setelah dibersihkan:</p>
+  <div class="snippet">
+    <pre><code>import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("produksi.csv")
+df["downtime_menit"] = pd.to_numeric(df["downtime_menit"], errors="coerce")
+df = df.dropna()
+df["persen_cacat"] = df["jumlah_cacat"] / df["jumlah_produksi"] * 100</code></pre>
+  </div>
+
+  <h2 id="boxplot">Box plot</h2>
+  <div class="snippet">
+    <pre><code>data = [df.loc[df["mesin"] == m, "persen_cacat"] for m in ["M1", "M2", "M3"]]
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.boxplot(data, tick_labels=["M1", "M2", "M3"], showmeans=True)
+ax.set_ylabel("Persen cacat (%)")
+ax.set_title("Persen cacat per mesin")
+plt.show()</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="img/week13/boxplot.png" alt="Box plot persen cacat M1, M2, M3; kotak M3 jauh lebih tinggi" width="560" loading="lazy">
+    <figcaption>M3 lebih tinggi dari M1 dan M2 di seluruh sebarannya.</figcaption>
+  </figure>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Bagian</th><th>Arti</th></tr></thead>
+    <tbody>
+      <tr><td>Garis di dalam kotak / segitiga hijau</td><td>median / rata-rata</td></tr>
+      <tr><td>Kotak</td><td>Q1 sampai Q3: 50% data di tengah</td></tr>
+      <tr><td>Kumis dan titik</td><td>rentang data dan outlier</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Box plot tidak menampilkan modus. <code>tick_labels=</code> menggantikan <code>labels=</code> (error di Matplotlib 3.11); untuk box plot mendatar pakai <code>orientation="horizontal"</code>.</p>
+
+  <h2 id="histogram">Histogram</h2>
+  <div class="snippet">
+    <pre><code>hitung, batas = np.histogram(df["persen_cacat"], bins=5)
+print(hitung, batas.round(1))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>[11 45 34 18  9] [0.8 2.1 3.4 4.7 6.  7.2]</code></pre></div>
+      <p class="reveal-note">np.histogram menghitung isi setiap kelas (bins); ax.hist menggambarnya.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>fig, ax = plt.subplots(figsize=(6, 2.8))
+ax.hist(df["persen_cacat"], bins=12, edgecolor="white")
+rata = df["persen_cacat"].mean()
+ax.axvline(rata, color="red", linestyle="--", label="rata-rata")
+ax.set_xlabel("Persen cacat (%)")
+ax.set_ylabel("Frekuensi")
+ax.legend()
+plt.show()</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="img/week13/hist.png" alt="Histogram persen cacat dengan garis rata-rata merah" width="600" loading="lazy">
+    <figcaption>Dua puncak: M1 dan M2 sekitar 3%, M3 sekitar 5%. Histogram gabungan bisa menyembunyikan kelompok.</figcaption>
+  </figure>
+
+  <h2 id="pie">Pie atau bar?</h2>
+  <div class="snippet">
+    <pre><code>jumlah = df["produk"].value_counts()
+fig, axes = plt.subplots(1, 2, figsize=(8, 3))
+axes[0].pie(jumlah, labels=jumlah.index, autopct="%1.1f%%")
+axes[0].set_title("Pie")
+axes[1].bar(jumlah.index, jumlah.values)
+axes[1].set_title("Bar")
+plt.show()</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="img/week13/piebar.png" alt="Pie dan bar chart jumlah shift per produk: Donat, Roti Manis, Roti Tawar" width="700" loading="lazy">
+    <figcaption>Pie hanya untuk sedikit kategori (2&ndash;5) yang membentuk satu keseluruhan; untuk membandingkan, bar lebih jelas.</figcaption>
+  </figure>
+
+  <h2 id="heatmap">Heatmap</h2>
+  <div class="snippet">
+    <pre><code>tabel = df.pivot_table(index="mesin", columns="shift",
+                       values="persen_cacat", aggfunc="mean")
+fig, ax = plt.subplots(figsize=(4.4, 2.8))
+im = ax.imshow(tabel, cmap="Reds")
+ax.set_xticks(range(len(tabel.columns)), labels=tabel.columns)
+ax.set_yticks(range(len(tabel.index)), labels=tabel.index)
+for i in range(len(tabel.index)):
+    for j in range(len(tabel.columns)):
+        ax.text(j, i, f"{tabel.iloc[i, j]:.1f}", ha="center", va="center")
+fig.colorbar(im, label="% cacat")
+plt.show()</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="img/week13/heatmap.png" alt="Heatmap persen cacat mesin kali shift; M3 shift Siang paling gelap" width="420" loading="lazy">
+    <figcaption>pivot_table menyusun rata-rata menjadi tabel mesin &times; shift. Paling gelap: M3 shift Siang.</figcaption>
+  </figure>
+
+  <h2 id="scatter">Scatter dan regresi</h2>
+  <div class="snippet">
+    <pre><code>from scipy import stats
+
+hasil = stats.linregress(df["downtime_menit"], df["persen_cacat"])
+print(round(hasil.slope, 3), round(hasil.intercept, 2), round(hasil.rvalue, 2))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>0.041 3.05 0.37</code></pre></div>
+      <p class="reveal-note">slope, intercept, dan korelasi r. r sekitar 0,37: hubungan lemah sampai sedang.</p>
+    </details>
+  </div>
+  <div class="snippet">
+    <pre><code>warna = df["mesin"].map({"M1": "tab:blue", "M2": "tab:green", "M3": "tab:red"})
+fig, ax = plt.subplots(figsize=(6, 2.9))
+ax.scatter(df["downtime_menit"], df["persen_cacat"], s=14, c=warna)
+x = np.array([0, 60])
+ax.plot(x, hasil.intercept + hasil.slope * x, color="black")
+ax.set_xlabel("Downtime (menit)")
+ax.set_ylabel("Persen cacat (%)")
+plt.show()</code></pre>
+  </div>
+  <figure class="figure">
+    <img src="img/week13/scatter.png" alt="Scatter downtime terhadap persen cacat, warna per mesin, dengan garis regresi" width="600" loading="lazy">
+    <figcaption>Biru M1, hijau M2, merah M3. M3 tinggi di keduanya: korelasi belum tentu sebab-akibat.</figcaption>
+  </figure>
+
+  <h2 id="kesalahan-grafik">Kesalahan umum grafik</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Akibat</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>boxplot(..., labels=[...])</code></td><td>TypeError di Matplotlib 3.11</td><td><code>tick_labels=[...]</code></td></tr>
+      <tr><td><code>plt.ylabel(Density function)</code></td><td>SyntaxError (tanpa tanda kutip)</td><td><code>plt.ylabel("Density")</code></td></tr>
+      <tr><td><code>boxplot(..., vert=False)</code></td><td>peringatan deprecated</td><td><code>orientation="horizontal"</code></td></tr>
+      <tr><td><code>pie dengan 10 kategori</code></td><td>potongan kecil tidak terbaca</td><td><code>bar chart, urutkan nilainya</code></td></tr>
+      <tr><td><code>tanpa judul dan label sumbu</code></td><td>pembaca menebak satuan</td><td><code>ax.set_title(), set_xlabel()</code></td></tr>
+      <tr><td><code>file .py tanpa plt.show()</code></td><td>grafik tidak muncul</td><td><code>plt.show() atau fig.savefig()</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Untuk laporan final project: <code>fig.savefig("grafik.png", dpi=150, bbox_inches="tight")</code>.</p>
+
+  <h2 id="testing">Testing dan debugging</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Testing</th><th>Debugging</th></tr></thead>
+    <tbody>
+      <tr><td>Tujuan</td><td>menemukan bahwa program salah</td><td>menemukan mengapa salah, lalu memperbaiki</td></tr>
+      <tr><td>Kapan</td><td>setelah fungsi ditulis, dan setiap kali kode diubah</td><td>setelah test gagal atau ada error</td></tr>
+      <tr><td>Alat</td><td>tabel testing, assert</td><td>traceback, print, desk check</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Jenis kasus uji untuk setiap fungsi, misalnya diskon kasir (10% jika total &ge; 100.000):</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Jenis</th><th>Contoh</th></tr></thead>
+    <tbody>
+      <tr><td>Normal</td><td>total 50.000 dan 150.000</td></tr>
+      <tr><td>Batas</td><td>total tepat 100.000 (dan 99.999)</td></tr>
+      <tr><td>Kosong / nol</td><td>total 0</td></tr>
+      <tr><td>Salah</td><td>total negatif, atau teks "abc"</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="tabel-testing">Tabel testing</h2>
+  <div class="snippet">
+    <pre><code>def hitung_bayar(total):
+    if total &gt; 100000:
+        diskon = total * 0.1
+    else:
+        diskon = 0
+    return total - diskon</code></pre>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>No</th><th>Input total</th><th>Diharapkan</th><th>Hasil</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>50000</code></td><td><code>50000</code></td><td><code>50000</code></td><td>Lulus</td></tr>
+      <tr><td>2</td><td><code>100000</code></td><td><code>90000</code></td><td><code>100000</code></td><td><strong>Gagal</strong></td></tr>
+      <tr><td>3</td><td><code>150000</code></td><td><code>135000</code></td><td><code>135000.0</code></td><td>Lulus</td></tr>
+      <tr><td>4</td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td>Lulus</td></tr>
+      <tr><td>5</td><td><code>-5000</code></td><td><code>ditolak</code></td><td><code>-5000</code></td><td><strong>Gagal</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Kolom Hasil diisi dengan menjalankan fungsinya. Test <strong>batas</strong> menemukan bug: aturan berlaku jika total &ge; 100.000, kode menulis <code>&gt;</code>. Input negatif juga belum ditolak.</p>
+
+  <h2 id="assert">assert: test otomatis</h2>
+  <div class="snippet">
+    <pre><code>def test_hitung_bayar():
+    assert hitung_bayar(50000) == 50000
+    assert hitung_bayar(100000) == 90000, "batas 100.000"
+    assert hitung_bayar(150000) == 135000
+    assert hitung_bayar(0) == 0
+    print("Semua test lulus")
+
+test_hitung_bayar()</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>AssertionError: batas 100.000</code></pre></div>
+      <p class="reveal-note">Dijalankan dengan fungsi yang salah: berhenti di assert yang gagal, dengan pesannya.</p>
+    </details>
+  </div>
+  <p>Setelah diperbaiki (<code>&gt;=</code>, dan input negatif ditolak):</p>
+  <div class="snippet">
+    <pre><code>def hitung_bayar(total):
+    if total &lt; 0:
+        raise ValueError("total tidak boleh negatif")
+    if total &gt;= 100000:
+        diskon = total * 0.1
+    else:
+        diskon = 0
+    return total - diskon</code></pre>
+  </div>
+  <div class="snippet">
+    <pre><code>def test_hitung_bayar():
+    assert hitung_bayar(50000) == 50000
+    assert hitung_bayar(100000) == 90000, "batas 100.000"
+    assert hitung_bayar(150000) == 135000
+    assert hitung_bayar(0) == 0
+    print("Semua test lulus")
+
+test_hitung_bayar()</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>Semua test lulus</code></pre></div>
+      <p class="reveal-note">Jalankan lagi semua test setiap kali kode diubah. Fungsi bernama test_... juga bisa dijalankan dengan pytest.</p>
+    </details>
+  </div>
+
+  <h2 id="traceback">Membaca traceback</h2>
+  <div class="snippet">
+    <p class="snippet-label">app.py</p>
+    <pre><code>def rata_rata(data):
+    return sum(data) / len(data)
+
+def laporan(mesin):
+    cacat = {"M1": [12, 9], "M2": []}
+    return rata_rata(cacat[mesin])
+
+print(laporan("M2"))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output is-error"><pre><code>Traceback (most recent call last):
+  File "app.py", line 8, in &lt;module&gt;
+    print(laporan("M2"))
+          ~~~~~~~^^^^^^
+  File "app.py", line 6, in laporan
+    return rata_rata(cacat[mesin])
+  File "app.py", line 2, in rata_rata
+    return sum(data) / len(data)
+           ~~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero</code></pre></div>
+    </details>
+  </div>
+  <ol>
+    <li><strong>Baris terakhir</strong>: jenis error dan pesannya (<code>ZeroDivisionError</code>).</li>
+    <li><strong>Frame paling bawah</strong>: tempat error terjadi (line 2, di dalam <code>rata_rata</code>).</li>
+    <li><strong>Naik ke atas</strong>: siapa yang memanggil (<code>laporan("M2")</code>). Penyebabnya: list M2 kosong.</li>
+  </ol>
+
+  <h2 id="jenis-error">Jenis error</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pesan (Python 3.13)</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>if total &gt; 0</code></td><td><code>SyntaxError: expected ':' (&lt;string&gt;, line 1)</code></td><td>tanda : setelah if</td></tr>
+      <tr><td><code>print(totl)</code></td><td><code>NameError: name 'totl' is not defined</code></td><td>ejaan nama variabel</td></tr>
+      <tr><td><code>print("Total: " + 5)</code></td><td><code>TypeError: can only concatenate str (not "int") to str</code></td><td>str(5) atau f-string</td></tr>
+      <tr><td><code>int("2,5")</code></td><td><code>ValueError: invalid literal for int() with base 10: '2,5'</code></td><td>cek input; float("2.5")</td></tr>
+      <tr><td><code>x = 10 / 0</code></td><td><code>ZeroDivisionError: division by zero</code></td><td>cek pembagi sebelum membagi</td></tr>
+      <tr><td><code>harga = {"teh": 5}; harga["kopi"]</code></td><td><code>KeyError: 'kopi'</code></td><td>harga.get("kopi", 0)</td></tr>
+      <tr><td><code>data = [1, 2]; data[2]</code></td><td><code>IndexError: list index out of range</code></td><td>indeks terakhir = len(data) - 1</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Bug logika</p>
+    <p>Bug logika tidak punya pesan error: programnya jalan, hasilnya salah. Hanya testing yang menemukannya.</p>
+  </div>
+
+  <h2 id="validasi">Validasi input: try/except</h2>
+  <div class="snippet">
+    <pre><code>def baca_angka(teks):
+    try:
+        nilai = float(teks)
+    except ValueError:
+        return None
+    if nilai &lt; 0:
+        return None
+    return nilai
+
+for t in ["120", "2.5", "-5", "2,5", "abc"]:
+    print(t, "-&gt;", baca_angka(t))</code></pre>
+    <details class="reveal">
+      <summary class="reveal-btn">Lihat hasil</summary>
+      <div class="reveal-output"><pre><code>120 -&gt; 120.0
+2.5 -&gt; 2.5
+-5 -&gt; None
+2,5 -&gt; None
+abc -&gt; None</code></pre></div>
+      <p class="reveal-note">Syarat minimum final project: input yang salah ditolak dengan pesan yang jelas.</p>
+    </details>
+  </div>
+  <p>Di Streamlit, tampilkan pesan dengan <code>st.error("Masukkan angka positif")</code>, bukan membiarkan program berhenti. <code>st.number_input</code> sudah membatasi input ke angka; <code>try/except</code> tetap dibutuhkan untuk <code>text_input</code> dan data dari file CSV.</p>
+
+  <h2 id="strategi">Strategi debugging</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Langkah</th><th>Caranya</th></tr></thead>
+    <tbody>
+      <tr><td>1. Ulangi errornya</td><td>cari input terkecil yang selalu menimbulkan error</td></tr>
+      <tr><td>2. Baca traceback</td><td>baris terakhir dulu, lalu frame paling bawah</td></tr>
+      <tr><td>3. Lihat nilai antara</td><td><code>print(f"{total=}, {diskon=}")</code> di sekitar baris yang dicurigai</td></tr>
+      <tr><td>4. Desk check</td><td>telusuri dengan tangan seperti di Minggu 9, bandingkan dengan algoritma Tahap 2</td></tr>
+      <tr><td>5. Perbaiki satu hal</td><td>jalankan lagi semua test; catat di daftar perubahan Tahap 6</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="tahap6">Final project: Tahap 6 dan 7</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Tahap 6: dikumpulkan</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td>Tabel testing</td><td>setiap fungsi: kasus normal, batas, nol/kosong, salah; kolom Diharapkan, Hasil, Status</td></tr>
+      <tr><td>Daftar perubahan</td><td>bug yang ditemukan, penyebab, perbaikan (baris atau fungsi mana)</td></tr>
+      <tr><td>Kode final</td><td>kode yang lulus semua test; print untuk debugging sudah dihapus</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Tahap 6 dikumpulkan di dokumen kelompok <strong>sebelum sesi presentasi</strong> shift Anda (12 atau 13 Januari 2027). Disetujui oleh asisten.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Tahap 7: presentasi</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td>Masalah</td><td>siapa pengguna, apa masalahnya (1&ndash;2 menit)</td></tr>
+      <tr><td>Demo langsung</td><td>jalankan aplikasi Streamlit dengan input normal dan input salah</td></tr>
+      <tr><td>Testing</td><td>satu bug yang ditemukan lewat tabel testing dan perbaikannya</td></tr>
+      <tr><td>Tantangan</td><td>satu kesulitan dan cara kelompok mengatasinya</td></tr>
+      <tr><td>Tanya jawab</td><td>setiap anggota siap menjelaskan bagian kode mana pun</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Checklist sebelum hari H</p>
+    <p>Aplikasi jalan di laptop yang akan dipakai; file data ada di folder yang sama; rencana cadangan (screenshot atau video) jika laptop bermasalah; slide paling banyak 8.</p>
+  </div>
+
+  <h2 id="kalender">Kalender sisa</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Tanggal</th><th>Kegiatan</th></tr></thead>
+    <tbody>
+      <tr><td>Jumat 18 Desember 2026</td><td>Minggu 13 (sesi 1 dari 2, untuk kedua shift)</td></tr>
+      <tr><td>Selasa 22 Desember 2026</td><td>Minggu 13 (sesi 2 dari 2); tenggat Tahap 4 dan 5 sebelum sesi ini</td></tr>
+      <tr><td>Selasa 12 Januari 2027</td><td>Presentasi shift Selasa; Tahap 6 dikumpulkan sebelumnya</td></tr>
+      <tr><td>Rabu 13 Januari 2027</td><td>Presentasi shift Rabu; Tahap 6 dikumpulkan sebelumnya</td></tr>
+      <tr><td>Setelah presentasi</td><td>Laporan akhir; tenggat diumumkan di dokumen Pusat Proyek Akhir</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="latihan">Latihan</h2>
+  <p>Buka <a href="latihan/latihan-visualisasi-testing-mahasiswa.ipynb">Latihan Visualisasi dan Testing</a> di Google Colab (File &rsaquo; Upload notebook). Bagian A memakai data iris (sudah ada di Colab lewat <code>sklearn</code>).</p>
+  <ul>
+    <li>A1&ndash;A5: box plot sepal length per spesies, histogram petal width, scatter sepal vs petal length per spesies, bar chart jumlah per spesies, heatmap matriks korelasi.</li>
+    <li>B1: tabel testing untuk fungsi tarif parkir (normal, batas, nol, salah).</li>
+    <li>B2: jalankan test, catat input yang gagal.</li>
+    <li>B3: tulis versi yang benar dan <code>assert</code> sampai lulus.</li>
+    <li>C1: tabel testing untuk satu fungsi final project kelompok Anda (bahan Tahap 6).</li>
+  </ul>
+
+  <h2 id="rangkuman">Summary</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Tugas</th><th>Kode</th></tr></thead>
+    <tbody>
+      <tr><td>Sebaran per kelompok</td><td><code>ax.boxplot(data, tick_labels=[...])</code></td></tr>
+      <tr><td>Distribusi</td><td><code>ax.hist(x, bins=12)</code></td></tr>
+      <tr><td>Kombinasi dua kategori</td><td><code>df.pivot_table(...), ax.imshow(tabel)</code></td></tr>
+      <tr><td>Hubungan dua angka</td><td><code>ax.scatter(x, y), stats.linregress(x, y)</code></td></tr>
+      <tr><td>Test otomatis</td><td><code>assert fungsi(input) == harapan, "pesan"</code></td></tr>
+      <tr><td>Tolak input salah</td><td><code>try: float(teks) except ValueError: ...</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Selanjutnya</p>
+    <p>Minggu 14 (12&ndash;13 Januari 2027): presentasi final project.</p>
+  </div>
+
+  <div class="prevnext">
+    <a href="week12.html"><span class="dir">Sebelumnya</span>&larr; Minggu 12: Time Series &amp; Visualisasi</a>
+    <a href="proyekakhir.html"><span class="dir">Terkait</span>Proyek Akhir: panduan &rarr;</a>
+  </div>
+  </div>
+  </div>
+</main>
+
+<footer class="page-footer">
+  <div class="footer-inner">
+    <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
+    <span>Halaman v1.0 &middot; 17 Desember 2026</span>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

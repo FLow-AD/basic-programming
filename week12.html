@@ -1,8 +1,8 @@
 <!--
   week12.html
-  Version: 1.0
-  Date: 2026-12-14
-  Changes: v1.0 first version. Built from the deck 12_Time_Series_dan_Visualisasi v2.0 (Flo's 2025 deck Visualisasi Data plus the time-series part of Data Manipulation; time series first because one final-project group works on forecasting): Matplotlib anatomy, the water-gallon demand case (data/permintaan_galon.csv), parse_dates, plots, date parts, missing dates and asfreq, histogram, resample and the pandas 3.0 frequency codes, shift/rolling/ewm, forecasting with naive, seasonal naive, moving average and ewm, MAE and MAPE, next-week forecast, common errors, tips for the forecasting group, and the Latihan Time Series notebook (factory electricity per hour). Snippets run in Python 3.13 with pandas 3.0; charts rendered with Matplotlib 3.11 from the same code.
+  Version: 1.1
+  Date: 2026-12-17
+  Changes: v1.1 Minggu 13 dates (18 and 22 Desember, both shifts) and the Tahap 4-5 due date updated; Selanjutnya link to week13.html; adds the Minggu 13 link. v1.0 first version. Built from the deck 12_Time_Series_dan_Visualisasi v2.0 (Flo's 2025 deck Visualisasi Data plus the time-series part of Data Manipulation; time series first because one final-project group works on forecasting): Matplotlib anatomy, the water-gallon demand case (data/permintaan_galon.csv), parse_dates, plots, date parts, missing dates and asfreq, histogram, resample and the pandas 3.0 frequency codes, shift/rolling/ewm, forecasting with naive, seasonal naive, moving average and ewm, MAE and MAPE, next-week forecast, common errors, tips for the forecasting group, and the Latihan Time Series notebook (factory electricity per hour). Snippets run in Python 3.13 with pandas 3.0; charts rendered with Matplotlib 3.11 from the same code.
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -37,6 +37,7 @@
       <a class="wk" href="week10.html" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a class="wk" href="week11.html" aria-label="Minggu 11" title="Minggu 11">11</a>
       <a class="wk" href="week12.html" aria-current="page" aria-label="Minggu 12" title="Minggu 12">12</a>
+      <a class="wk" href="week13.html" aria-label="Minggu 13" title="Minggu 13">13</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
       <a href="download.html">Download</a>
     </nav>
@@ -55,7 +56,7 @@
       <a href="#forecasting">Forecasting</a>
       <a href="#latihan">Latihan</a>
       <a href="#final-project">Kelompok forecasting</a>
-      <!-- <a href="latihan/latihan-time-series-listrik-mahasiswa.ipynb">Latihan Time Series<span class="ext">IPYNB</span></a> -->
+      <a href="latihan/latihan-time-series-listrik-mahasiswa.ipynb">Latihan Time Series<span class="ext">IPYNB</span></a>
       <a href="data/permintaan_galon.csv">permintaan_galon.csv<span class="ext">CSV</span></a>
       <a href="data/listrik_pabrik.csv">listrik_pabrik.csv<span class="ext">CSV</span></a>
       <a class="all" href="download.html#minggu-12">Semua download &rarr;</a>
@@ -112,7 +113,7 @@
   </ol>
   <div class="callout">
     <p class="callout-title">Final project</p>
-    <p>Tahap 3 (Syntax) dikumpulkan sebelum sesi ini. Tahap 4 dan 5 dikumpulkan bersama sebelum sesi Minggu 13 (Selasa 22 Desember).</p>
+    <p>Tahap 3 (Syntax) dikumpulkan sebelum sesi ini. Tahap 4 dan 5 dikumpulkan bersama sebelum sesi 22 Desember (semua kelompok; jadwal diperbarui 17 Desember).</p>
   </div>
 
   <h2 id="matplotlib">Anatomi grafik Matplotlib</h2>
@@ -529,12 +530,12 @@ st.metric("MAPE", f"{mape(gabung['aktual'], gabung['ramalan']):.1f}%")</code></p
   </div>
   <div class="callout">
     <p class="callout-title">Selanjutnya</p>
-    <p>Minggu 13 (Selasa 22 Desember, Rabu 6 Januari): visualisasi data terstruktur (box plot, pie chart, heatmap), testing dan debugging.</p>
+    <p>Minggu 13 (Jumat 18 dan Selasa 22 Desember, untuk kedua shift): <a href="week13.html">visualisasi data terstruktur, testing dan debugging</a>.</p>
   </div>
 
   <div class="prevnext">
     <a href="week11.html"><span class="dir">Sebelumnya</span>&larr; Minggu 11: Analisis Data dengan Pandas</a>
-    <a href="proyekakhir.html"><span class="dir">Terkait</span>Proyek Akhir: panduan &rarr;</a>
+    <a href="week13.html"><span class="dir">Selanjutnya</span>Minggu 13: Visualisasi &amp; Testing &rarr;</a>
   </div>
   </div>
   </div>
@@ -543,7 +544,7 @@ st.metric("MAPE", f"{mape(gabung['aktual'], gabung['ramalan']):.1f}%")</code></p
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v1.0 &middot; 14 Desember 2026</span>
+    <span>Halaman v1.1 &middot; 17 Desember 2026</span>
   </div>
 </footer>
 

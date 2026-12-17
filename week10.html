@@ -1,8 +1,8 @@
 <!--
   week10.html
-  Version: 1.10
-  Date: 2026-12-14
-  Changes: v1.10 adds the Minggu 12 link to the top navigation (new week12.html, Time Series &amp; Visualisasi); no other change. v1.9 corrects the duplicate-widget section: the error appears only when the widget type and all arguments are the same; one different argument (value, min_value, label) or placing one widget in st.sidebar is fine (re-tested in Streamlit 1.67 after Flo found duplicates that worked). v1.8 replaces MORNING (the old LMS) with the Google Docs route: one Google Docs document and Drive folder per kelompok, questions as @-comments, class announcements in the Pusat Proyek Akhir document; Flo's request. v1.7 renames download files to lowercase kebab-case (e.g. kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf); Flo's request. v1.6 drops version numbers from download file names (stable links); Flo's request. v1.5 removes AI-writing patterns from the prose; code unchanged (Flo's request). v1.4 adds a Final project: Tahap 3 section (due before the 15-16 Desember session) and the Tahap 4-5 due date (together, before the Minggu 13 session); calendar shifted one week. v1.3 adds the Bahan minggu ini row, objectives with RPS Sub-CPMK, the Download link and English terms, and replaces Minggu lalu. v1.2 links the EOQ case sheet v1.3 and the Colab notebook v1.1, and the draft code renamed from app_draf.py to app_eoq.py (Flo's request); version labels removed from student download links; keluaran replaced by output. v1.1 uses the English terms download/upload instead of unduh/unggah (Flo's request). v1.0 first version. Built from the Build UI with Streamlit deck v2.1 (Flo's 2025 deck plus new material): bridge from flowcharts, running on a laptop and in Colab via a Cloudflare quick tunnel (replaces localtunnel), text/chart/table elements, widgets and their return types, the rerun model and session_state, the duplicate-widget error, sidebar/columns/metric, option_menu (sidebar_.py), cache_data, media, the drink-promo app, common errors, the EOQ discussion case (student sheet and draft code only) and Stage 4-5. Streamlit results come from streamlit.testing AppTest runs and real screenshots (Streamlit 1.67.0); the plain-Python snippet is run in Python 3.13.
+  Version: 1.11
+  Date: 2026-12-17
+  Changes: v1.11 Tahap 4-5 due date updated to before 22 Desember for all groups (Minggu 13 rescheduled); adds the Minggu 13 link. v1.10 adds the Minggu 12 link to the top navigation (new week12.html, Time Series &amp; Visualisasi); no other change. v1.9 corrects the duplicate-widget section: the error appears only when the widget type and all arguments are the same; one different argument (value, min_value, label) or placing one widget in st.sidebar is fine (re-tested in Streamlit 1.67 after Flo found duplicates that worked). v1.8 replaces MORNING (the old LMS) with the Google Docs route: one Google Docs document and Drive folder per kelompok, questions as @-comments, class announcements in the Pusat Proyek Akhir document; Flo's request. v1.7 renames download files to lowercase kebab-case (e.g. kasus/lembar-kasus-streamlit-aplikasi-eoq.pdf); Flo's request. v1.6 drops version numbers from download file names (stable links); Flo's request. v1.5 removes AI-writing patterns from the prose; code unchanged (Flo's request). v1.4 adds a Final project: Tahap 3 section (due before the 15-16 Desember session) and the Tahap 4-5 due date (together, before the Minggu 13 session); calendar shifted one week. v1.3 adds the Bahan minggu ini row, objectives with RPS Sub-CPMK, the Download link and English terms, and replaces Minggu lalu. v1.2 links the EOQ case sheet v1.3 and the Colab notebook v1.1, and the draft code renamed from app_draf.py to app_eoq.py (Flo's request); version labels removed from student download links; keluaran replaced by output. v1.1 uses the English terms download/upload instead of unduh/unggah (Flo's request). v1.0 first version. Built from the Build UI with Streamlit deck v2.1 (Flo's 2025 deck plus new material): bridge from flowcharts, running on a laptop and in Colab via a Cloudflare quick tunnel (replaces localtunnel), text/chart/table elements, widgets and their return types, the rerun model and session_state, the duplicate-widget error, sidebar/columns/metric, option_menu (sidebar_.py), cache_data, media, the drink-promo app, common errors, the EOQ discussion case (student sheet and draft code only) and Stage 4-5. Streamlit results come from streamlit.testing AppTest runs and real screenshots (Streamlit 1.67.0); the plain-Python snippet is run in Python 3.13.
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -37,6 +37,7 @@
       <a class="wk" href="week10.html" aria-current="page" aria-label="Minggu 10" title="Minggu 10">10</a>
       <a class="wk" href="week11.html" aria-label="Minggu 11" title="Minggu 11">11</a>
       <a class="wk" href="week12.html" aria-label="Minggu 12" title="Minggu 12">12</a>
+      <a class="wk" href="week13.html" aria-label="Minggu 13" title="Minggu 13">13</a>
       <a href="proyekakhir.html">Proyek Akhir</a>
       <a href="download.html">Download</a>
     </nav>
@@ -475,7 +476,7 @@ else:
   </ul>
 
   <h2 id="tahap45">Final project: Tahap 4 dan 5</h2>
-  <p>Tahap 4 dan 5 dikumpulkan <strong>bersama</strong> sebelum sesi Minggu 13 (22 Desember atau 6 Januari, sesuai shift). Kirim rancangan Tahap 4 ke asisten lebih awal untuk umpan balik.</p>
+  <p>Tahap 4 dan 5 dikumpulkan <strong>bersama</strong> sebelum sesi 22 Desember 2026 (semua kelompok; jadwal diperbarui 17 Desember). Kirim rancangan Tahap 4 ke asisten lebih awal untuk umpan balik.</p>
   <ul>
     <li><strong>Tahap 4 (Desain UI):</strong> setiap simbol <em>Baca</em> di flowchart Tahap 2 menjadi satu widget; tuliskan jenis widget, label, satuan, dan batasnya (<a href="proyekakhir.html#tahap4">Proyek Akhir, Tahap 4</a>).</li>
     <li>Setiap simbol <em>Print</em> menjadi satu elemen output: angka penting di <code>st.metric</code>, tabel di <code>st.dataframe</code>, grafik di <code>st.line_chart</code>.</li>
@@ -514,7 +515,7 @@ else:
 <footer class="page-footer">
   <div class="footer-inner">
     <span>IEC304202223 Pemrograman Komputer &middot; Florence Leony</span>
-    <span>Halaman v1.10 &middot; 14 Desember 2026</span>
+    <span>Halaman v1.11 &middot; 17 Desember 2026</span>
   </div>
 </footer>
 
